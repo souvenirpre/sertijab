@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { site } from '../../data/site.js';
+import { articles } from '../../data/articles.js';
+---
+<BaseLayout
+  title="Artikel & Insight Souvenir Sertijab"
+  description={`Kumpulan panduan dan inspirasi seputar pemilihan, personalisasi, serta pengadaan souvenir serah terima jabatan dari ${site.brand}.`}
+  overlayHeader={true}
+>
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Artikel' },
+    ]}
+    kicker="Jurnal editorial"
+    title="Insight dan Inspirasi"
+    description="Panduan ringkas untuk membantu panitia, sekretariat, dan tim pengadaan menyiapkan souvenir serah terima jabatan dengan lebih terarah."
+    image="/images/header-artikel.jpg"
+    imageAlt="Buku catatan kulit terbuka, pena, cangkir kopi, dan plakat kayu di meja kerja dekat jendela"
+    imagePosition="center 45%"
+  />
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="articles-list-grid">
+        {articles.map((post) => (
+          <article class="article-card">
+            <a class="img-frame" href={post.href} style="display: block;">
+              <img
+                src={post.image}
+                alt={post.imageAlt}
+                width="960"
+                height="570"
+                loading="lazy"
+              />
+            </a>
+            <div class="journal-meta">
+              <span>{post.tag}</span>
+              <span>{post.date} · {post.readTime}</span>
+            </div>
+            <h2>
+              <a href={post.href}>{post.title}</a>
+            </h2>
+            <p>{post.excerpt}</p>
+            <a class="text-cta" href={post.href}>
+              Baca artikel <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

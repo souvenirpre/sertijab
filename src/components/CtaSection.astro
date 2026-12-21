@@ -1,0 +1,37 @@
+---
+import { waLink } from '../data/site.js';
+
+const {
+  kicker = 'Mulai konsultasi',
+  title = 'Rencanakan Souvenir untuk Momen yang Berarti.',
+  description = 'Ceritakan kebutuhan acara, profil penerima, dan tenggat Anda. Tim SertijabKu siap membantu memetakan pilihan yang sesuai.',
+  waMessage = 'Halo SertijabKu, saya sedang merencanakan acara sertijab dan ingin berkonsultasi mengenai pilihan souvenir.',
+  primaryLabel = 'Konsultasi WhatsApp',
+  secondaryLabel = 'Kirim Detail Acara',
+  secondaryHref = '/kontak/',
+} = Astro.props;
+---
+<section class="final-cta">
+  <div class="container final-cta__inner">
+    <div class="final-cta__copy">
+      <span class="kicker">{kicker}</span>
+      <h2 class="h2-editorial">{title}</h2>
+    </div>
+    <div class="final-cta__action">
+      <p>{description}</p>
+      <div class="final-cta__btns">
+        <a
+          class="btn btn-primary"
+          href={waLink(waMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {primaryLabel} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-secondary" href={secondaryHref}>
+          {secondaryLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

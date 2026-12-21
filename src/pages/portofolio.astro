@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.js';
+import { portfolioItems } from '../data/catalog.js';
+
+const filters = [
+  { key: 'all', label: 'Semua' },
+  { key: 'detail', label: 'Material Plakat' },
+  { key: 'miniatur', label: 'Miniatur' },
+  { key: 'kulit', label: 'Produk Kulit' },
+  { key: 'alat-tulis', label: 'Alat Tulis & Meja' },
+];
+---
+<BaseLayout
+  title="Portofolio & Inspirasi Desain"
+  description={`Kumpulan inspirasi desain dan referensi arah visual souvenir serah terima jabatan dari ${site.brand}.`}
+  overlayHeader={true}
+>
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Portofolio' },
+    ]}
+    kicker="Galeri inspirasi"
+    title="Pilihan Karya dan Inspirasi"
+    description="Dokumentasi proyek klien akan dipublikasikan secara bertahap setelah memperoleh izin resmi. Saat ini halaman menampilkan studi komposisi dan inspirasi arah desain."
+    noteTitle="Label Jujur"
+    noteText="Seluruh visual berlabel Inspirasi Desain — bukan klaim proyek, testimoni, atau logo instansi klien."
+    image="/images/header-portofolio.jpg"
+    imageAlt="Ilustrasi suasana prosesi serah terima plakat penghargaan di aula resmi berlatar bendera Merah Putih"
+    imagePosition="center 28%"
+  />
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter inspirasi desain">
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={f.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="pf-grid-filter" id="portfolio-gallery">
+        {portfolioItems.map((item) => (
+          <figure class="pf-card" data-group={item.group}>
+            <div class="img-frame img-frame--bordered ratio-4-3">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="pf-caption">
+              <div class="pf-meta">{item.label} · {item.id} · {item.category}</div>
+              <h2>{item.title}</h2>
+              <p>{item.desc}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Memiliki Referensi Desain Sendiri?"
+    description="Kirimkan gambaran konsep atau identitas visual lembaga Anda untuk didiskusikan bersama tim SertijabKu."
+  />
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('#portfolio-gallery .pf-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        items.forEach((item) => {
+          const show = key === 'all' || item.getAttribute('data-group') === key;
+          if (show) item.removeAttribute('hidden');
+          else item.setAttribute('hidden', '');
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.js';
+import { institutionSegments } from '../data/catalog.js';
+---
+<BaseLayout
+  title={`Tentang ${site.brand}`}
+  description={`Mengenal identitas, filosofi, dan pendekatan ${site.brand} dalam menghadirkan souvenir dan memorabilia serah terima jabatan.`}
+  overlayHeader={true}
+>
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Tentang Kami' },
+    ]}
+    kicker={`Tentang ${site.brand}`}
+    title={site.tagline}
+    description={`${site.brand} hadir untuk membantu instansi, perusahaan, dan organisasi merayakan pergantian jabatan melalui cendera mata yang dirancang secara proporsional dan penuh penghormatan.`}
+    image="/images/header-tentang.jpg"
+    imageAlt="Tim berbatik berdiskusi konsep desain dan sampel material plakat di ruang rapat"
+    imagePosition="center 32%"
+  />
+
+  <section class="section section--white">
+    <div class="container story-split">
+      <figure class="story-media">
+        <div class="img-frame">
+          <img
+            src="/images/tentang-serah-terima-batik.jpg"
+            alt="Dua rekan kerja mengenakan batik saling menyerahkan kotak hampers biru navy beraksen emas di ruang kantor modern"
+            width="1248"
+            height="832"
+            style="object-position: center 24%;"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>Ilustrasi suasana — kehangatan apresiasi dalam momen serah terima jabatan.</figcaption>
+      </figure>
+
+      <div class="story-copy">
+        <span class="kicker">Filosofi brand</span>
+        <h2 class="h2-editorial">Tenang, Formal, dan Berarti</h2>
+        <p>
+          Serah terima jabatan bukan sekadar agenda seremonial tahunan, melainkan penanda kepercayaan dan dedikasi. Kami percaya souvenir yang pantas untuk momen tersebut tidak memerlukan ornamen berlebihan—melainkan ketepatan proporsi, kerapian identitas visual, dan kesan penghormatan yang bertahan lama.
+        </p>
+        <p>
+          {site.brand} merupakan bagian dari <strong>{site.parentBrand}</strong> (<strong>{site.legalName}</strong>), berfokus membantu instansi, perusahaan, dan organisasi merayakan pergantian jabatan melalui cendera mata yang tenang dan berwibawa. Kami menempatkan konsultasi sebagai langkah pertama untuk memahami siapa penerima, tata protokol lembaga, serta kebutuhan acara sebelum menentukan rekomendasi produk.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory section--ruled">
+    <div class="container split-2">
+      <div>
+        <span class="kicker" style="margin-bottom: 12px;">Siapa yang kami layani</span>
+        <h2 class="h2-editorial">Untuk Berbagai Karakter Institusi</h2>
+        <p class="lead" style="margin-top: 14px;">
+          Pendekatan komunikasi dan rekomendasi produk menyesuaikan konteks setiap segmen.
+        </p>
+      </div>
+      <div class="segments-grid">
+        {institutionSegments.map((seg) => (
+          <div class="segment-item">
+            <h3>{seg.title}</h3>
+            <p>{seg.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Komitmen informasi</span>
+          <h2 class="h2-editorial">Jelas dan Dapat Diverifikasi</h2>
+        </div>
+      </div>
+
+      <div class="reasons-list">
+        <article class="reason-row">
+          <span class="reason-row__num">01</span>
+          <h3>Identitas tanpa klaim berlebihan</h3>
+          <p>Kami hanya menyampaikan spesifikasi, estimasi waktu, serta ketersediaan berdasarkan data operasional yang benar-benar dikonfirmasi.</p>
+        </article>
+        <article class="reason-row">
+          <span class="reason-row__num">02</span>
+          <h3>Dokumentasi berlabel transparan</h3>
+          <p>Visual referensi diberi label Inspirasi Desain dan dipisahkan secara tegas dari dokumentasi proyek klien yang telah berizin.</p>
+        </article>
+        <article class="reason-row">
+          <span class="reason-row__num">03</span>
+          <h3>Persetujuan bersama sebelum produksi</h3>
+          <p>Ejaan nama, gelar, jabatan, logo resmi, dan rincian pesanan dikonfirmasi tertulis sebelum masuk ke tahap pengerjaan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

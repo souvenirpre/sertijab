@@ -1,0 +1,50 @@
+---
+import { site, navLinks, waLink } from '../data/site.js';
+import { productCategories } from '../data/catalog.js';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark wordmark--light" href="/" aria-label={`${site.brand} — Beranda`}>
+          {site.brand}<span class="wordmark-dot" aria-hidden="true"></span>
+        </a>
+        <p>
+          Bagian dari <strong>{site.parentBrand}</strong> ({site.legalName}) — penyedia souvenir, merchandise, dan memorabilia eksklusif untuk momen serah terima jabatan, apresiasi, dan penghormatan.
+        </p>
+        <p class="footer-tagline">{site.tagline}</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigasi</h3>
+        {navLinks.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h3>Kategori Produk</h3>
+        {productCategories.map((cat) => (
+          <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+        ))}
+      </div>
+
+      <div class="footer-col footer-col--contact">
+        <h3>Kontak</h3>
+        <div class="footer-contact-links">
+          <a href={`tel:${site.phoneE164}`}>Telp/WA: {site.phoneDisplay}</a>
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {site.locationShort} ↗
+          </a>
+          <span>Jam buka: {site.hoursDisplay}</span>
+          <span>{site.serviceArea}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {site.brand} — Bagian dari {site.parentBrand} ({site.legalName}).</span>
+      <span>{site.positioning}</span>
+    </div>
+  </div>
+</footer>

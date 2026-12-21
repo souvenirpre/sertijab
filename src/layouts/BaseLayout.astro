@@ -1,0 +1,216 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, waLink } from '../data/site.js';
+
+const {
+  title,
+  description = 'SertijabKu menghadirkan souvenir, merchandise, dan memorabilia eksklusif untuk mengabadikan momen serah terima jabatan bagi instansi pemerintah, TNI/Polri, BUMN/BUMD, perusahaan, dan organisasi.',
+  canonical,
+  type = 'website',
+  image = '/images/hero-sertijab.jpg',
+  overlayHeader = false,
+} = Astro.props;
+
+const pageUrl = canonical || `${site.domain}${Astro.url.pathname}`;
+const fullTitle = title ? `${title} | ${site.brand}` : `${site.brand} — ${site.category}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  name: site.brand,
+  legalName: site.legalName,
+  parentOrganization: {
+    '@type': 'Organization',
+    name: site.parentBrand,
+    legalName: site.legalName,
+  },
+  alternateName: 'SertijabKu — Premium Souvenir & Memorabilia',
+  url: site.domain,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${site.domain}/icon-512.png`,
+    width: 512,
+    height: 512,
+  },
+  image: `${site.domain}${image}`,
+  description:
+    'SertijabKu adalah bagian dari Saka Souvenir (CV. Saudagar Kaya Abadi), menyediakan souvenir dan merchandise serah terima jabatan eksklusif untuk instansi pemerintah, TNI/Polri, BUMN/BUMD, perusahaan swasta, organisasi profesional, dan institusi pendidikan.',
+  slogan: site.tagline,
+  telephone: site.phoneE164,
+  hasMap: site.mapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.streetAddress,
+    addressLocality: site.addressLocality,
+    addressRegion: site.addressRegion,
+    postalCode: site.postalCode,
+    addressCountry: 'ID',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.geo.latitude,
+    longitude: site.geo.longitude,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    opens: site.hoursOpens,
+    closes: site.hoursCloses,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Indonesia',
+  },
+  sameAs: [site.mapsUrl, ...(site.instagram ? [site.instagram] : [])],
+};
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#172B3A" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={`${site.domain}${image}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.domain}${image}`} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <!-- Full-white editorial page loader -->
+    <div class="page-loader" id="page-loader" aria-hidden="true">
+      <div class="page-loader__inner">
+        <span class="page-loader__word">{site.brand}<span class="wordmark-dot"></span></span>
+        <span class="page-loader__bar"></span>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <SiteHeader overlay={overlayHeader} />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <a
+      class="floating-wa"
+      href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir sertijab.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Konsultasi melalui WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+    </a>
+
+    <script>
+      const loader = document.querySelector('#page-loader');
+      const header = document.querySelector('#site-header');
+      const announce = document.querySelector('#announce-bar');
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#mobile-nav');
+
+      const hideLoader = (delay = 360) => {
+        if (!loader) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.setTimeout(() => {
+          loader.classList.add('is-hidden');
+        }, reduced ? 0 : delay);
+      };
+
+      // Hide loader shortly after page is ready
+      if (document.readyState === 'complete') {
+        hideLoader(280);
+      } else {
+        window.addEventListener('load', () => hideLoader(320), { once: true });
+        // Safety fallback so loader never stays stuck
+        window.setTimeout(() => hideLoader(0), 1600);
+      }
+
+      // Handle browser Back/Forward cache restore
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted && loader) {
+          loader.classList.add('is-hidden');
+        }
+      });
+
+      // Show loader briefly when navigating between internal pages
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+        const target = event.target instanceof Element ? event.target.closest('a') : null;
+        if (!target || target.hasAttribute('download') || target.target === '_blank') return;
+        const rawHref = target.getAttribute('href');
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+
+        const url = new URL(target.href, window.location.origin);
+        if (url.origin !== window.location.origin) return;
+        // Skip same-page hash jumps
+        if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+        if (loader) {
+          event.preventDefault();
+          loader.classList.remove('is-hidden');
+          window.setTimeout(() => {
+            window.location.href = url.href;
+          }, 260);
+        }
+      });
+
+      const setMenu = (open) => {
+        if (!toggle || !nav) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+        header?.classList.toggle('has-menu-open', open);
+      };
+
+      toggle?.addEventListener('click', () => {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          if (toggle instanceof HTMLElement) toggle.focus();
+        }
+      });
+
+      const onScroll = () => {
+        const scrolled = window.scrollY > 28;
+        header?.classList.toggle('is-scrolled', scrolled);
+        announce?.classList.toggle('is-passed', scrolled);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+</html>

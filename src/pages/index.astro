@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
+import {
+  site,
+  whyChooseUs,
+  personalisationOptions,
+  orderProcess,
+  homepageFaqs,
+  waLink,
+} from '../data/site.js';
+import {
+  productCategories,
+  featuredCollection,
+  portfolioItems,
+} from '../data/catalog.js';
+import { articles } from '../data/articles.js';
+
+const featuredLead = featuredCollection[0];
+const featuredSide = featuredCollection.slice(1);
+const leadArticle = articles[0];
+const sideArticles = articles.slice(1);
+
+const catLandscape = productCategories;
+const pfSquares = [];
+const pfLandscapes = portfolioItems;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homepageFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+<BaseLayout
+  title="Souvenir & Memorabilia Serah Terima Jabatan"
+  description="SertijabKu menghadirkan souvenir eksklusif untuk momen serah terima jabatan, sebagai simbol penghormatan, apresiasi, dan kenangan atas perjalanan kepemimpinan."
+  overlayHeader={true}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <!-- SECTION 2 — HERO (Pure Full-Bleed Background Video, No Blue Overlay) -->
+  <section class="hero">
+    <video
+      class="hero-bg"
+      id="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/images/hero-sertijab.jpg"
+      aria-hidden="true"
+    >
+      <source src="/videos/hero-sertijab.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="kicker hero-kicker">SertijabKu &middot; Spesialis Souvenir Sertijab</span>
+        <h1 class="hero-title">
+          Jangan biarkan<br />
+          momen besar<br />
+          <em>terlewat biasa.</em>
+        </h1>
+        <p class="hero-lead">
+          Wujudkan penghormatan yang pantas dikenang lewat plakat, miniatur, dan gift set custom yang dirancang selaras dengan wibawa instansi Anda.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-hero-solid" href="#koleksi">
+            <span>Lihat Koleksi Pilihan</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="hero-subcats" aria-label="Keunggulan layanan">
+          Custom Logo &amp; Nama &middot; Konsultasi Terarah &middot; Pengemasan Resmi
+        </div>
+      </div>
+    </div>
+    <a class="hero-scroll-cue" href="#pengantar" aria-label="Gulir ke bawah untuk menjelajahi SertijabKu">
+      <span>Gulir ke bawah</span>
+      <span class="hero-scroll-cue__line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <script>
+    const heroVideo = document.querySelector('#hero-video');
+    if (heroVideo instanceof HTMLVideoElement) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroVideo.pause();
+      } else {
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+      }
+    }
+  </script>
+
+  <!-- QUIET INSTITUTIONAL RIBBON -->
+  <div class="sector-ribbon" aria-label="Segmen layanan">
+    <div class="container sector-ribbon__inner">
+      <span>Pemerintahan</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>TNI &amp; Polri</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>BUMN &amp; BUMD</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Perusahaan Swasta</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Organisasi &amp; Pendidikan</span>
+    </div>
+  </div>
+
+  <!-- SECTION 3 — BRAND INTRODUCTION (Text-led Split on White) -->
+  <section class="section section--white" id="pengantar">
+    <div class="container intro-split">
+      <div>
+        <span class="kicker" style="margin-bottom: 12px;">Pengantar</span>
+        <h2 class="h2-editorial">Lebih dari Sekadar Kenang-Kenangan</h2>
+      </div>
+      <div class="intro-body">
+        <p>
+          Setiap pergantian jabatan menyimpan cerita tentang tanggung jawab, dedikasi, dan perjalanan. Kami menghadirkan pilihan souvenir yang dirancang untuk memberikan penghormatan pada momen tersebut.
+        </p>
+        <p>
+          Dari plakat dan miniatur hingga produk kulit, tumbler, serta gift set eksklusif — setiap kebutuhan dipahami dari konteks acara dan profil penerimanya sebelum menentukan konsep, personalisasi, serta kemasan.
+        </p>
+        <div class="intro-tagline">&ldquo;{site.tagline}&rdquo;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — CATEGORY COLLECTION (6 Diverse Products, Varied 12-Col Grid) -->
+  <section class="section section--ivory section--ruled" id="koleksi">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Kategori produk</span>
+          <h2 class="h2-editorial">Koleksi Souvenir</h2>
+          <p>
+            Temukan pilihan souvenir yang beragam — dapat disesuaikan dengan karakter acara, profil penerima, dan kebutuhan institusi.
+          </p>
+        </div>
+        <div class="section-top__link">
+          <a class="text-cta" href="/kategori/">
+            Lihat seluruh kategori <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="swipe-hint" aria-hidden="true">Geser untuk melihat koleksi →</div>
+      <div class="cat-grid cat-grid--landscape">
+        {catLandscape.map((cat) => (
+          <article class="cat-tile">
+            <a class="img-frame img-frame--bordered ratio-4-3" href={`/kategori/#${cat.slug}`}>
+              <img
+                src={cat.image}
+                alt={cat.imageAlt}
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+            </a>
+            <div class="cat-tile__meta">
+              <span class="cat-tile__num">{cat.number}</span>
+              <span class="cat-tile__label">{cat.imageLabel}</span>
+            </div>
+            <h3>
+              <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+            </h3>
+            <p>{cat.desc}</p>
+            <a class="text-cta" href={`/kategori/#${cat.slug}`}>
+              Eksplorasi <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — FEATURED COLLECTION (Non-Plaque Executive Picks) -->
+  <section class="section section--white section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Koleksi unggulan</span>
+          <h2 class="h2-editorial">Pilihan untuk Momen Istimewa</h2>
+          <p>
+            Melengkapi plakat dan miniatur, berikut arah hadiah personal dan fungsional yang pantas untuk pimpinan maupun tamu kehormatan.
+          </p>
+        </div>
+      </div>
+
+      <div class="featured-layout">
+        <article class="featured-main">
+          <a
+            class="img-frame"
+            href={`/kontak/?produk=${encodeURIComponent(featuredLead.title)}`}
+            style="display: block;"
+          >
+            <img
+              src={featuredLead.image}
+              alt={featuredLead.imageAlt}
+              width="1000"
+              height="760"
+              loading="lazy"
+            />
+          </a>
+          <span class="concept-tag">{featuredLead.label} · {featuredLead.category}</span>
+          <h3>{featuredLead.title}</h3>
+          <p>{featuredLead.desc}</p>
+          <a
+            class="text-cta"
+            href={waLink(featuredLead.waText)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tanyakan produk <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <div class="featured-side">
+          {featuredSide.map((item) => (
+            <article class="featured-sub">
+              <a
+                class="img-frame"
+                href={`/kontak/?produk=${encodeURIComponent(item.title)}`}
+                style="display: block;"
+              >
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width="800"
+                  height="560"
+                  loading="lazy"
+                />
+              </a>
+              <span class="concept-tag">{item.label} · {item.category}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <a
+                class="text-cta"
+                href={waLink(item.waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Konsultasikan konsep <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 — VISUAL STORYTELLING (Magazine Split with Tailored Navy Watch) -->
+  <section class="section section--ivory section--ruled">
+    <div class="container story-split">
+      <figure class="story-media">
+        <div class="img-frame">
+          <img
+            src="/images/prod-watch-navy.jpg"
+            alt="Detail manset jas biru navy dan jam tangan kulit minimalis sebagai simbol apresiasi kepemimpinan"
+            width="960"
+            height="720"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>Inspirasi suasana — ketelitian dan penghormatan hadir dalam setiap detail kecil.</figcaption>
+      </figure>
+
+      <div class="story-copy">
+        <span class="kicker">Personalisasi &amp; detail</span>
+        <h2 class="h2-editorial">Setiap Detail Memiliki Makna</h2>
+        <p>
+          Souvenir sertijab menjadi simbol apresiasi, penghormatan, dan kenangan atas perjalanan jabatan. Karena itu, ketepatan identitas lembaga dan kerapian elemen personalisasi menjadi bagian penting dari setiap rancangan.
+        </p>
+
+        <ul class="story-list" aria-label="Opsi personalisasi yang dapat dikonsultasikan">
+          {personalisationOptions.map((opt) => (
+            <li>
+              <span>{opt.label}</span>
+              <span>{opt.note}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a class="text-cta" href="/layanan/">
+          Pelajari layanan personalisasi <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 — WHY CHOOSE US (Typographic Hairline Index) -->
+  <section class="section section--white section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Pendekatan layanan</span>
+          <h2 class="h2-editorial">Mengapa Berdiskusi dengan SertijabKu</h2>
+        </div>
+      </div>
+
+      <div class="reasons-list">
+        {whyChooseUs.map((item) => (
+          <article class="reason-row">
+            <span class="reason-row__num">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 — PROCESS (Horizontal Desktop / Vertical Mobile Timeline) -->
+  <section class="section section--ivory section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Alur kerja</span>
+          <h2 class="h2-editorial">Proses Pemesanan</h2>
+          <p>
+            Empat tahapan sederhana agar panitia dan sekretariat dapat merencanakan kebutuhan dengan tenang.
+          </p>
+        </div>
+        <div class="section-top__link">
+          <a class="text-cta" href="/layanan/">
+            Rincian proses <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="timeline">
+        {orderProcess.map((step) => (
+          <article class="timeline-step">
+            <span class="timeline-step__num">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9 — PORTFOLIO (6 Unique Concept Visuals, Zero Repeats) -->
+  <section class="section section--white section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Galeri konsep</span>
+          <h2 class="h2-editorial">Pilihan Karya dan Inspirasi</h2>
+          <p>
+            Seluruh visual berikut berlabel Inspirasi Desain sebagai referensi arah estetika dan keberagaman material, bukan klaim proyek klien tertentu.
+          </p>
+        </div>
+        <div class="section-top__link">
+          <a class="text-cta" href="/portofolio/">
+            Buka halaman portofolio <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="swipe-hint" aria-hidden="true">Geser untuk inspirasi lainnya →</div>
+      <div class="pf-row pf-row--landscape-grid">
+        {pfLandscapes.map((item) => (
+          <figure class="pf-card">
+            <a class="img-frame img-frame--bordered ratio-4-3" href="/portofolio/" style="display: block;">
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+            </a>
+            <figcaption class="pf-caption">
+              <div class="pf-meta">{item.label} · {item.category}</div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10 — ARTICLE (Editorial Journal) -->
+  <section class="section section--ivory section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Jurnal</span>
+          <h2 class="h2-editorial">Insight dan Inspirasi</h2>
+          <p>
+            Bacaan ringkas untuk membantu panitia memilih, menyiapkan detail personalisasi, serta merencanakan pengadaan souvenir sertijab.
+          </p>
+        </div>
+        <div class="section-top__link">
+          <a class="text-cta" href="/artikel/">
+            Lihat semua artikel <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <article class="journal-lead">
+          <a class="img-frame" href={leadArticle.href} style="display: block;">
+            <img
+              src={leadArticle.image}
+              alt={leadArticle.imageAlt}
+              width="960"
+              height="588"
+              loading="lazy"
+            />
+          </a>
+          <div class="journal-meta">
+            <span>{leadArticle.tag}</span>
+            <span>{leadArticle.date} · {leadArticle.readTime}</span>
+          </div>
+          <h3>
+            <a href={leadArticle.href}>{leadArticle.title}</a>
+          </h3>
+          <p>{leadArticle.excerpt}</p>
+          <a class="text-cta" href={leadArticle.href}>
+            Baca artikel <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <div class="journal-stack">
+          {sideArticles.map((post) => (
+            <article class="journal-entry">
+              <div class="journal-meta">
+                <span>{post.tag}</span>
+                <span>{post.date}</span>
+              </div>
+              <h3>
+                <a href={post.href}>{post.title}</a>
+              </h3>
+              <p>{post.excerpt}</p>
+              <a class="text-cta" href={post.href}>
+                Baca selengkapnya <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11 — FAQ -->
+  <section class="section section--white section--ruled">
+    <div class="container faq-grid">
+      <div class="faq-side">
+        <span class="kicker" style="margin-bottom: 12px;">FAQ</span>
+        <h2 class="h2-editorial">Pertanyaan yang Sering Diajukan</h2>
+        <p>
+          Jawaban ringkas seputar kustomisasi, jumlah pemesanan, konsultasi desain, jadwal, dan pengiriman.
+        </p>
+        <a class="text-cta" href="/kontak/">
+          Ajukan pertanyaan lain <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="faq-accordion">
+        {homepageFaqs.map((faq, idx) => (
+          <details open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <div class="faq-content">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12 — FINAL CTA -->
+  <CtaSection />
+</BaseLayout>

@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaSection from '../components/CtaSection.astro';
+import {
+  site,
+  personalisationOptions,
+  orderProcess,
+  homepageFaqs,
+} from '../data/site.js';
+
+const servicePillars = [
+  {
+    number: '01',
+    title: 'Konsultasi Kebutuhan',
+    desc: 'Memahami jenis prosesi, profil penerima, perkiraan jumlah, anggaran, dan batas waktu penerimaan agar arah rekomendasi tepat sejak awal.',
+  },
+  {
+    number: '02',
+    title: 'Rekomendasi Produk & Konsep Desain',
+    desc: 'Pemetaan pilihan produk, kesesuaian karakter instansi, tata letak logo dan tipografi, serta opsi kemasan yang pantas untuk acara resmi.',
+  },
+  {
+    number: '03',
+    title: 'Persetujuan Sebelum Produksi',
+    desc: 'Rancangan desain, ejaan nama dan gelar, spesifikasi akhir, biaya, dan estimasi jadwal dikonfirmasi bersama sebelum pengerjaan dimulai.',
+  },
+  {
+    number: '04',
+    title: 'Produksi & Pengiriman Terjadwal',
+    desc: 'Setelah konfirmasi final, pengerjaan dilakukan sesuai kesepakatan dengan pengecekan hasil sebelum dikirim ke lokasi acara.',
+  },
+];
+---
+<BaseLayout
+  title="Layanan Souvenir Serah Terima Jabatan"
+  description={`Pelajari layanan konsultasi, personalisasi desain, dan alur pemesanan souvenir serah terima jabatan di ${site.brand}.`}
+  overlayHeader={true}
+>
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Layanan' },
+    ]}
+    kicker="Layanan kami"
+    title="Pendampingan yang Terencana untuk Setiap Acara Resmi"
+    description="Mulai dari pemetaan kebutuhan, opsi personalisasi identitas lembaga, hingga persetujuan desain sebelum produksi — dijelaskan secara terbuka tanpa klaim berlebihan."
+    image="/images/header-layanan.jpg"
+    imageAlt="Pengrajin merakit emblem logam emas pada plakat kayu di workshop produksi"
+    imagePosition="center 28%"
+  />
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Cakupan layanan</span>
+          <h2 class="h2-editorial">Tahapan Pendampingan</h2>
+        </div>
+      </div>
+
+      <div class="reasons-list">
+        {servicePillars.map((item) => (
+          <article class="reason-row">
+            <span class="reason-row__num">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory section--ruled">
+    <div class="container split-2">
+      <div>
+        <span class="kicker" style="margin-bottom: 12px;">Personalisasi</span>
+        <h2 class="h2-editorial">Opsi Penyesuaian yang Dapat Dibahas</h2>
+        <p class="lead" style="margin-top: 14px;">
+          Ketersediaan teknis, biaya, dan waktu pengerjaan untuk setiap opsi personalisasi dikonfirmasi berdasarkan produk yang dipilih.
+        </p>
+      </div>
+      <ul class="story-list" style="margin-top: 0;">
+        {personalisationOptions.map((opt) => (
+          <li>
+            <span>{opt.label}</span>
+            <span>{opt.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white section--ruled">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Alur pemesanan</span>
+          <h2 class="h2-editorial">Empat Tahap yang Jelas</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        {orderProcess.map((step) => (
+          <article class="timeline-step">
+            <span class="timeline-step__num">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory section--ruled">
+    <div class="container split-2">
+      <div>
+        <span class="kicker" style="margin-bottom: 12px;">Persiapan brief</span>
+        <h2 class="h2-editorial">Informasi yang Perlu Disiapkan</h2>
+        <p class="lead" style="margin-top: 14px;">
+          Menyiapkan poin berikut membantu tim {site.brand} memberikan rekomendasi yang lebih relevan sejak konsultasi pertama.
+        </p>
+      </div>
+      <ul class="check-list">
+        <li>Jenis acara dan nama instansi, perusahaan, atau organisasi.</li>
+        <li>Tanggal pelaksanaan dan batas akhir souvenir harus tiba.</li>
+        <li>Perkiraan jumlah serta kelompok penerima (pejabat utama, tamu VIP, atau peserta).</li>
+        <li>Kisaran anggaran per paket atau total pengadaan.</li>
+        <li>Logo resmi serta ejaan nama, gelar, dan jabatan yang sudah disetujui.</li>
+        <li>Kota tujuan pengiriman dan kebutuhan khusus kemasan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white section--ruled">
+    <div class="container faq-grid">
+      <div class="faq-side">
+        <span class="kicker" style="margin-bottom: 12px;">FAQ Layanan</span>
+        <h2 class="h2-editorial">Hal yang Umum Ditanyakan</h2>
+      </div>
+      <div class="faq-accordion">
+        {homepageFaqs.slice(0, 4).map((faq, idx) => (
+          <details open={idx === 0}>
+            <summary>{faq.question}</summary>
+            <div class="faq-content"><p>{faq.answer}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>
