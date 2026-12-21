@@ -5,16 +5,18 @@ const currentPath = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 
-const primaryLinks = [
+const leftLinks = [
   { label: 'Beranda', href: '/' },
-  { label: 'Katalog', href: '/kategori/' },
+  { label: 'Kategori', href: '/kategori/' },
   { label: 'Layanan', href: '/layanan/' },
-  { label: 'Portofolio', href: '/portofolio/' },
-  { label: 'Artikel', href: '/artikel/' },
   { label: 'Tentang Kami', href: '/tentang/' },
 ];
 
-const mobileLinks = [...primaryLinks, { label: 'Kontak', href: '/kontak/' }];
+const rightLinks = [
+  { label: 'Portofolio', href: '/portofolio/' },
+  { label: 'Artikel', href: '/artikel/' },
+  { label: 'Kontak', href: '/kontak/' },
+];
 ---
 <!-- Top Announcement / CTA Bar -->
 <div class="announce-bar" id="announce-bar">
@@ -29,32 +31,31 @@ const mobileLinks = [...primaryLinks, { label: 'Kontak', href: '/kontak/' }];
   id="site-header"
 >
   <div class="container header-grid">
-    <!-- Left Brand Wordmark -->
-    <a class="wordmark wordmark--left" href="/" aria-label={`${site.brand} — Beranda`}>
-      {site.brand}<span class="wordmark-dot" aria-hidden="true"></span>
-    </a>
-
-    <!-- Centered Primary Navigation (Desktop) -->
-    <nav class="nav-center" aria-label="Navigasi utama">
-      {primaryLinks.map((item) => (
+    <!-- Left Navigation (Desktop) -->
+    <nav class="nav-group nav-group--left" aria-label="Navigasi utama kiri">
+      {leftLinks.map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
           {item.label}
         </a>
       ))}
     </nav>
 
-    <!-- Right Consultation Action -->
-    <div class="nav-actions">
+    <!-- Centered Brand Wordmark -->
+    <a class="wordmark wordmark--center" href="/" aria-label={`${site.brand} — Beranda`}>
+      {site.brand}<span class="wordmark-dot" aria-hidden="true"></span>
+    </a>
+
+    <!-- Right Navigation + Compact WhatsApp Icon (Desktop) -->
+    <div class="nav-group nav-group--right">
+      <nav class="nav-right-links" aria-label="Navigasi utama kanan">
+        {rightLinks.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
       <a
-        class="nav-btn"
-        href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir serah terima jabatan.')}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Konsultasi
-      </a>
-      <a
-        class="nav-wa-icon nav-wa-icon--mobile"
+        class="nav-wa-icon"
         href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir sertijab.')}
         target="_blank"
         rel="noopener noreferrer"
@@ -81,7 +82,7 @@ const mobileLinks = [...primaryLinks, { label: 'Kontak', href: '/kontak/' }];
 
   <!-- Mobile Navigation Drawer -->
   <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi mobile">
-    {mobileLinks.map((item) => (
+    {[...leftLinks, ...rightLinks].map((item) => (
       <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
         {item.label}
       </a>
@@ -92,7 +93,7 @@ const mobileLinks = [...primaryLinks, { label: 'Kontak', href: '/kontak/' }];
       target="_blank"
       rel="noopener noreferrer"
     >
-      Konsultasi via WhatsApp
+      Konsultasi WhatsApp
     </a>
   </nav>
 </header>
