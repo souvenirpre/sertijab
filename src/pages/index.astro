@@ -185,76 +185,69 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- SECTION 5 — FEATURED COLLECTION (Non-Plaque Executive Picks) -->
-  <section class="section section--white section--ruled">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Koleksi unggulan</span>
-          <h2 class="h2-editorial">Pilihan untuk Momen Istimewa</h2>
-          <p>
-            Melengkapi plakat dan miniatur, berikut arah hadiah personal dan fungsional yang pantas untuk pimpinan maupun tamu kehormatan.
-          </p>
-        </div>
-      </div>
+  <!-- SECTION 5 — FEATURED COLLECTION (Asymmetric Editorial Mosaic matching reference layout) -->
+  <section class="section section--white section--ruled editorial-showcase-section" id="koleksi-unggulan">
+    <div class="editorial-showcase">
+      <a
+        class="showcase-tile showcase-tile--lead"
+        href={`/kontak/?produk=${encodeURIComponent(featuredLead.title)}`}
+        aria-label={`${featuredLead.title} — ${featuredLead.category}`}
+      >
+        <img
+          src={featuredLead.image}
+          alt={featuredLead.imageAlt}
+          width="1152"
+          height="864"
+          loading="lazy"
+        />
+        <span class="showcase-tile__cap">
+          <span class="showcase-tile__tag">{featuredLead.label}</span>
+          <strong>{featuredLead.title}</strong>
+        </span>
+      </a>
 
-      <div class="featured-layout">
-        <article class="featured-main">
+      <div class="showcase-stack">
+        {featuredSide.map((item) => (
           <a
-            class="img-frame"
-            href={`/kontak/?produk=${encodeURIComponent(featuredLead.title)}`}
-            style="display: block;"
+            class="showcase-tile showcase-tile--sub"
+            href={`/kontak/?produk=${encodeURIComponent(item.title)}`}
+            aria-label={`${item.title} — ${item.category}`}
           >
             <img
-              src={featuredLead.image}
-              alt={featuredLead.imageAlt}
-              width="1000"
-              height="760"
+              src={item.image}
+              alt={item.imageAlt}
+              width="1152"
+              height="864"
               loading="lazy"
             />
+            <span class="showcase-tile__cap">
+              <span class="showcase-tile__tag">{item.label}</span>
+              <strong>{item.title}</strong>
+            </span>
           </a>
-          <span class="concept-tag">{featuredLead.label} · {featuredLead.category}</span>
-          <h3>{featuredLead.title}</h3>
-          <p>{featuredLead.desc}</p>
+        ))}
+      </div>
+
+      <div class="showcase-copy">
+        <span class="showcase-eyebrow">[02 / KOLEKSI UNGGULAN]</span>
+
+        <div class="showcase-copy__bottom">
+          <h2 class="showcase-title">
+            PILIHAN<br />
+            UNTUK MOMEN<br />
+            ISTIMEWA.
+          </h2>
+          <p class="showcase-desc">
+            Rangkaian paket unggulan SertijabKu — mulai dari gift box kulit, hampers kayu tenun, hingga paket eksekutif modern — dirancang serasi untuk pimpinan dan tamu kehormatan.
+          </p>
           <a
-            class="text-cta"
-            href={waLink(featuredLead.waText)}
+            class="text-cta showcase-cta"
+            href={waLink('Halo SertijabKu, saya ingin konsultasi koleksi unggulan (Gift Box Kulit, Hampers Kayu Tenun, atau Paket Eksekutif Modern).')}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Tanyakan produk <span aria-hidden="true">↗</span>
+            Konsultasikan pilihan <span aria-hidden="true">↗</span>
           </a>
-        </article>
-
-        <div class="featured-side">
-          {featuredSide.map((item) => (
-            <article class="featured-sub">
-              <a
-                class="img-frame"
-                href={`/kontak/?produk=${encodeURIComponent(item.title)}`}
-                style="display: block;"
-              >
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  width="800"
-                  height="560"
-                  loading="lazy"
-                />
-              </a>
-              <span class="concept-tag">{item.label} · {item.category}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-              <a
-                class="text-cta"
-                href={waLink(item.waText)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Konsultasikan konsep <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          ))}
         </div>
       </div>
     </div>
@@ -486,3 +479,255 @@ const faqSchema = {
   <!-- SECTION 12 — FINAL CTA -->
   <CtaSection />
 </BaseLayout>
+
+<style>
+  /* Asymmetric editorial mosaic for Section 5 (Pilihan untuk Momen Istimewa) */
+  .editorial-showcase-section {
+    padding-block: clamp(44px, 5.5vw, 76px);
+  }
+
+  .editorial-showcase {
+    width: min(1300px, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.88fr) minmax(0, 1.02fr) minmax(0, 1.48fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .showcase-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .showcase-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--soft);
+    border-radius: 0;
+    min-height: 0;
+  }
+
+  .showcase-tile--lead {
+    height: clamp(430px, 43vw, 560px);
+  }
+
+  .showcase-tile--sub {
+    height: 100%;
+  }
+
+  .showcase-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transition: transform 0.65s var(--ease);
+  }
+
+  .showcase-tile--lead img {
+    object-position: 48% 52%;
+  }
+
+  .showcase-stack .showcase-tile:first-child img {
+    object-position: 47% 50%;
+  }
+
+  .showcase-stack .showcase-tile:last-child img {
+    object-position: 50% 50%;
+  }
+
+  .showcase-tile:hover img,
+  .showcase-tile:focus-visible img {
+    transform: scale(1.035);
+  }
+
+  .showcase-tile__cap {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 28px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--white);
+    background: linear-gradient(to top, rgba(18, 34, 47, 0.72), rgba(18, 34, 47, 0));
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+    pointer-events: none;
+  }
+
+  .showcase-tile:hover .showcase-tile__cap,
+  .showcase-tile:focus-visible .showcase-tile__cap {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .showcase-tile__tag {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .showcase-tile__cap strong {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .showcase-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2px 4px 4px clamp(18px, 2.8vw, 44px);
+    min-height: 0;
+  }
+
+  .showcase-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+
+  .showcase-copy__bottom {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .showcase-title {
+    margin: 0 0 18px;
+    font-family: var(--sans);
+    font-size: clamp(30px, 3.3vw, 48px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .showcase-desc {
+    margin: 0 0 18px;
+    max-width: 39ch;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  .showcase-cta {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Tablet: editorial mosaic spans full width with clean copy column below */
+  @media (max-width: 1023px) {
+    .editorial-showcase {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .showcase-tile--lead {
+      height: clamp(320px, 44vw, 420px);
+    }
+
+    .showcase-stack {
+      gap: 12px;
+    }
+
+    .showcase-copy {
+      grid-column: 1 / -1;
+      padding: 18px 0 0;
+      gap: 16px;
+    }
+
+    .showcase-copy__bottom {
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .showcase-title {
+      font-size: clamp(28px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .showcase-desc {
+      max-width: 60ch;
+      margin-bottom: 14px;
+    }
+  }
+
+  /* Mobile: uncropped full lead photo + paired 2-up sub photos + clean copy */
+  @media (max-width: 720px) {
+    .editorial-showcase-section {
+      padding-block: 40px;
+    }
+
+    .editorial-showcase {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .showcase-tile {
+      border-radius: 0;
+    }
+
+    .showcase-tile--lead {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .showcase-stack {
+      grid-template-rows: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .showcase-tile--sub {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .showcase-tile__cap {
+      opacity: 1;
+      transform: none;
+      padding: 20px 10px 8px;
+    }
+
+    .showcase-tile__cap strong {
+      font-size: 11px;
+    }
+
+    .showcase-tile__tag {
+      display: none;
+    }
+
+    .showcase-copy {
+      padding: 18px 0 0;
+      gap: 14px;
+    }
+
+    .showcase-eyebrow {
+      font-size: 10.5px;
+    }
+
+    .showcase-title {
+      font-size: clamp(28px, 8.2vw, 36px);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .showcase-desc {
+      font-size: 13.5px;
+      line-height: 1.58;
+      margin-bottom: 14px;
+    }
+  }
+</style>
