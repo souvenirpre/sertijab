@@ -707,18 +707,18 @@ const faqSchema = {
 
   /* Containers */
   .lp-container {
-    width: min(1160px, calc(100% - 2 * var(--gutter)));
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
   }
 
   .lp-container-wide {
-    width: min(1240px, calc(100% - 2 * var(--gutter)));
+    width: min(1360px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
   }
 
   /* Sections & Surfaces */
   .lp-section {
-    padding-block: clamp(44px, 5vw, 72px);
+    padding-block: clamp(56px, 7.5vw, 112px);
   }
 
   .lp-section--white {
@@ -734,7 +734,7 @@ const faqSchema = {
   }
 
   .lp-section--navy {
-    background: #1a242b;
+    background: var(--navy);
     color: var(--ivory);
   }
 
@@ -745,9 +745,9 @@ const faqSchema = {
   /* Typography */
   .lp-eyebrow {
     display: inline-block;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
     font-family: var(--sans);
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -761,9 +761,9 @@ const faqSchema = {
   .lp-h2 {
     margin: 0;
     font-family: var(--serif);
-    font-size: clamp(26px, 2.9vw, 38px);
+    font-size: clamp(32px, 3.8vw, 52px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.02em;
     color: var(--navy);
   }
@@ -773,24 +773,24 @@ const faqSchema = {
   }
 
   .lp-lead {
-    margin: 0 0 14px;
-    font-size: clamp(15px, 1.12vw, 16.5px);
-    line-height: 1.62;
+    margin: 0 0 18px;
+    font-size: clamp(17px, 1.35vw, 19.5px);
+    line-height: 1.66;
     color: var(--charcoal);
   }
 
   .lp-body {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.62;
+    font-size: clamp(15.5px, 1.15vw, 16.5px);
+    line-height: 1.68;
     color: var(--muted);
   }
 
   .lp-gold-rule {
     display: block;
-    width: 44px;
+    width: 56px;
     height: 1px;
-    margin-top: 18px;
+    margin-top: 24px;
     background: var(--gold);
   }
 
@@ -799,17 +799,17 @@ const faqSchema = {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 18px 32px;
-    margin-bottom: clamp(24px, 3vw, 36px);
+    gap: 24px 40px;
+    margin-bottom: clamp(32px, 4vw, 52px);
   }
 
   .lp-head__copy {
-    max-width: 58ch;
+    max-width: 62ch;
   }
 
   .lp-head__copy .lp-body {
-    margin-top: 10px;
-    max-width: 52ch;
+    margin-top: 14px;
+    max-width: 54ch;
   }
 
   /* Buttons & Links */
@@ -817,11 +817,11 @@ const faqSchema = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 22px;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 26px;
     font-family: var(--sans);
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.015em;
     border-radius: 4px;
@@ -884,12 +884,12 @@ const faqSchema = {
   .lp-link {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 13.5px;
+    gap: 8px;
+    font-size: 14.5px;
     font-weight: 500;
     letter-spacing: 0.015em;
     color: var(--navy);
-    padding-bottom: 3px;
+    padding-bottom: 4px;
     border-bottom: 1px solid var(--gold);
     white-space: nowrap;
     flex-shrink: 0;
@@ -972,14 +972,14 @@ const faqSchema = {
   /* ---------- SECTION 2: HERO ---------- */
   .lp-hero {
     position: relative;
-    min-height: clamp(500px, 78svh, 660px);
+    min-height: clamp(600px, 88svh, 840px);
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: #171614;
+    background: var(--navy-deep);
     color: var(--white);
     padding-top: calc(var(--announce-h) + var(--header-h));
-    padding-bottom: clamp(44px, 5vw, 68px);
+    padding-bottom: clamp(52px, 6vw, 84px);
   }
 
   .lp-hero__media {
@@ -998,38 +998,38 @@ const faqSchema = {
     inset: 0;
     z-index: 1;
     background:
-      linear-gradient(96deg, rgba(16, 15, 13, 0.56) 0%, rgba(16, 15, 13, 0.28) 42%, rgba(16, 15, 13, 0.05) 74%, rgba(16, 15, 13, 0.06) 100%),
-      linear-gradient(180deg, rgba(16, 15, 13, 0.28) 0%, rgba(16, 15, 13, 0) 24%, rgba(16, 15, 13, 0.14) 100%);
+      linear-gradient(96deg, rgba(13, 28, 39, 0.84) 0%, rgba(13, 28, 39, 0.56) 44%, rgba(13, 28, 39, 0.16) 78%, rgba(13, 28, 39, 0.24) 100%),
+      linear-gradient(180deg, rgba(13, 28, 39, 0.48) 0%, rgba(13, 28, 39, 0) 24%, rgba(13, 28, 39, 0.34) 100%);
     pointer-events: none;
   }
 
   .lp-hero__inner {
     position: relative;
     z-index: 2;
-    width: min(1160px, calc(100% - 2 * var(--gutter)));
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
   }
 
   .lp-hero__copy {
-    max-width: 560px;
+    max-width: 680px;
   }
 
   .lp-hero__eyebrow {
     display: inline-block;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #ead7ad;
+    color: #e4c995;
   }
 
   .lp-hero__title {
-    margin: 0 0 16px;
+    margin: 0 0 22px;
     font-family: var(--serif);
-    font-size: clamp(34px, 4.4vw, 58px);
+    font-size: clamp(42px, 5.4vw, 76px);
     font-weight: 500;
-    line-height: 1.05;
+    line-height: 1.04;
     letter-spacing: -0.02em;
     color: var(--white);
   }
@@ -1037,34 +1037,34 @@ const faqSchema = {
   .lp-hero__title em {
     font-style: italic;
     font-weight: 500;
-    color: #f4e6c7;
+    color: #f3e4c3;
   }
 
   .lp-hero__sub {
-    margin: 0 0 26px;
-    max-width: 46ch;
-    font-size: clamp(14.5px, 1.12vw, 16px);
-    line-height: 1.6;
-    color: rgba(248, 246, 241, 0.92);
+    margin: 0 0 32px;
+    max-width: 50ch;
+    font-size: clamp(16px, 1.3vw, 18.5px);
+    line-height: 1.62;
+    color: rgba(248, 246, 241, 0.9);
   }
 
   .lp-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 12px;
+    gap: 12px 14px;
   }
 
   .lp-hero__scroll {
     position: absolute;
     left: 50%;
-    bottom: 18px;
+    bottom: 22px;
     transform: translateX(-50%);
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    font-size: 10px;
+    gap: 8px;
+    font-size: 10.5px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: rgba(248, 246, 241, 0.78);
@@ -1076,7 +1076,7 @@ const faqSchema = {
 
   .lp-hero__scroll-line {
     width: 1px;
-    height: 22px;
+    height: 26px;
     background: linear-gradient(to bottom, rgba(248, 246, 241, 0.8), rgba(248, 246, 241, 0));
   }
 
@@ -1084,24 +1084,24 @@ const faqSchema = {
   .lp-trust {
     background: var(--ivory);
     border-bottom: 1px solid var(--border);
-    padding-block: clamp(18px, 2.2vw, 24px);
+    padding-block: clamp(22px, 2.8vw, 32px);
   }
 
   .lp-trust__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 24px;
+    gap: 20px 28px;
   }
 
   .lp-trust__item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   .lp-trust__icon {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -1113,25 +1113,25 @@ const faqSchema = {
   }
 
   .lp-trust__icon svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 
   .lp-trust__text {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
   }
 
   .lp-trust__text strong {
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--navy);
     line-height: 1.25;
   }
 
   .lp-trust__text span {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--muted);
     line-height: 1.35;
   }
@@ -1140,17 +1140,17 @@ const faqSchema = {
   .lp-intro {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(24px, 4vw, 60px);
+    gap: clamp(28px, 5vw, 80px);
     align-items: start;
   }
 
   .lp-intro__quote {
-    margin: 18px 0 0;
-    padding-top: 14px;
+    margin: 22px 0 0;
+    padding-top: 18px;
     border-top: 1px solid var(--border);
     font-family: var(--serif);
     font-style: italic;
-    font-size: clamp(18px, 1.45vw, 21px);
+    font-size: clamp(20px, 1.8vw, 24px);
     color: var(--navy);
     line-height: 1.35;
   }
@@ -1159,8 +1159,8 @@ const faqSchema = {
   .lp-showcase {
     display: grid;
     grid-template-columns: minmax(0, 1.88fr) minmax(0, 1.02fr) minmax(0, 1.48fr);
-    grid-template-rows: clamp(360px, 34vw, 460px);
-    gap: 12px;
+    grid-template-rows: clamp(430px, 42vw, 560px);
+    gap: 14px;
     align-items: stretch;
   }
 
@@ -1168,7 +1168,7 @@ const faqSchema = {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
+    gap: 14px;
     height: 100%;
     min-height: 0;
   }
@@ -1209,7 +1209,7 @@ const faqSchema = {
 
   .lp-showcase__tile:hover img,
   .lp-showcase__tile:focus-visible img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .lp-showcase__cap {
@@ -1217,12 +1217,12 @@ const faqSchema = {
     inset-inline: 0;
     bottom: 0;
     z-index: 2;
-    padding: 32px 16px 14px;
+    padding: 36px 18px 16px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     color: var(--white);
-    background: linear-gradient(to top, rgba(18, 17, 15, 0.62), rgba(18, 17, 15, 0));
+    background: linear-gradient(to top, rgba(13, 28, 39, 0.78), rgba(13, 28, 39, 0));
     opacity: 0;
     transform: translateY(6px);
     transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
@@ -1236,14 +1236,14 @@ const faqSchema = {
   }
 
   .lp-showcase__cap small {
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgba(248, 246, 241, 0.8);
   }
 
   .lp-showcase__cap strong {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.3;
   }
@@ -1254,7 +1254,7 @@ const faqSchema = {
     justify-content: space-between;
     height: 100%;
     min-height: 0;
-    padding: 2px 4px 2px clamp(16px, 2.2vw, 36px);
+    padding: 4px 4px 4px clamp(18px, 2.6vw, 44px);
   }
 
   .lp-showcase__index {
@@ -1265,24 +1265,24 @@ const faqSchema = {
 
   .lp-showcase__bottom {
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 24px;
   }
 
   .lp-showcase__title {
-    margin: 0 0 12px;
-    font-size: clamp(26px, 2.5vw, 36px);
-    line-height: 1.08;
+    margin: 0 0 16px;
+    font-size: clamp(32px, 3.2vw, 46px);
+    line-height: 1.06;
   }
 
   .lp-showcase__bottom .lp-body {
     max-width: 38ch;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
   }
 
   .lp-showcase__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 20px;
+    gap: 16px 22px;
     align-items: center;
   }
 
@@ -1290,7 +1290,7 @@ const faqSchema = {
   .lp-catalog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 26px) clamp(16px, 1.8vw, 22px);
+    gap: clamp(24px, 2.8vw, 36px) clamp(18px, 2vw, 28px);
   }
 
   .lp-product-card {
@@ -1304,7 +1304,7 @@ const faqSchema = {
   }
 
   .lp-product-card:hover {
-    border-color: #c8bfb0;
+    border-color: #c5bfb2;
   }
 
   .lp-product-card__media {
@@ -1323,31 +1323,31 @@ const faqSchema = {
   }
 
   .lp-product-card:hover .lp-product-card__media img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .lp-product-card__body {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 16px 18px 18px;
+    padding: 20px 22px 22px;
   }
 
   .lp-product-card__meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 7px;
-    font-size: 10.5px;
+    margin-bottom: 10px;
+    font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .lp-product-card__body h3 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-family: var(--serif);
-    font-size: clamp(18.5px, 1.45vw, 21px);
+    font-size: clamp(21px, 1.8vw, 24px);
     font-weight: 500;
     line-height: 1.2;
     color: var(--navy);
@@ -1358,9 +1358,9 @@ const faqSchema = {
   }
 
   .lp-product-card__body p {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    line-height: 1.54;
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.56;
     color: var(--muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -1370,31 +1370,30 @@ const faqSchema = {
 
   .lp-product-card__body .lp-card-link {
     margin-top: auto;
-    font-size: 13px;
   }
 
   .lp-catalog-foot {
-    margin-top: clamp(24px, 3vw, 36px);
-    padding-top: 20px;
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: 26px;
     border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 28px;
+    gap: 18px 32px;
     flex-wrap: wrap;
   }
 
   .lp-catalog-foot p {
     margin: 0;
-    font-size: 14px;
+    font-size: 15.5px;
     color: var(--charcoal);
   }
 
-  /* ---------- SECTION 7: CUSTOM DESIGN (REFINED DARK SLATE-NAVY) ---------- */
+  /* ---------- SECTION 7: CUSTOM DESIGN (DARK NAVY) ---------- */
   .lp-custom {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: clamp(28px, 4vw, 60px);
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: clamp(36px, 5vw, 80px);
     align-items: center;
   }
 
@@ -1407,7 +1406,7 @@ const faqSchema = {
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 6px;
-    background: #141a1e;
+    background: var(--navy-deep);
   }
 
   .lp-custom__frame img {
@@ -1417,54 +1416,54 @@ const faqSchema = {
   }
 
   .lp-custom__media figcaption {
-    margin-top: 10px;
-    font-size: 12px;
+    margin-top: 12px;
+    font-size: 12.5px;
     color: rgba(248, 246, 241, 0.65);
     line-height: 1.5;
   }
 
   .lp-custom__lead {
-    margin: 12px 0 22px;
-    font-size: 14.5px;
-    line-height: 1.62;
+    margin: 18px 0 28px;
+    font-size: clamp(16px, 1.2vw, 17.5px);
+    line-height: 1.66;
     color: rgba(248, 246, 241, 0.84);
     max-width: 52ch;
   }
 
   .lp-custom__list {
     list-style: none;
-    margin: 0 0 26px;
+    margin: 0 0 32px;
     padding: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .lp-custom__list li {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 10px;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
     align-items: baseline;
-    padding: 11px 0;
+    padding: 15px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .lp-custom__num {
     font-family: var(--serif);
-    font-size: 15px;
+    font-size: 17px;
     color: #d3b986;
   }
 
   .lp-custom__list strong {
     display: block;
-    font-size: 14px;
+    font-size: 15.5px;
     font-weight: 500;
     color: var(--ivory);
-    margin-bottom: 1px;
+    margin-bottom: 2px;
   }
 
   .lp-custom__list div span {
     display: block;
-    font-size: 12.5px;
-    line-height: 1.48;
+    font-size: 13.5px;
+    line-height: 1.5;
     color: rgba(248, 246, 241, 0.68);
   }
 
@@ -1472,7 +1471,7 @@ const faqSchema = {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 22px;
+    gap: 16px 26px;
   }
 
   /* ---------- SECTION 8: WHY SERTIJABKU ---------- */
@@ -1482,16 +1481,16 @@ const faqSchema = {
 
   .lp-why-row {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: 12px 28px;
+    grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px 36px;
     align-items: baseline;
-    padding: clamp(16px, 2vw, 22px) 0;
+    padding: clamp(22px, 2.8vw, 34px) 0;
     border-bottom: 1px solid var(--border);
   }
 
   .lp-why-row__num {
     font-family: var(--serif);
-    font-size: clamp(24px, 2.2vw, 30px);
+    font-size: clamp(32px, 3vw, 44px);
     font-weight: 500;
     line-height: 1;
     color: var(--gold);
@@ -1500,16 +1499,16 @@ const faqSchema = {
   .lp-why-row h3 {
     margin: 0;
     font-family: var(--serif);
-    font-size: clamp(19px, 1.55vw, 22px);
+    font-size: clamp(23px, 2vw, 28px);
     font-weight: 500;
-    line-height: 1.24;
+    line-height: 1.2;
     color: var(--navy);
   }
 
   .lp-why-row p {
     margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     color: var(--muted);
     max-width: 52ch;
   }
@@ -1522,15 +1521,15 @@ const faqSchema = {
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px 26px;
+    gap: 28px 32px;
   }
 
   .lp-timeline::before {
     content: '';
     position: absolute;
-    top: 20px;
-    left: 20px;
-    right: 20px;
+    top: 23px;
+    left: 24px;
+    right: 24px;
     height: 1px;
     background: #cec7b9;
     z-index: 0;
@@ -1545,31 +1544,31 @@ const faqSchema = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 16px;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 22px;
     border-radius: 50%;
     border: 1px solid var(--gold);
     background: var(--beige);
     font-family: var(--serif);
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--navy);
   }
 
   .lp-timeline__step h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-family: var(--serif);
-    font-size: clamp(18.5px, 1.5vw, 21px);
+    font-size: clamp(22px, 1.9vw, 25px);
     font-weight: 500;
-    line-height: 1.22;
+    line-height: 1.2;
     color: var(--navy);
   }
 
   .lp-timeline__step p {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.58;
+    font-size: 15px;
+    line-height: 1.62;
     color: var(--muted);
   }
 
@@ -1577,15 +1576,15 @@ const faqSchema = {
   .lp-masonry {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    grid-template-rows: clamp(380px, 36vw, 470px);
-    gap: 12px;
+    grid-template-rows: clamp(460px, 44vw, 580px);
+    gap: 14px;
   }
 
   .lp-masonry__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
+    gap: 14px;
     height: 100%;
     min-height: 0;
   }
@@ -1614,7 +1613,7 @@ const faqSchema = {
 
   .lp-masonry__item:hover img,
   .lp-masonry__item:focus-visible img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .lp-masonry__overlay {
@@ -1622,51 +1621,51 @@ const faqSchema = {
     inset-inline: 0;
     bottom: 0;
     z-index: 2;
-    padding: 48px 16px 14px;
-    background: linear-gradient(to top, rgba(18, 17, 15, 0.68) 0%, rgba(18, 17, 15, 0.24) 55%, rgba(18, 17, 15, 0) 100%);
+    padding: 56px 20px 18px;
+    background: linear-gradient(to top, rgba(13, 28, 39, 0.84) 0%, rgba(13, 28, 39, 0.42) 55%, rgba(13, 28, 39, 0) 100%);
     color: var(--white);
   }
 
   .lp-masonry__item--lead .lp-masonry__overlay {
-    padding: 60px 22px 20px;
+    padding: 72px 28px 26px;
   }
 
   .lp-masonry__tag {
     display: block;
-    margin-bottom: 4px;
-    font-size: 9.5px;
+    margin-bottom: 5px;
+    font-size: 10.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ead7ad;
+    color: #e4c995;
   }
 
   .lp-masonry__overlay h3 {
     margin: 0;
     font-family: var(--serif);
-    font-size: clamp(16px, 1.25vw, 18.5px);
+    font-size: clamp(18px, 1.5vw, 21px);
     font-weight: 500;
     line-height: 1.2;
     color: var(--white);
   }
 
   .lp-masonry__item--lead .lp-masonry__overlay h3 {
-    font-size: clamp(21px, 1.85vw, 26px);
-    margin-bottom: 4px;
+    font-size: clamp(24px, 2.4vw, 32px);
+    margin-bottom: 6px;
   }
 
   .lp-masonry__overlay p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.48;
-    color: rgba(248, 246, 241, 0.88);
-    max-width: 44ch;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: rgba(248, 246, 241, 0.86);
+    max-width: 46ch;
   }
 
   /* ---------- SECTION 11: ARTIKEL ---------- */
   .lp-journal {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(28px, 3.8vw, 52px);
+    gap: clamp(32px, 4.5vw, 64px);
     align-items: start;
   }
 
@@ -1675,7 +1674,7 @@ const faqSchema = {
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     background: var(--beige);
   }
 
@@ -1687,15 +1686,15 @@ const faqSchema = {
   }
 
   .lp-journal__lead:hover .lp-journal__lead-media img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .lp-journal__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 12px;
-    margin-bottom: 6px;
-    font-size: 10.5px;
+    gap: 8px 14px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -1707,11 +1706,11 @@ const faqSchema = {
   }
 
   .lp-journal__lead h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-family: var(--serif);
-    font-size: clamp(21px, 1.9vw, 26px);
+    font-size: clamp(24px, 2.3vw, 31px);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.18;
     color: var(--navy);
   }
 
@@ -1721,11 +1720,11 @@ const faqSchema = {
   }
 
   .lp-journal__lead p {
-    margin: 0 0 12px;
-    font-size: 14px;
-    line-height: 1.6;
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.65;
     color: var(--muted);
-    max-width: 54ch;
+    max-width: 56ch;
   }
 
   .lp-journal__list {
@@ -1734,10 +1733,10 @@ const faqSchema = {
 
   .lp-journal__item {
     display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 16px;
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
     align-items: center;
-    padding: 15px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -1757,13 +1756,13 @@ const faqSchema = {
   }
 
   .lp-journal__item:hover .lp-journal__thumb img {
-    transform: scale(1.035);
+    transform: scale(1.04);
   }
 
   .lp-journal__item h3 {
-    margin: 0 0 6px;
+    margin: 0 0 10px;
     font-family: var(--serif);
-    font-size: clamp(17px, 1.3vw, 19px);
+    font-size: clamp(19px, 1.55vw, 22px);
     font-weight: 500;
     line-height: 1.24;
     color: var(--navy);
@@ -1773,13 +1772,13 @@ const faqSchema = {
   .lp-faq {
     display: grid;
     grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    gap: clamp(28px, 4.5vw, 64px);
+    gap: clamp(32px, 5vw, 80px);
     align-items: start;
   }
 
   .lp-faq__side .lp-body {
-    margin: 12px 0 18px;
-    max-width: 38ch;
+    margin: 16px 0 24px;
+    max-width: 40ch;
   }
 
   .lp-faq__list {
@@ -1796,10 +1795,10 @@ const faqSchema = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    padding: 16px 0;
+    gap: 20px;
+    padding: 22px 0;
     font-family: var(--serif);
-    font-size: clamp(17.5px, 1.4vw, 19.5px);
+    font-size: clamp(20px, 1.8vw, 23px);
     font-weight: 500;
     line-height: 1.28;
     color: var(--navy);
@@ -1816,8 +1815,8 @@ const faqSchema = {
 
   .lp-faq__icon {
     position: relative;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
   }
 
@@ -1828,7 +1827,7 @@ const faqSchema = {
     left: 0;
     right: 0;
     top: 50%;
-    height: 1.4px;
+    height: 1.5px;
     background: var(--gold-ink);
     transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
   }
@@ -1843,16 +1842,16 @@ const faqSchema = {
   }
 
   .lp-faq__panel {
-    padding: 0 32px 16px 0;
+    padding: 0 36px 22px 0;
     animation: lpFaqIn 0.26s var(--ease);
   }
 
   .lp-faq__panel p {
     margin: 0;
-    font-size: 14px;
-    line-height: 1.62;
+    font-size: 15.5px;
+    line-height: 1.66;
     color: var(--muted);
-    max-width: 60ch;
+    max-width: 62ch;
   }
 
   @keyframes lpFaqIn {
@@ -1866,13 +1865,13 @@ const faqSchema = {
     }
   }
 
-  /* ---------- SECTION 13: FINAL CTA (Neutral Dark Charcoal Overlay) ---------- */
+  /* ---------- SECTION 13: FINAL CTA ---------- */
   .lp-cta {
     position: relative;
     overflow: hidden;
-    background: #17191b;
+    background: var(--navy-deep);
     color: var(--white);
-    padding-block: clamp(56px, 6.5vw, 88px);
+    padding-block: clamp(72px, 9vw, 128px);
   }
 
   .lp-cta__bg {
@@ -1883,7 +1882,7 @@ const faqSchema = {
     max-width: none;
     object-fit: cover;
     object-position: center;
-    opacity: 0.26;
+    opacity: 0.22;
     z-index: 0;
   }
 
@@ -1891,7 +1890,7 @@ const faqSchema = {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(18, 19, 20, 0.72) 0%, rgba(18, 19, 20, 0.62) 50%, rgba(18, 19, 20, 0.78) 100%);
+    background: linear-gradient(180deg, rgba(13, 28, 39, 0.88) 0%, rgba(20, 43, 58, 0.78) 50%, rgba(13, 28, 39, 0.92) 100%);
     pointer-events: none;
   }
 
@@ -1899,24 +1898,24 @@ const faqSchema = {
     position: relative;
     z-index: 2;
     text-align: center;
-    max-width: 680px;
+    max-width: 780px;
   }
 
   .lp-cta__title {
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     font-family: var(--serif);
-    font-size: clamp(28px, 3.6vw, 46px);
+    font-size: clamp(34px, 4.8vw, 60px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.02em;
     color: var(--white);
   }
 
   .lp-cta__sub {
-    margin: 0 auto 26px;
-    max-width: 46ch;
-    font-size: 15px;
-    line-height: 1.6;
+    margin: 0 auto 34px;
+    max-width: 48ch;
+    font-size: clamp(16px, 1.3vw, 18.5px);
+    line-height: 1.62;
     color: rgba(248, 246, 241, 0.86);
   }
 
@@ -2034,7 +2033,7 @@ const faqSchema = {
 
     .lp-hero__scrim {
       background:
-        linear-gradient(180deg, rgba(16, 15, 13, 0.38) 0%, rgba(16, 15, 13, 0.18) 38%, rgba(16, 15, 13, 0.66) 76%, rgba(16, 15, 13, 0.78) 100%);
+        linear-gradient(180deg, rgba(13, 28, 39, 0.56) 0%, rgba(13, 28, 39, 0.34) 36%, rgba(13, 28, 39, 0.84) 76%, rgba(13, 28, 39, 0.92) 100%);
     }
 
     .lp-hero__eyebrow {

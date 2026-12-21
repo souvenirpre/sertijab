@@ -6,9 +6,9 @@
    ========================================================================== */
 
 :root {
-  --navy: #162632;
-  --navy-deep: #111c24;
-  --navy-hover: #213442;
+  --navy: #142b3a;
+  --navy-deep: #0d1c27;
+  --navy-hover: #1e3b4e;
   --gold: #b69a68;
   --gold-ink: #846a3f; /* Accessible contrast on ivory/white */
   --ivory: #f8f6f1;
@@ -24,12 +24,12 @@
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 
-  --max-w: 1180px;
-  --max-w-wide: 1280px;
-  --gutter: clamp(18px, 3.5vw, 44px);
-  --section-py: clamp(44px, 5vw, 72px);
-  --announce-h: 32px;
-  --header-h: 64px;
+  --max-w: 1280px;
+  --max-w-wide: 1440px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-py: clamp(56px, 6vw, 96px);
+  --announce-h: 34px;
+  --header-h: 72px;
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -418,11 +418,11 @@ textarea {
 }
 
 .nav-center a {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--charcoal);
-  padding-block: 5px;
+  padding-block: 6px;
   position: relative;
   white-space: nowrap;
 }
@@ -462,9 +462,9 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 36px;
-  padding: 0 16px;
-  font-size: 13px;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 13.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--white);
@@ -505,7 +505,7 @@ textarea {
   display: inline-flex;
   align-items: baseline;
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
