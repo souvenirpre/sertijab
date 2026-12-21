@@ -1,11 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CtaSection from '../components/CtaSection.astro';
 import {
   site,
   whyChooseUs,
-  personalisationOptions,
-  orderProcess,
   homepageFaqs,
   waLink,
 } from '../data/site.js';
@@ -18,12 +15,79 @@ import { articles } from '../data/articles.js';
 
 const featuredLead = featuredCollection[0];
 const featuredSide = featuredCollection.slice(1);
+const pfLead = portfolioItems[0];
+const pfSupport = portfolioItems.slice(1, 5);
 const leadArticle = articles[0];
-const sideArticles = articles.slice(1);
+const sideArticles = articles.slice(1, 4);
 
-const catLandscape = productCategories;
-const pfSquares = [];
-const pfLandscapes = portfolioItems;
+const trustItems = [
+  {
+    title: 'Desain Custom',
+    desc: 'Selaras dengan identitas instansi',
+    icon: 'compass',
+  },
+  {
+    title: 'Produksi Profesional',
+    desc: 'Terencana & terkontrol kualitasnya',
+    icon: 'layers',
+  },
+  {
+    title: 'Branding Eksklusif',
+    desc: 'Logo, nama, & kemasan resmi',
+    icon: 'award',
+  },
+  {
+    title: 'Pengiriman Indonesia',
+    desc: 'Pengemasan aman lintas kota',
+    icon: 'truck',
+  },
+];
+
+const customFeatures = [
+  {
+    title: 'Custom Logo Perusahaan',
+    note: 'Proporsi lambang instansi atau perusahaan dijaga sesuai file resmi.',
+  },
+  {
+    title: 'Custom Nama dan Jabatan',
+    note: 'Penulisan gelar, masa bakti, dan jabatan diverifikasi sebelum produksi.',
+  },
+  {
+    title: 'Pilihan Material Premium',
+    note: 'Kristal, kayu solid, kulit, logam satin, hingga kurasi gift set fungsional.',
+  },
+  {
+    title: 'Custom Packaging',
+    note: 'Hardbox eksklusif, kotak beludru, pita, hingga kartu ucapan bernuansa resmi.',
+  },
+  {
+    title: 'Desain Sesuai Kebutuhan Acara',
+    note: 'Menyesuaikan protokol pemerintahan, TNI/Polri, BUMN, swasta, dan organisasi.',
+  },
+];
+
+const simpleProcess = [
+  {
+    number: '01',
+    title: 'Konsultasi Kebutuhan',
+    desc: 'Sampaikan jenis acara, profil penerima, perkiraan jumlah, anggaran, dan tanggal penggunaan.',
+  },
+  {
+    number: '02',
+    title: 'Penyesuaian Desain',
+    desc: 'Tim membantu memilih produk, arah visual, personalisasi logo, nama, serta kemasan resmi.',
+  },
+  {
+    number: '03',
+    title: 'Produksi Souvenir',
+    desc: 'Setelah desain dan penawaran disetujui, pesanan diproduksi dengan pengecekan kualitas bertahap.',
+  },
+  {
+    number: '04',
+    title: 'Pengiriman',
+    desc: 'Paket dikemas aman dan dikirim sesuai alamat tujuan serta jadwal yang telah disepakati.',
+  },
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -40,17 +104,17 @@ const faqSchema = {
 ---
 <BaseLayout
   title="Souvenir & Memorabilia Serah Terima Jabatan"
-  description="SertijabKu menghadirkan souvenir eksklusif untuk momen serah terima jabatan, sebagai simbol penghormatan, apresiasi, dan kenangan atas perjalanan kepemimpinan."
+  description="SertijabKu menghadirkan souvenir custom eksklusif untuk acara serah terima jabatan, pelantikan, pisah sambut, dan penghargaan perusahaan maupun instansi."
   overlayHeader={true}
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
 
-  <!-- SECTION 2 — HERO (Pure Full-Bleed Background Video, No Blue Overlay) -->
-  <section class="hero">
+  <!-- SECTION 2 — HERO (Full-Bleed Luxury Editorial) -->
+  <section class="lp-hero" id="beranda">
     <video
-      class="hero-bg"
+      class="lp-hero__media"
       id="hero-video"
       autoplay
       muted
@@ -62,172 +126,201 @@ const faqSchema = {
     >
       <source src="/videos/hero-sertijab.mp4" type="video/mp4" />
     </video>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="kicker hero-kicker">SertijabKu &middot; Spesialis Souvenir Sertijab</span>
-        <h1 class="hero-title">
-          Jangan biarkan<br />
-          momen besar<br />
-          <em>terlewat biasa.</em>
+    <div class="lp-hero__scrim" aria-hidden="true"></div>
+
+    <div class="lp-container lp-hero__inner">
+      <div class="lp-hero__copy">
+        <span class="lp-hero__eyebrow">Premium Corporate Souvenir</span>
+        <h1 class="lp-hero__title">
+          Souvenir Sertijab<br />
+          untuk Momen yang<br />
+          <em>Berkesan.</em>
         </h1>
-        <p class="hero-lead">
-          Wujudkan penghormatan yang pantas dikenang lewat plakat, miniatur, dan gift set custom yang dirancang selaras dengan wibawa instansi Anda.
+        <p class="lp-hero__sub">
+          Souvenir custom eksklusif untuk acara serah terima jabatan, pelantikan, dan penghargaan perusahaan maupun instansi.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-hero-solid" href="#koleksi">
-            <span>Lihat Koleksi Pilihan</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <div class="hero-subcats" aria-label="Keunggulan layanan">
-          Custom Logo &amp; Nama &middot; Konsultasi Terarah &middot; Pengemasan Resmi
-        </div>
-      </div>
-    </div>
-    <a class="hero-scroll-cue" href="#pengantar" aria-label="Gulir ke bawah untuk menjelajahi SertijabKu">
-      <span>Gulir ke bawah</span>
-      <span class="hero-scroll-cue__line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-  <script>
-    const heroVideo = document.querySelector('#hero-video');
-    if (heroVideo instanceof HTMLVideoElement) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        heroVideo.pause();
-      } else {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
-      }
-    }
-  </script>
-
-  <!-- QUIET INSTITUTIONAL RIBBON -->
-  <div class="sector-ribbon" aria-label="Segmen layanan">
-    <div class="container sector-ribbon__inner">
-      <span>Pemerintahan</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span>TNI &amp; Polri</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span>BUMN &amp; BUMD</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span>Perusahaan Swasta</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span>Organisasi &amp; Pendidikan</span>
-    </div>
-  </div>
-
-  <!-- SECTION 3 — BRAND INTRODUCTION (Text-led Split on White) -->
-  <section class="section section--white" id="pengantar">
-    <div class="container intro-split">
-      <div>
-        <span class="kicker" style="margin-bottom: 12px;">Pengantar</span>
-        <h2 class="h2-editorial">Lebih dari Sekadar Kenang-Kenangan</h2>
-      </div>
-      <div class="intro-body">
-        <p>
-          Setiap pergantian jabatan menyimpan cerita tentang tanggung jawab, dedikasi, dan perjalanan. Kami menghadirkan pilihan souvenir yang dirancang untuk memberikan penghormatan pada momen tersebut.
-        </p>
-        <p>
-          Dari plakat dan miniatur hingga produk kulit, tumbler, serta gift set eksklusif — setiap kebutuhan dipahami dari konteks acara dan profil penerimanya sebelum menentukan konsep, personalisasi, serta kemasan.
-        </p>
-        <div class="intro-tagline">&ldquo;{site.tagline}&rdquo;</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4 — FEATURED COLLECTION (Asymmetric Editorial Mosaic matching reference layout) -->
-  <section class="section section--ivory section--ruled editorial-showcase-section" id="koleksi-unggulan">
-    <div class="editorial-showcase">
-      <a
-        class="showcase-tile showcase-tile--lead"
-        href={`/kontak/?produk=${encodeURIComponent(featuredLead.title)}`}
-        aria-label={`${featuredLead.title} — ${featuredLead.category}`}
-      >
-        <img
-          src={featuredLead.image}
-          alt={featuredLead.imageAlt}
-          width="1152"
-          height="864"
-          loading="lazy"
-        />
-        <span class="showcase-tile__cap">
-          <span class="showcase-tile__tag">{featuredLead.label}</span>
-          <strong>{featuredLead.title}</strong>
-        </span>
-      </a>
-
-      <div class="showcase-stack">
-        {featuredSide.map((item) => (
+        <div class="lp-hero__actions">
           <a
-            class="showcase-tile showcase-tile--sub"
-            href={`/kontak/?produk=${encodeURIComponent(item.title)}`}
-            aria-label={`${item.title} — ${item.category}`}
-          >
-            <img
-              src={item.image}
-              alt={item.imageAlt}
-              width="1152"
-              height="864"
-              loading="lazy"
-            />
-            <span class="showcase-tile__cap">
-              <span class="showcase-tile__tag">{item.label}</span>
-              <strong>{item.title}</strong>
-            </span>
-          </a>
-        ))}
-      </div>
-
-      <div class="showcase-copy">
-        <span class="showcase-eyebrow">[02 / KOLEKSI UNGGULAN]</span>
-
-        <div class="showcase-copy__bottom">
-          <h2 class="showcase-title">
-            PILIHAN<br />
-            UNTUK MOMEN<br />
-            ISTIMEWA.
-          </h2>
-          <p class="showcase-desc">
-            Rangkaian paket unggulan SertijabKu — mulai dari gift box kulit, hampers kayu tenun, hingga paket eksekutif modern — dirancang serasi untuk pimpinan dan tamu kehormatan.
-          </p>
-          <a
-            class="text-cta showcase-cta"
-            href={waLink('Halo SertijabKu, saya ingin konsultasi koleksi unggulan (Gift Box Kulit, Hampers Kayu Tenun, atau Paket Eksekutif Modern).')}
+            class="lp-btn lp-btn--light"
+            href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir untuk acara serah terima jabatan.')}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Konsultasikan pilihan <span aria-hidden="true">↗</span>
+            <span>Konsultasikan Kebutuhan</span>
+            <span aria-hidden="true">↗</span>
           </a>
+          <a class="lp-btn lp-btn--ghost-light" href="#katalog">
+            <span>Lihat Katalog Souvenir</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <a class="lp-hero__scroll" href="#keunggulan" aria-label="Gulir ke bawah">
+      <span>Gulir ke bawah</span>
+      <span class="lp-hero__scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- SECTION 3 — TRUST BAR -->
+  <section class="lp-trust" id="keunggulan" aria-label="Keunggulan layanan SertijabKu">
+    <div class="lp-container">
+      <div class="lp-trust__grid">
+        {trustItems.map((item) => (
+          <div class="lp-trust__item">
+            <span class="lp-trust__icon" aria-hidden="true">
+              {item.icon === 'compass' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              )}
+              {item.icon === 'layers' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+                  <path d="m3 12 9 5 9-5" />
+                  <path d="m3 17 9 5 9-5" />
+                </svg>
+              )}
+              {item.icon === 'award' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.5 14.5-1.5 7 5-2.5 5 2.5-1.5-7" />
+                </svg>
+              )}
+              {item.icon === 'truck' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7h11v10H3z" />
+                  <path d="M14 10h4l3 3v4h-7z" />
+                  <circle cx="7.5" cy="17.5" r="2" />
+                  <circle cx="17.5" cy="17.5" r="2" />
+                </svg>
+              )}
+            </span>
+            <div class="lp-trust__text">
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — INTRODUCTION BRAND -->
+  <section class="lp-section lp-section--white" id="pengantar">
+    <div class="lp-container lp-intro" data-reveal>
+      <div class="lp-intro__left">
+        <span class="lp-eyebrow">Tentang SertijabKu</span>
+        <h2 class="lp-h2">Lebih dari Sekadar<br />Kenang-Kenangan</h2>
+        <span class="lp-gold-rule" aria-hidden="true"></span>
+      </div>
+      <div class="lp-intro__right">
+        <p class="lp-lead">
+          Setiap pergantian jabatan menandai perjalanan dedikasi, tanggung jawab, dan kepemimpinan. SertijabKu hadir membantu perusahaan, BUMN, instansi pemerintahan, TNI/Polri, dan organisasi menyiapkan cendera mata resmi yang pantas diberikan dan layak dikenang.
+        </p>
+        <p class="lp-body">
+          Melalui kurasi produk yang beragam, opsi kustomisasi menyeluruh, serta pendampingan konsultasi sejak pemilihan konsep hingga pengiriman, setiap souvenir dirancang selaras dengan wibawa lembaga Anda.
+        </p>
+        <p class="lp-intro__quote">&ldquo;{site.tagline}&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — FEATURED SOUVENIR (Asymmetric Editorial Gallery) -->
+  <section class="lp-section lp-section--ivory lp-section--ruled" id="koleksi-unggulan">
+    <div class="lp-container-wide">
+      <div class="lp-showcase" data-reveal>
+        <a
+          class="lp-showcase__tile lp-showcase__tile--lead"
+          href={`/kontak/?produk=${encodeURIComponent(featuredLead.title)}`}
+          aria-label={`${featuredLead.title} — ${featuredLead.category}`}
+        >
+          <img
+            src={featuredLead.image}
+            alt={featuredLead.imageAlt}
+            width="1152"
+            height="864"
+            loading="lazy"
+          />
+          <span class="lp-showcase__cap">
+            <small>{featuredLead.label} · {featuredLead.category}</small>
+            <strong>{featuredLead.title}</strong>
+          </span>
+        </a>
+
+        <div class="lp-showcase__stack">
+          {featuredSide.map((item) => (
+            <a
+              class="lp-showcase__tile lp-showcase__tile--sub"
+              href={`/kontak/?produk=${encodeURIComponent(item.title)}`}
+              aria-label={`${item.title} — ${item.category}`}
+            >
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="lp-showcase__cap">
+                <small>{item.label} · {item.category}</small>
+                <strong>{item.title}</strong>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div class="lp-showcase__copy">
+          <span class="lp-eyebrow lp-showcase__index">[02 / Koleksi Unggulan]</span>
+          <div class="lp-showcase__bottom">
+            <h2 class="lp-h2 lp-showcase__title">Pilihan untuk Momen Istimewa</h2>
+            <p class="lp-body">
+              Tiga rangkaian unggulan — gift box kulit, hampers kayu tenun, hingga paket eksekutif modern — dikurasi serasi untuk pimpinan dan tamu kehormatan.
+            </p>
+            <div class="lp-showcase__links">
+              <a class="lp-link" href="/kategori/">
+                <span>Jelajahi Koleksi</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                class="lp-link lp-link--muted"
+                href={waLink('Halo SertijabKu, saya ingin konsultasi paket unggulan untuk acara serah terima jabatan.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Konsultasi WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5 — CATEGORY COLLECTION (6 Diverse Products, Varied 12-Col Grid) -->
-  <section class="section section--white section--ruled" id="koleksi">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Kategori produk</span>
-          <h2 class="h2-editorial">Koleksi Souvenir</h2>
-          <p>
-            Temukan pilihan souvenir yang beragam — dapat disesuaikan dengan karakter acara, profil penerima, dan kebutuhan institusi.
+  <!-- SECTION 6 — KATALOG PRODUK (6 Categories, 3-Col Clean Grid) -->
+  <section class="lp-section lp-section--white lp-section--ruled" id="katalog">
+    <div class="lp-container">
+      <div class="lp-head" data-reveal>
+        <div class="lp-head__copy">
+          <span class="lp-eyebrow">Katalog Produk</span>
+          <h2 class="lp-h2">Koleksi Souvenir Sertijab</h2>
+          <p class="lp-body">
+            Pilih kategori souvenir sesuai karakter acara, profil penerima, dan kebutuhan branding institusi Anda.
           </p>
         </div>
-        <div class="section-top__link">
-          <a class="text-cta" href="/kategori/">
-            Lihat seluruh kategori <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="lp-link" href="/kategori/">
+          <span>Lihat Semua Kategori</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="swipe-hint" aria-hidden="true">Geser untuk melihat koleksi →</div>
-      <div class="cat-grid cat-grid--landscape">
-        {catLandscape.map((cat) => (
-          <article class="cat-tile">
-            <a class="img-frame img-frame--bordered ratio-4-3" href={`/kategori/#${cat.slug}`}>
+      <div class="lp-catalog-grid">
+        {productCategories.map((cat) => (
+          <article class="lp-product-card" data-reveal>
+            <a class="lp-product-card__media" href={`/kategori/#${cat.slug}`}>
               <img
                 src={cat.image}
                 alt={cat.imageAlt}
@@ -236,76 +329,102 @@ const faqSchema = {
                 loading="lazy"
               />
             </a>
-            <div class="cat-tile__meta">
-              <span class="cat-tile__num">{cat.number}</span>
-              <span class="cat-tile__label">{cat.imageLabel}</span>
+            <div class="lp-product-card__body">
+              <div class="lp-product-card__meta">
+                <span>{cat.number}</span>
+                <span>{cat.imageLabel}</span>
+              </div>
+              <h3>
+                <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+              </h3>
+              <p>{cat.desc}</p>
+              <a class="lp-card-link" href={`/kategori/#${cat.slug}`}>
+                <span>Lihat Detail</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-            <h3>
-              <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
-            </h3>
-            <p>{cat.desc}</p>
-            <a class="text-cta" href={`/kategori/#${cat.slug}`}>
-              Eksplorasi <span aria-hidden="true">→</span>
-            </a>
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- SECTION 6 — VISUAL STORYTELLING (Magazine Split with Tailored Navy Watch) -->
-  <section class="section section--ivory section--ruled">
-    <div class="container story-split">
-      <figure class="story-media">
-        <div class="img-frame">
-          <img
-            src="/images/prod-watch-navy.jpg"
-            alt="Detail manset jas biru navy dan jam tangan kulit minimalis sebagai simbol apresiasi kepemimpinan"
-            width="960"
-            height="720"
-            loading="lazy"
-          />
-        </div>
-        <figcaption>Inspirasi suasana — ketelitian dan penghormatan hadir dalam setiap detail kecil.</figcaption>
-      </figure>
-
-      <div class="story-copy">
-        <span class="kicker">Personalisasi &amp; detail</span>
-        <h2 class="h2-editorial">Setiap Detail Memiliki Makna</h2>
-        <p>
-          Souvenir sertijab menjadi simbol apresiasi, penghormatan, dan kenangan atas perjalanan jabatan. Karena itu, ketepatan identitas lembaga dan kerapian elemen personalisasi menjadi bagian penting dari setiap rancangan.
-        </p>
-
-        <ul class="story-list" aria-label="Opsi personalisasi yang dapat dikonsultasikan">
-          {personalisationOptions.map((opt) => (
-            <li>
-              <span>{opt.label}</span>
-              <span>{opt.note}</span>
-            </li>
-          ))}
-        </ul>
-
-        <a class="text-cta" href="/layanan/">
-          Pelajari layanan personalisasi <span aria-hidden="true">→</span>
+      <div class="lp-catalog-foot">
+        <p>Tersedia 10 variasi isi hampers siap disesuaikan dengan identitas lembaga.</p>
+        <a class="lp-btn lp-btn--outline-navy" href="/kategori/#isi-hampers">
+          <span>Lihat Isi Paket Hampers</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 7 — WHY CHOOSE US (Typographic Hairline Index) -->
-  <section class="section section--white section--ruled">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Pendekatan layanan</span>
-          <h2 class="h2-editorial">Mengapa Berdiskusi dengan SertijabKu</h2>
+  <!-- SECTION 7 — CUSTOM DESIGN (Dark Navy Signature Band) -->
+  <section class="lp-section lp-section--navy" id="custom-design">
+    <div class="lp-container lp-custom" data-reveal>
+      <figure class="lp-custom__media">
+        <div class="lp-custom__frame">
+          <img
+            src="/images/prod-watch-navy.jpg"
+            alt="Detail manset jas biru navy dan jam tangan kulit minimalis sebagai simbol ketelitian personalisasi"
+            width="960"
+            height="720"
+            loading="lazy"
+          />
+        </div>
+        <figcaption>Inspirasi finishing — setiap elemen branding dan kemasan dirancang rapi sesuai protokol lembaga.</figcaption>
+      </figure>
+
+      <div class="lp-custom__copy">
+        <span class="lp-eyebrow lp-eyebrow--gold">Layanan Custom</span>
+        <h2 class="lp-h2 lp-h2--light">Setiap Detail Memiliki Makna</h2>
+        <p class="lp-custom__lead">
+          Souvenir serah terima jabatan merepresentasikan identitas dan penghormatan organisasi Anda. Kami membantu merancang detail personalisasi agar tampil presisi dan berkelas.
+        </p>
+
+        <ul class="lp-custom__list" aria-label="Cakupan layanan custom">
+          {customFeatures.map((feat, idx) => (
+            <li>
+              <span class="lp-custom__num">0{idx + 1}</span>
+              <div>
+                <strong>{feat.title}</strong>
+                <span>{feat.note}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="lp-custom__actions">
+          <a
+            class="lp-btn lp-btn--gold"
+            href={waLink('Halo SertijabKu, saya ingin konsultasi desain custom (logo, nama/jabatan, material, & kemasan) untuk acara sertijab.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Konsultasikan Desain</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="lp-link lp-link--light" href="/layanan/">
+            <span>Rincian layanan</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 — WHY SERTIJABKU (Minimal Editorial Rows) -->
+  <section class="lp-section lp-section--white" id="mengapa">
+    <div class="lp-container">
+      <div class="lp-head" data-reveal>
+        <div class="lp-head__copy">
+          <span class="lp-eyebrow">Nilai Layanan</span>
+          <h2 class="lp-h2">Mengapa Memilih SertijabKu?</h2>
         </div>
       </div>
 
-      <div class="reasons-list">
+      <div class="lp-why-list">
         {whyChooseUs.map((item) => (
-          <article class="reason-row">
-            <span class="reason-row__num">{item.number}</span>
+          <article class="lp-why-row" data-reveal>
+            <span class="lp-why-row__num">{item.number}</span>
             <h3>{item.title}</h3>
             <p>{item.desc}</p>
           </article>
@@ -314,59 +433,71 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- SECTION 8 — PROCESS (Horizontal Desktop / Vertical Mobile Timeline) -->
-  <section class="section section--ivory section--ruled">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Alur kerja</span>
-          <h2 class="h2-editorial">Proses Pemesanan</h2>
-          <p>
-            Empat tahapan sederhana agar panitia dan sekretariat dapat merencanakan kebutuhan dengan tenang.
+  <!-- SECTION 9 — PROSES PEMESANAN (Horizontal Desktop / Vertical Mobile Timeline) -->
+  <section class="lp-section lp-section--beige" id="proses">
+    <div class="lp-container">
+      <div class="lp-head" data-reveal>
+        <div class="lp-head__copy">
+          <span class="lp-eyebrow">Alur Kerja</span>
+          <h2 class="lp-h2">Proses Pemesanan yang Mudah</h2>
+          <p class="lp-body">
+            Empat tahapan jelas untuk membantu HRD, General Affairs, Procurement, dan panitia merencanakan acara dengan tenang.
           </p>
         </div>
-        <div class="section-top__link">
-          <a class="text-cta" href="/layanan/">
-            Rincian proses <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="lp-link" href="/layanan/">
+          <span>Pelajari Alur Lengkap</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="timeline">
-        {orderProcess.map((step) => (
-          <article class="timeline-step">
-            <span class="timeline-step__num">{step.number}</span>
+      <ol class="lp-timeline" data-reveal>
+        {simpleProcess.map((step) => (
+          <li class="lp-timeline__step">
+            <span class="lp-timeline__node">{step.number}</span>
             <h3>{step.title}</h3>
             <p>{step.desc}</p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- SECTION 9 — PORTFOLIO (6 Unique Concept Visuals, Zero Repeats) -->
-  <section class="section section--white section--ruled">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Galeri konsep</span>
-          <h2 class="h2-editorial">Pilihan Karya dan Inspirasi</h2>
-          <p>
-            Seluruh visual berikut berlabel Inspirasi Desain sebagai referensi arah estetika dan keberagaman material, bukan klaim proyek klien tertentu.
+  <!-- SECTION 10 — PORTOFOLIO (Editorial Masonry: 1 Featured + 4 Supporting) -->
+  <section class="lp-section lp-section--white" id="portofolio">
+    <div class="lp-container">
+      <div class="lp-head" data-reveal>
+        <div class="lp-head__copy">
+          <span class="lp-eyebrow">Galeri Inspirasi</span>
+          <h2 class="lp-h2">Hasil Karya dan Inspirasi</h2>
+          <p class="lp-body">
+            Referensi arah estetika, komposisi paket, dan material berlabel Inspirasi Desain — bukan klaim proyek klien tertentu.
           </p>
         </div>
-        <div class="section-top__link">
-          <a class="text-cta" href="/portofolio/">
-            Buka halaman portofolio <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="lp-link" href="/portofolio/">
+          <span>Lihat Semua Inspirasi</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="swipe-hint" aria-hidden="true">Geser untuk inspirasi lainnya →</div>
-      <div class="pf-row pf-row--landscape-grid">
-        {pfLandscapes.map((item) => (
-          <figure class="pf-card">
-            <a class="img-frame img-frame--bordered ratio-4-3" href="/portofolio/" style="display: block;">
+      <div class="lp-masonry" data-reveal>
+        <a class="lp-masonry__item lp-masonry__item--lead" href="/portofolio/">
+          <img
+            src={pfLead.image}
+            alt={pfLead.imageAlt}
+            width="1152"
+            height="864"
+            loading="lazy"
+          />
+          <div class="lp-masonry__overlay">
+            <span class="lp-masonry__tag">{pfLead.label} · {pfLead.category}</span>
+            <h3>{pfLead.title}</h3>
+            <p>{pfLead.desc}</p>
+          </div>
+        </a>
+
+        <div class="lp-masonry__grid">
+          {pfSupport.map((item) => (
+            <a class="lp-masonry__item" href="/portofolio/">
               <img
                 src={item.image}
                 alt={item.imageAlt}
@@ -374,39 +505,37 @@ const faqSchema = {
                 height="864"
                 loading="lazy"
               />
+              <div class="lp-masonry__overlay">
+                <span class="lp-masonry__tag">{item.label} · {item.category}</span>
+                <h3>{item.title}</h3>
+              </div>
             </a>
-            <figcaption class="pf-caption">
-              <div class="pf-meta">{item.label} · {item.category}</div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </figcaption>
-          </figure>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 10 — ARTICLE (Editorial Journal) -->
-  <section class="section section--ivory section--ruled">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Jurnal</span>
-          <h2 class="h2-editorial">Insight dan Inspirasi</h2>
-          <p>
-            Bacaan ringkas untuk membantu panitia memilih, menyiapkan detail personalisasi, serta merencanakan pengadaan souvenir sertijab.
+  <!-- SECTION 11 — ARTIKEL (1 Lead Left + 3 Compact Right) -->
+  <section class="lp-section lp-section--ivory lp-section--ruled" id="artikel">
+    <div class="lp-container">
+      <div class="lp-head" data-reveal>
+        <div class="lp-head__copy">
+          <span class="lp-eyebrow">Jurnal SertijabKu</span>
+          <h2 class="lp-h2">Insight dan Inspirasi</h2>
+          <p class="lp-body">
+            Panduan praktis seputar pemilihan souvenir, persiapan pengadaan, dan ide hadiah bagi pejabat maupun pimpinan.
           </p>
         </div>
-        <div class="section-top__link">
-          <a class="text-cta" href="/artikel/">
-            Lihat semua artikel <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="lp-link" href="/artikel/">
+          <span>Lihat Semua Artikel</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="journal-grid">
-        <article class="journal-lead">
-          <a class="img-frame" href={leadArticle.href} style="display: block;">
+      <div class="lp-journal" data-reveal>
+        <article class="lp-journal__lead">
+          <a class="lp-journal__lead-media" href={leadArticle.href}>
             <img
               src={leadArticle.image}
               alt={leadArticle.imageAlt}
@@ -415,7 +544,7 @@ const faqSchema = {
               loading="lazy"
             />
           </a>
-          <div class="journal-meta">
+          <div class="lp-journal__meta">
             <span>{leadArticle.tag}</span>
             <span>{leadArticle.date} · {leadArticle.readTime}</span>
           </div>
@@ -423,25 +552,37 @@ const faqSchema = {
             <a href={leadArticle.href}>{leadArticle.title}</a>
           </h3>
           <p>{leadArticle.excerpt}</p>
-          <a class="text-cta" href={leadArticle.href}>
-            Baca artikel <span aria-hidden="true">→</span>
+          <a class="lp-card-link" href={leadArticle.href}>
+            <span>Baca Artikel</span>
+            <span aria-hidden="true">→</span>
           </a>
         </article>
 
-        <div class="journal-stack">
+        <div class="lp-journal__list">
           {sideArticles.map((post) => (
-            <article class="journal-entry">
-              <div class="journal-meta">
-                <span>{post.tag}</span>
-                <span>{post.date}</span>
-              </div>
-              <h3>
-                <a href={post.href}>{post.title}</a>
-              </h3>
-              <p>{post.excerpt}</p>
-              <a class="text-cta" href={post.href}>
-                Baca selengkapnya <span aria-hidden="true">→</span>
+            <article class="lp-journal__item">
+              <a class="lp-journal__thumb" href={post.href} aria-hidden="true" tabindex="-1">
+                <img
+                  src={post.image}
+                  alt={post.imageAlt}
+                  width="320"
+                  height="240"
+                  loading="lazy"
+                />
               </a>
+              <div class="lp-journal__item-body">
+                <div class="lp-journal__meta">
+                  <span>{post.tag}</span>
+                  <span>{post.date}</span>
+                </div>
+                <h3>
+                  <a href={post.href}>{post.title}</a>
+                </h3>
+                <a class="lp-card-link" href={post.href}>
+                  <span>Baca Artikel</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </article>
           ))}
         </div>
@@ -449,25 +590,34 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- SECTION 11 — FAQ -->
-  <section class="section section--white section--ruled">
-    <div class="container faq-grid">
-      <div class="faq-side">
-        <span class="kicker" style="margin-bottom: 12px;">FAQ</span>
-        <h2 class="h2-editorial">Pertanyaan yang Sering Diajukan</h2>
-        <p>
-          Jawaban ringkas seputar kustomisasi, jumlah pemesanan, konsultasi desain, jadwal, dan pengiriman.
+  <!-- SECTION 12 — FAQ (2-Column Minimal Accordion) -->
+  <section class="lp-section lp-section--white lp-section--ruled" id="faq">
+    <div class="lp-container lp-faq" data-reveal>
+      <div class="lp-faq__side">
+        <span class="lp-eyebrow">FAQ</span>
+        <h2 class="lp-h2">Pertanyaan yang<br />Sering Diajukan</h2>
+        <p class="lp-body">
+          Jawaban ringkas seputar kustomisasi, jumlah pemesanan, konsultasi desain, jadwal produksi, dan pengiriman ke seluruh Indonesia.
         </p>
-        <a class="text-cta" href="/kontak/">
-          Ajukan pertanyaan lain <span aria-hidden="true">→</span>
+        <a
+          class="lp-link"
+          href={waLink('Halo SertijabKu, saya punya pertanyaan seputar pemesanan souvenir serah terima jabatan.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Tanyakan via WhatsApp</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="faq-accordion">
+      <div class="lp-faq__list">
         {homepageFaqs.map((faq, idx) => (
-          <details open={idx === 0}>
-            <summary>{faq.question}</summary>
-            <div class="faq-content">
+          <details class="lp-faq__item" open={idx === 0}>
+            <summary>
+              <span>{faq.question}</span>
+              <span class="lp-faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="lp-faq__panel">
               <p>{faq.answer}</p>
             </div>
           </details>
@@ -476,27 +626,545 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- SECTION 12 — FINAL CTA -->
-  <CtaSection />
+  <!-- SECTION 13 — FINAL CTA (Dark Navy Signature Band with Subtle Texture) -->
+  <section class="lp-cta" aria-labelledby="final-cta-title">
+    <img
+      class="lp-cta__bg"
+      src="/images/prod-serah-terima-navy.jpg"
+      alt=""
+      width="1536"
+      height="1024"
+      loading="lazy"
+      aria-hidden="true"
+    />
+    <div class="lp-cta__overlay" aria-hidden="true"></div>
+
+    <div class="lp-container lp-cta__inner" data-reveal>
+      <span class="lp-eyebrow lp-eyebrow--gold">Mulai Konsultasi</span>
+      <h2 id="final-cta-title" class="lp-cta__title">
+        Kenang Momen Penting dengan Souvenir yang Berkesan.
+      </h2>
+      <p class="lp-cta__sub">
+        Diskusikan kebutuhan souvenir sertijab Anda bersama tim SertijabKu.
+      </p>
+      <div class="lp-cta__actions">
+        <a
+          class="lp-btn lp-btn--gold"
+          href={waLink('Halo SertijabKu, saya sedang merencanakan acara sertijab dan ingin konsultasi via WhatsApp.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Konsultasi via WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="lp-btn lp-btn--ghost-light" href="/kategori/">
+          <span>Lihat Katalog</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const heroVideo = document.querySelector('#hero-video');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (heroVideo instanceof HTMLVideoElement) {
+      if (prefersReduced) {
+        heroVideo.pause();
+      } else {
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    // Progressive enhancement subtle reveal
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length > 0) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+      );
+      revealEls.forEach((el) => {
+        el.classList.add('will-reveal');
+        io.observe(el);
+      });
+    }
+  </script>
 </BaseLayout>
 
 <style>
-  /* Asymmetric editorial mosaic for Section 5 (Pilihan untuk Momen Istimewa) */
-  .editorial-showcase-section {
-    padding-block: clamp(44px, 5.5vw, 76px);
+  /* ==========================================================================
+     SertijabKu Homepage — Luxury Corporate Editorial (Scoped Styles)
+     ========================================================================== */
+
+  /* Containers */
+  .lp-container {
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
   }
 
-  .editorial-showcase {
-    width: min(1300px, calc(100% - 2 * var(--gutter)));
+  .lp-container-wide {
+    width: min(1360px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
+  }
+
+  /* Sections & Surfaces */
+  .lp-section {
+    padding-block: clamp(56px, 7.5vw, 112px);
+  }
+
+  .lp-section--white {
+    background: var(--white);
+  }
+
+  .lp-section--ivory {
+    background: var(--ivory);
+  }
+
+  .lp-section--beige {
+    background: var(--beige);
+  }
+
+  .lp-section--navy {
+    background: var(--navy);
+    color: var(--ivory);
+  }
+
+  .lp-section--ruled {
+    border-top: 1px solid var(--border);
+  }
+
+  /* Typography */
+  .lp-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+
+  .lp-eyebrow--gold {
+    color: #d3b986;
+  }
+
+  .lp-h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+
+  .lp-h2--light {
+    color: var(--ivory);
+  }
+
+  .lp-lead {
+    margin: 0 0 18px;
+    font-size: clamp(17px, 1.35vw, 19.5px);
+    line-height: 1.66;
+    color: var(--charcoal);
+  }
+
+  .lp-body {
+    margin: 0;
+    font-size: clamp(15.5px, 1.15vw, 16.5px);
+    line-height: 1.68;
+    color: var(--muted);
+  }
+
+  .lp-gold-rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin-top: 24px;
+    background: var(--gold);
+  }
+
+  /* Section Header Row */
+  .lp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-bottom: clamp(32px, 4vw, 52px);
+  }
+
+  .lp-head__copy {
+    max-width: 62ch;
+  }
+
+  .lp-head__copy .lp-body {
+    margin-top: 14px;
+    max-width: 54ch;
+  }
+
+  /* Buttons & Links */
+  .lp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 26px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .lp-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .lp-btn--light {
+    background: var(--ivory);
+    color: var(--navy-deep);
+    border-color: var(--ivory);
+  }
+
+  .lp-btn--light:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--navy-deep);
+  }
+
+  .lp-btn--gold {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+  }
+
+  .lp-btn--gold:hover {
+    background: #c7ab79;
+    border-color: #c7ab79;
+    color: var(--navy-deep);
+  }
+
+  .lp-btn--ghost-light {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.56);
+  }
+
+  .lp-btn--ghost-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--white);
+    color: var(--white);
+  }
+
+  .lp-btn--outline-navy {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .lp-btn--outline-navy:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .lp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    color: var(--navy);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lp-link span[aria-hidden] {
+    transition: transform 0.22s var(--ease);
+  }
+
+  .lp-link:hover {
+    color: var(--gold-ink);
+    border-bottom-color: var(--navy);
+  }
+
+  .lp-link:hover span[aria-hidden] {
+    transform: translateX(3px);
+  }
+
+  .lp-link--muted {
+    color: var(--muted);
+    border-bottom-color: var(--border);
+  }
+
+  .lp-link--muted:hover {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+
+  .lp-link--light {
+    color: var(--ivory);
+    border-bottom-color: rgba(182, 154, 104, 0.72);
+  }
+
+  .lp-link--light:hover {
+    color: #e4c995;
+    border-bottom-color: var(--ivory);
+  }
+
+  .lp-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .lp-card-link span[aria-hidden] {
+    transition: transform 0.22s var(--ease);
+  }
+
+  .lp-card-link:hover {
+    color: var(--gold-ink);
+  }
+
+  .lp-card-link:hover span[aria-hidden] {
+    transform: translateX(4px);
+  }
+
+  /* Subtle Reveal Animation */
+  .will-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+
+  .will-reveal.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .will-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ---------- SECTION 2: HERO ---------- */
+  .lp-hero {
+    position: relative;
+    min-height: clamp(600px, 88svh, 840px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: var(--white);
+    padding-top: calc(var(--announce-h) + var(--header-h));
+    padding-bottom: clamp(52px, 6vw, 84px);
+  }
+
+  .lp-hero__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 62% center;
+    z-index: 0;
+  }
+
+  .lp-hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(96deg, rgba(13, 28, 39, 0.84) 0%, rgba(13, 28, 39, 0.56) 44%, rgba(13, 28, 39, 0.16) 78%, rgba(13, 28, 39, 0.24) 100%),
+      linear-gradient(180deg, rgba(13, 28, 39, 0.48) 0%, rgba(13, 28, 39, 0) 24%, rgba(13, 28, 39, 0.34) 100%);
+    pointer-events: none;
+  }
+
+  .lp-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
+  }
+
+  .lp-hero__copy {
+    max-width: 680px;
+  }
+
+  .lp-hero__eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e4c995;
+  }
+
+  .lp-hero__title {
+    margin: 0 0 22px;
+    font-family: var(--serif);
+    font-size: clamp(42px, 5.4vw, 76px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .lp-hero__title em {
+    font-style: italic;
+    font-weight: 500;
+    color: #f3e4c3;
+  }
+
+  .lp-hero__sub {
+    margin: 0 0 32px;
+    max-width: 50ch;
+    font-size: clamp(16px, 1.3vw, 18.5px);
+    line-height: 1.62;
+    color: rgba(248, 246, 241, 0.9);
+  }
+
+  .lp-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+  }
+
+  .lp-hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(248, 246, 241, 0.78);
+  }
+
+  .lp-hero__scroll:hover {
+    color: var(--white);
+  }
+
+  .lp-hero__scroll-line {
+    width: 1px;
+    height: 26px;
+    background: linear-gradient(to bottom, rgba(248, 246, 241, 0.8), rgba(248, 246, 241, 0));
+  }
+
+  /* ---------- SECTION 3: TRUST BAR ---------- */
+  .lp-trust {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+    padding-block: clamp(22px, 2.8vw, 32px);
+  }
+
+  .lp-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 28px;
+  }
+
+  .lp-trust__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lp-trust__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  .lp-trust__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .lp-trust__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lp-trust__text strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .lp-trust__text span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* ---------- SECTION 4: INTRODUCTION ---------- */
+  .lp-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .lp-intro__quote {
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 1.8vw, 24px);
+    color: var(--navy);
+    line-height: 1.35;
+  }
+
+  /* ---------- SECTION 5: FEATURED ASYMMETRIC GALLERY ---------- */
+  .lp-showcase {
     display: grid;
     grid-template-columns: minmax(0, 1.88fr) minmax(0, 1.02fr) minmax(0, 1.48fr);
-    grid-template-rows: clamp(430px, 43vw, 560px);
+    grid-template-rows: clamp(430px, 42vw, 560px);
     gap: 14px;
     align-items: stretch;
   }
 
-  .showcase-stack {
+  .lp-showcase__stack {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
@@ -505,234 +1173,1075 @@ const faqSchema = {
     min-height: 0;
   }
 
-  .showcase-tile {
+  .lp-showcase__tile {
     position: relative;
     display: block;
     overflow: hidden;
-    background: var(--soft);
-    border-radius: 0;
+    background: var(--beige);
+    border-radius: 4px;
     height: 100%;
     min-height: 0;
     min-width: 0;
   }
 
-  .showcase-tile img {
+  .lp-showcase__tile img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     max-width: none;
     object-fit: cover;
-    object-position: 50% 50%;
     z-index: 1;
-    transition: transform 0.65s var(--ease);
+    transition: transform 0.38s var(--ease);
   }
 
-  .showcase-tile--lead img {
+  .lp-showcase__tile--lead img {
     object-position: 48% 52%;
   }
 
-  .showcase-stack .showcase-tile:first-child img {
+  .lp-showcase__stack .lp-showcase__tile:first-child img {
     object-position: 47% 50%;
   }
 
-  .showcase-stack .showcase-tile:last-child img {
+  .lp-showcase__stack .lp-showcase__tile:last-child img {
     object-position: 50% 50%;
   }
 
-  .showcase-tile:hover img,
-  .showcase-tile:focus-visible img {
-    transform: scale(1.035);
+  .lp-showcase__tile:hover img,
+  .lp-showcase__tile:focus-visible img {
+    transform: scale(1.04);
   }
 
-  .showcase-tile__cap {
+  .lp-showcase__cap {
     position: absolute;
     inset-inline: 0;
     bottom: 0;
     z-index: 2;
-    padding: 28px 16px 14px;
+    padding: 36px 18px 16px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     color: var(--white);
-    background: linear-gradient(to top, rgba(18, 34, 47, 0.72), rgba(18, 34, 47, 0));
+    background: linear-gradient(to top, rgba(13, 28, 39, 0.78), rgba(13, 28, 39, 0));
     opacity: 0;
     transform: translateY(6px);
-    transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
+    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
     pointer-events: none;
   }
 
-  .showcase-tile:hover .showcase-tile__cap,
-  .showcase-tile:focus-visible .showcase-tile__cap {
+  .lp-showcase__tile:hover .lp-showcase__cap,
+  .lp-showcase__tile:focus-visible .lp-showcase__cap {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .showcase-tile__tag {
-    font-size: 9.5px;
+  .lp-showcase__cap small {
+    font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(248, 246, 241, 0.8);
   }
 
-  .showcase-tile__cap strong {
-    font-family: var(--sans);
-    font-size: 13px;
+  .lp-showcase__cap strong {
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.3;
   }
 
-  .showcase-copy {
+  .lp-showcase__copy {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
     min-height: 0;
-    min-width: 0;
-    padding: 2px 4px 4px clamp(16px, 2.6vw, 44px);
+    padding: 4px 4px 4px clamp(18px, 2.6vw, 44px);
   }
 
-  .showcase-eyebrow {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .lp-showcase__index {
+    margin-bottom: 0;
     color: var(--charcoal);
-    line-height: 1.4;
+    letter-spacing: 0.1em;
   }
 
-  .showcase-copy__bottom {
+  .lp-showcase__bottom {
     margin-top: auto;
     padding-top: 24px;
   }
 
-  .showcase-title {
-    margin: 0 0 18px;
-    font-family: var(--sans);
-    font-size: clamp(29px, 3.25vw, 48px);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+  .lp-showcase__title {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 3.2vw, 46px);
+    line-height: 1.06;
+  }
+
+  .lp-showcase__bottom .lp-body {
+    max-width: 38ch;
+    margin-bottom: 22px;
+  }
+
+  .lp-showcase__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 22px;
+    align-items: center;
+  }
+
+  /* ---------- SECTION 6: KATALOG PRODUK ---------- */
+  .lp-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 2.8vw, 36px) clamp(18px, 2vw, 28px);
+  }
+
+  .lp-product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .lp-product-card:hover {
+    border-color: #c5bfb2;
+  }
+
+  .lp-product-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .lp-product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .lp-product-card:hover .lp-product-card__media img {
+    transform: scale(1.04);
+  }
+
+  .lp-product-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 22px;
+  }
+
+  .lp-product-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lp-product-card__body h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-size: clamp(21px, 1.8vw, 24px);
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--navy);
   }
 
-  .showcase-desc {
+  .lp-product-card__body h3 a:hover {
+    color: var(--gold-ink);
+  }
+
+  .lp-product-card__body p {
     margin: 0 0 18px;
-    max-width: 39ch;
-    font-size: 13px;
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lp-product-card__body .lp-card-link {
+    margin-top: auto;
+  }
+
+  .lp-catalog-foot {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+    flex-wrap: wrap;
+  }
+
+  .lp-catalog-foot p {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--charcoal);
+  }
+
+  /* ---------- SECTION 7: CUSTOM DESIGN (DARK NAVY) ---------- */
+  .lp-custom {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: clamp(36px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .lp-custom__media {
+    margin: 0;
+  }
+
+  .lp-custom__frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--navy-deep);
+  }
+
+  .lp-custom__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lp-custom__media figcaption {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: rgba(248, 246, 241, 0.65);
+    line-height: 1.5;
+  }
+
+  .lp-custom__lead {
+    margin: 18px 0 28px;
+    font-size: clamp(16px, 1.2vw, 17.5px);
+    line-height: 1.66;
+    color: rgba(248, 246, 241, 0.84);
+    max-width: 52ch;
+  }
+
+  .lp-custom__list {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .lp-custom__list li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .lp-custom__num {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: #d3b986;
+  }
+
+  .lp-custom__list strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ivory);
+    margin-bottom: 2px;
+  }
+
+  .lp-custom__list div span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(248, 246, 241, 0.68);
+  }
+
+  .lp-custom__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 26px;
+  }
+
+  /* ---------- SECTION 8: WHY SERTIJABKU ---------- */
+  .lp-why-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .lp-why-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px 36px;
+    align-items: baseline;
+    padding: clamp(22px, 2.8vw, 34px) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-why-row__num {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3vw, 44px);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .lp-why-row h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(23px, 2vw, 28px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .lp-why-row p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  /* ---------- SECTION 9: PROSES PEMESANAN ---------- */
+  .lp-timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 32px;
+  }
+
+  .lp-timeline::before {
+    content: '';
+    position: absolute;
+    top: 23px;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: #cec7b9;
+    z-index: 0;
+  }
+
+  .lp-timeline__step {
+    position: relative;
+    z-index: 1;
+  }
+
+  .lp-timeline__node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--beige);
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .lp-timeline__step h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(22px, 1.9vw, 25px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .lp-timeline__step p {
+    margin: 0;
+    font-size: 15px;
     line-height: 1.62;
     color: var(--muted);
   }
 
-  .showcase-cta {
-    font-size: 12px;
-    letter-spacing: 0.06em;
+  /* ---------- SECTION 10: PORTOFOLIO (1 Featured + 4 Supporting Masonry) ---------- */
+  .lp-masonry {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: clamp(460px, 44vw, 580px);
+    gap: 14px;
   }
 
-  /* Tablet: editorial mosaic spans full width with clean copy block below */
-  @media (max-width: 1023px) {
-    .editorial-showcase {
+  .lp-masonry__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .lp-masonry__item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--ivory);
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .lp-masonry__item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.38s var(--ease);
+  }
+
+  .lp-masonry__item:hover img,
+  .lp-masonry__item:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  .lp-masonry__overlay {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 56px 20px 18px;
+    background: linear-gradient(to top, rgba(13, 28, 39, 0.84) 0%, rgba(13, 28, 39, 0.42) 55%, rgba(13, 28, 39, 0) 100%);
+    color: var(--white);
+  }
+
+  .lp-masonry__item--lead .lp-masonry__overlay {
+    padding: 72px 28px 26px;
+  }
+
+  .lp-masonry__tag {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e4c995;
+  }
+
+  .lp-masonry__overlay h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.5vw, 21px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .lp-masonry__item--lead .lp-masonry__overlay h3 {
+    font-size: clamp(24px, 2.4vw, 32px);
+    margin-bottom: 6px;
+  }
+
+  .lp-masonry__overlay p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: rgba(248, 246, 241, 0.86);
+    max-width: 46ch;
+  }
+
+  /* ---------- SECTION 11: ARTIKEL ---------- */
+  .lp-journal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 4.5vw, 64px);
+    align-items: start;
+  }
+
+  .lp-journal__lead-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    background: var(--beige);
+  }
+
+  .lp-journal__lead-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .lp-journal__lead:hover .lp-journal__lead-media img {
+    transform: scale(1.04);
+  }
+
+  .lp-journal__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .lp-journal__meta span:first-child {
+    color: var(--gold-ink);
+    font-weight: 500;
+  }
+
+  .lp-journal__lead h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.3vw, 31px);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--navy);
+  }
+
+  .lp-journal__lead h3 a:hover,
+  .lp-journal__item h3 a:hover {
+    color: var(--gold-ink);
+  }
+
+  .lp-journal__lead p {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .lp-journal__list {
+    border-top: 1px solid var(--border);
+  }
+
+  .lp-journal__item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-journal__thumb {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--beige);
+  }
+
+  .lp-journal__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .lp-journal__item:hover .lp-journal__thumb img {
+    transform: scale(1.04);
+  }
+
+  .lp-journal__item h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.55vw, 22px);
+    font-weight: 500;
+    line-height: 1.24;
+    color: var(--navy);
+  }
+
+  /* ---------- SECTION 12: FAQ ---------- */
+  .lp-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .lp-faq__side .lp-body {
+    margin: 16px 0 24px;
+    max-width: 40ch;
+  }
+
+  .lp-faq__list {
+    border-top: 1px solid var(--border);
+  }
+
+  .lp-faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-faq__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    font-family: var(--serif);
+    font-size: clamp(20px, 1.8vw, 23px);
+    font-weight: 500;
+    line-height: 1.28;
+    color: var(--navy);
+    transition: color 0.2s var(--ease);
+  }
+
+  .lp-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lp-faq__item summary:hover {
+    color: var(--gold-ink);
+  }
+
+  .lp-faq__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .lp-faq__icon::before,
+  .lp-faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: var(--gold-ink);
+    transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
+  }
+
+  .lp-faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .lp-faq__item[open] .lp-faq__icon::after {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+
+  .lp-faq__panel {
+    padding: 0 36px 22px 0;
+    animation: lpFaqIn 0.26s var(--ease);
+  }
+
+  .lp-faq__panel p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.66;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  @keyframes lpFaqIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ---------- SECTION 13: FINAL CTA ---------- */
+  .lp-cta {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: var(--white);
+    padding-block: clamp(72px, 9vw, 128px);
+  }
+
+  .lp-cta__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.22;
+    z-index: 0;
+  }
+
+  .lp-cta__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(13, 28, 39, 0.88) 0%, rgba(20, 43, 58, 0.78) 50%, rgba(13, 28, 39, 0.92) 100%);
+    pointer-events: none;
+  }
+
+  .lp-cta__inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 780px;
+  }
+
+  .lp-cta__title {
+    margin: 0 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(34px, 4.8vw, 60px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .lp-cta__sub {
+    margin: 0 auto 34px;
+    max-width: 48ch;
+    font-size: clamp(16px, 1.3vw, 18.5px);
+    line-height: 1.62;
+    color: rgba(248, 246, 241, 0.86);
+  }
+
+  .lp-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 14px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .lp-trust__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+    }
+
+    .lp-intro,
+    .lp-custom,
+    .lp-journal,
+    .lp-faq {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .lp-showcase {
       grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-      grid-template-rows: clamp(320px, 44vw, 420px) auto;
+      grid-template-rows: clamp(320px, 44vw, 430px) auto;
       gap: 12px;
     }
 
-    .showcase-stack {
+    .lp-showcase__stack {
       gap: 12px;
     }
 
-    .showcase-copy {
+    .lp-showcase__copy {
       grid-column: 1 / -1;
       height: auto;
-      padding: 18px 0 0;
-      gap: 16px;
+      padding: 16px 0 0;
+      gap: 14px;
     }
 
-    .showcase-copy__bottom {
+    .lp-showcase__bottom {
       margin-top: 0;
       padding-top: 0;
     }
 
-    .showcase-title {
-      font-size: clamp(28px, 5vw, 40px);
-      margin-bottom: 12px;
+    .lp-showcase__bottom .lp-body {
+      max-width: 60ch;
     }
 
-    .showcase-desc {
-      max-width: 60ch;
-      margin-bottom: 14px;
+    .lp-catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lp-why-row {
+      grid-template-columns: 64px 1fr;
+      gap: 8px 20px;
+    }
+
+    .lp-why-row p {
+      grid-column: 2;
+    }
+
+    .lp-timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+
+    .lp-timeline::before {
+      display: none;
+    }
+
+    .lp-masonry {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .lp-masonry__item--lead {
+      aspect-ratio: 16 / 10;
+      height: auto;
+    }
+
+    .lp-masonry__grid {
+      height: auto;
+      grid-template-rows: auto auto;
+    }
+
+    .lp-masonry__grid .lp-masonry__item {
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+
+    .lp-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
     }
   }
 
-  /* Mobile: uncropped full lead photo + paired 2-up sub photos + clean copy */
   @media (max-width: 720px) {
-    .editorial-showcase-section {
-      padding-block: 40px;
+    .lp-section {
+      padding-block: 48px;
     }
 
-    .editorial-showcase {
+    .lp-hero {
+      min-height: clamp(540px, 84svh, 680px);
+      align-items: flex-end;
+      padding-bottom: 62px;
+    }
+
+    .lp-hero__media {
+      object-position: 60% center;
+    }
+
+    .lp-hero__scrim {
+      background:
+        linear-gradient(180deg, rgba(13, 28, 39, 0.56) 0%, rgba(13, 28, 39, 0.34) 36%, rgba(13, 28, 39, 0.84) 76%, rgba(13, 28, 39, 0.92) 100%);
+    }
+
+    .lp-hero__eyebrow {
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .lp-hero__title {
+      font-size: clamp(34px, 9.6vw, 46px);
+      margin-bottom: 14px;
+    }
+
+    .lp-hero__sub {
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .lp-hero__actions .lp-btn {
+      width: 100%;
+    }
+
+    .lp-hero__scroll {
+      display: none;
+    }
+
+    .lp-trust__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 12px;
+    }
+
+    .lp-trust__item {
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lp-trust__icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .lp-trust__icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .lp-trust__text strong {
+      font-size: 13px;
+    }
+
+    .lp-trust__text span {
+      font-size: 11.5px;
+    }
+
+    .lp-showcase {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto auto;
       gap: 8px;
     }
 
-    .showcase-tile {
-      border-radius: 0;
-    }
-
-    .showcase-tile--lead {
+    .lp-showcase__tile--lead {
       height: auto;
       aspect-ratio: 4 / 3;
     }
 
-    .showcase-stack {
+    .lp-showcase__stack {
       height: auto;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto;
       gap: 8px;
     }
 
-    .showcase-tile--sub {
+    .lp-showcase__tile--sub {
       height: auto;
       aspect-ratio: 4 / 3;
     }
 
-    .showcase-tile__cap {
+    .lp-showcase__cap {
       opacity: 1;
       transform: none;
-      padding: 20px 10px 8px;
+      padding: 24px 10px 8px;
     }
 
-    .showcase-tile__cap strong {
-      font-size: 11px;
-    }
-
-    .showcase-tile__tag {
+    .lp-showcase__cap small {
       display: none;
     }
 
-    .showcase-copy {
+    .lp-showcase__cap strong {
+      font-size: 11.5px;
+    }
+
+    .lp-showcase__copy {
+      padding: 16px 0 0;
+    }
+
+    .lp-showcase__title {
+      font-size: clamp(28px, 7.6vw, 34px);
+    }
+
+    .lp-catalog-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .lp-catalog-foot .lp-btn {
+      width: 100%;
+    }
+
+    .lp-custom__actions .lp-btn {
+      width: 100%;
+    }
+
+    .lp-why-row {
+      grid-template-columns: 44px 1fr;
+      gap: 4px 12px;
+      padding: 18px 0;
+    }
+
+    .lp-why-row__num {
+      font-size: 26px;
+    }
+
+    .lp-why-row h3 {
+      font-size: 21px;
+    }
+
+    .lp-why-row p {
+      font-size: 14.5px;
+    }
+
+    /* Vertical connected timeline on mobile */
+    .lp-timeline {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding-left: 8px;
+    }
+
+    .lp-timeline::before {
+      display: block;
+      top: 22px;
+      bottom: 22px;
+      left: 29px;
+      right: auto;
+      width: 1px;
       height: auto;
-      padding: 18px 0 0;
+    }
+
+    .lp-timeline__step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 4px 16px;
+      align-items: start;
+    }
+
+    .lp-timeline__node {
+      grid-row: 1 / span 2;
+      width: 42px;
+      height: 42px;
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .lp-timeline__step h3 {
+      margin: 4px 0 2px;
+      font-size: 20px;
+    }
+
+    .lp-timeline__step p {
+      grid-column: 2;
+      font-size: 14px;
+    }
+
+    .lp-masonry__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .lp-masonry__item--lead {
+      aspect-ratio: 4 / 3;
+    }
+
+    .lp-masonry__item--lead .lp-masonry__overlay {
+      padding: 40px 16px 16px;
+    }
+
+    .lp-masonry__overlay {
+      padding: 36px 14px 12px;
+    }
+
+    .lp-masonry__overlay p {
+      display: none;
+    }
+
+    .lp-journal__item {
+      grid-template-columns: 96px 1fr;
       gap: 14px;
+      padding: 16px 0;
     }
 
-    .showcase-eyebrow {
-      font-size: 10.5px;
+    .lp-faq__panel {
+      padding-right: 8px;
     }
 
-    .showcase-title {
-      font-size: clamp(28px, 8.2vw, 36px);
-      line-height: 1;
-      margin-bottom: 12px;
+    .lp-cta {
+      padding-block: 64px;
     }
 
-    .showcase-desc {
-      font-size: 13.5px;
-      line-height: 1.58;
-      margin-bottom: 14px;
+    .lp-cta__actions .lp-btn {
+      width: 100%;
     }
   }
 </style>
