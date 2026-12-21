@@ -972,11 +972,11 @@ const faqSchema = {
   /* ---------- SECTION 2: HERO ---------- */
   .lp-hero {
     position: relative;
-    min-height: clamp(600px, 88svh, 840px);
+    min-height: 100svh;
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: var(--navy-deep);
+    background: #171614;
     color: var(--white);
     padding-top: calc(var(--announce-h) + var(--header-h));
     padding-bottom: clamp(52px, 6vw, 84px);
@@ -998,8 +998,8 @@ const faqSchema = {
     inset: 0;
     z-index: 1;
     background:
-      linear-gradient(96deg, rgba(15, 14, 12, 0.42) 0%, rgba(15, 14, 12, 0.2) 42%, rgba(15, 14, 12, 0.02) 74%, rgba(15, 14, 12, 0) 100%),
-      linear-gradient(180deg, rgba(15, 14, 12, 0.22) 0%, rgba(15, 14, 12, 0) 24%, rgba(15, 14, 12, 0.08) 100%);
+      linear-gradient(96deg, rgba(15, 14, 12, 0.28) 0%, rgba(15, 14, 12, 0.12) 40%, rgba(15, 14, 12, 0) 70%),
+      linear-gradient(180deg, rgba(15, 14, 12, 0.16) 0%, rgba(15, 14, 12, 0) 22%, rgba(15, 14, 12, 0.06) 100%);
     pointer-events: none;
   }
 
@@ -2022,9 +2022,9 @@ const faqSchema = {
     }
 
     .lp-hero {
-      min-height: clamp(540px, 84svh, 680px);
+      min-height: 100svh;
       align-items: flex-end;
-      padding-bottom: 62px;
+      padding-bottom: 56px;
     }
 
     .lp-hero__media {
@@ -2033,7 +2033,7 @@ const faqSchema = {
 
     .lp-hero__scrim {
       background:
-        linear-gradient(180deg, rgba(15, 14, 12, 0.24) 0%, rgba(15, 14, 12, 0.1) 36%, rgba(15, 14, 12, 0.52) 76%, rgba(15, 14, 12, 0.66) 100%);
+        linear-gradient(180deg, rgba(15, 14, 12, 0.16) 0%, rgba(15, 14, 12, 0.06) 36%, rgba(15, 14, 12, 0.36) 76%, rgba(15, 14, 12, 0.5) 100%);
     }
 
     .lp-hero__eyebrow {
