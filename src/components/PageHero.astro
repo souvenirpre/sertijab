@@ -47,8 +47,8 @@ const {
   .ph {
     position: relative;
     background: #f7f6f2;
-    margin-top: 36px; /* announce-bar height */
-    padding-top: 68px; /* fixed header height */
+    margin-top: 0;
+    padding-top: calc(var(--announce-h) + var(--header-h));
     overflow: hidden;
   }
 
@@ -174,7 +174,7 @@ const {
 
   @media (max-width: 1060px) {
     .ph {
-      padding-top: 64px;
+      padding-top: calc(var(--announce-h) + var(--header-h));
     }
   }
 

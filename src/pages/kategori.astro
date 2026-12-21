@@ -520,8 +520,8 @@ const filters = [
     align-items: flex-end;
     min-height: clamp(320px, 46svh, 430px);
     background: #1a2128;
-    margin-top: 36px;
-    padding-top: 68px;
+    margin-top: 0;
+    padding-top: calc(var(--announce-h) + var(--header-h));
     overflow: hidden;
   }
 
@@ -1363,7 +1363,7 @@ const filters = [
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 1060px) {
     .kat-hero {
-      padding-top: 64px;
+      padding-top: calc(var(--announce-h) + var(--header-h));
     }
   }
 
