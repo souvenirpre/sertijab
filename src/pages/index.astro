@@ -137,56 +137,8 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- SECTION 4 — CATEGORY COLLECTION (6 Diverse Products, Varied 12-Col Grid) -->
-  <section class="section section--ivory section--ruled" id="koleksi">
-    <div class="container">
-      <div class="section-top">
-        <div class="section-top__copy">
-          <span class="kicker">Kategori produk</span>
-          <h2 class="h2-editorial">Koleksi Souvenir</h2>
-          <p>
-            Temukan pilihan souvenir yang beragam — dapat disesuaikan dengan karakter acara, profil penerima, dan kebutuhan institusi.
-          </p>
-        </div>
-        <div class="section-top__link">
-          <a class="text-cta" href="/kategori/">
-            Lihat seluruh kategori <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="swipe-hint" aria-hidden="true">Geser untuk melihat koleksi →</div>
-      <div class="cat-grid cat-grid--landscape">
-        {catLandscape.map((cat) => (
-          <article class="cat-tile">
-            <a class="img-frame img-frame--bordered ratio-4-3" href={`/kategori/#${cat.slug}`}>
-              <img
-                src={cat.image}
-                alt={cat.imageAlt}
-                width="1152"
-                height="864"
-                loading="lazy"
-              />
-            </a>
-            <div class="cat-tile__meta">
-              <span class="cat-tile__num">{cat.number}</span>
-              <span class="cat-tile__label">{cat.imageLabel}</span>
-            </div>
-            <h3>
-              <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
-            </h3>
-            <p>{cat.desc}</p>
-            <a class="text-cta" href={`/kategori/#${cat.slug}`}>
-              Eksplorasi <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5 — FEATURED COLLECTION (Asymmetric Editorial Mosaic matching reference layout) -->
-  <section class="section section--white section--ruled editorial-showcase-section" id="koleksi-unggulan">
+  <!-- SECTION 4 — FEATURED COLLECTION (Asymmetric Editorial Mosaic matching reference layout) -->
+  <section class="section section--ivory section--ruled editorial-showcase-section" id="koleksi-unggulan">
     <div class="editorial-showcase">
       <a
         class="showcase-tile showcase-tile--lead"
@@ -249,6 +201,54 @@ const faqSchema = {
             Konsultasikan pilihan <span aria-hidden="true">↗</span>
           </a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — CATEGORY COLLECTION (6 Diverse Products, Varied 12-Col Grid) -->
+  <section class="section section--white section--ruled" id="koleksi">
+    <div class="container">
+      <div class="section-top">
+        <div class="section-top__copy">
+          <span class="kicker">Kategori produk</span>
+          <h2 class="h2-editorial">Koleksi Souvenir</h2>
+          <p>
+            Temukan pilihan souvenir yang beragam — dapat disesuaikan dengan karakter acara, profil penerima, dan kebutuhan institusi.
+          </p>
+        </div>
+        <div class="section-top__link">
+          <a class="text-cta" href="/kategori/">
+            Lihat seluruh kategori <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="swipe-hint" aria-hidden="true">Geser untuk melihat koleksi →</div>
+      <div class="cat-grid cat-grid--landscape">
+        {catLandscape.map((cat) => (
+          <article class="cat-tile">
+            <a class="img-frame img-frame--bordered ratio-4-3" href={`/kategori/#${cat.slug}`}>
+              <img
+                src={cat.image}
+                alt={cat.imageAlt}
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+            </a>
+            <div class="cat-tile__meta">
+              <span class="cat-tile__num">{cat.number}</span>
+              <span class="cat-tile__label">{cat.imageLabel}</span>
+            </div>
+            <h3>
+              <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+            </h3>
+            <p>{cat.desc}</p>
+            <a class="text-cta" href={`/kategori/#${cat.slug}`}>
+              Eksplorasi <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
