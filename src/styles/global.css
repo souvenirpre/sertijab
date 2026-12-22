@@ -360,8 +360,10 @@ textarea {
   transition: transform 0.28s var(--ease);
 }
 
-.announce-bar.is-passed {
+.announce-bar.is-passed,
+body.menu-open .announce-bar {
   transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .announce-bar__inner {
