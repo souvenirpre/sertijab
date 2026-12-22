@@ -129,8 +129,7 @@ const faqSchema = {
         <span class="lp-hero__eyebrow">Premium Corporate Souvenir</span>
         <h1 class="lp-hero__title">
           Souvenir Sertijab<br />
-          untuk Momen yang<br />
-          <em>Berkesan.</em>
+          Custom yang Berkelas
         </h1>
         <p class="lp-hero__sub">
           Souvenir custom eksklusif untuk acara serah terima jabatan, pelantikan, dan penghargaan perusahaan maupun instansi.
@@ -2228,6 +2227,144 @@ const faqSchema = {
 
     .lp-cta__actions .lp-btn {
       width: 100%;
+    }
+  }
+
+  /* ---------- TYPOGRAPHY SYSTEM OVERRIDES (Playfair Display + Plus Jakarta Sans) ---------- */
+  .lp-hero__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-hero);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+  }
+
+  .lp-h2,
+  .lp-cta__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .lp-why-row h3,
+  .lp-timeline__step h3,
+  .lp-journal__lead h3,
+  .lp-faq__item summary {
+    font-family: var(--font-body);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+  }
+
+  .lp-product-card__body h3,
+  .lp-masonry__overlay h3,
+  .lp-journal__item h3 {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+  }
+
+  .lp-body,
+  .lp-lead,
+  .lp-hero__sub,
+  .lp-why-row p,
+  .lp-faq__panel p,
+  .lp-cta__sub {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+
+  .lp-eyebrow,
+  .lp-hero__eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .lp-product-card__meta,
+  .lp-journal__meta,
+  .lp-custom__media figcaption {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .lp-btn {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1024px) {
+    .lp-hero__title {
+      font-size: 48px;
+      letter-spacing: -1.2px;
+    }
+
+    .lp-h2,
+    .lp-cta__title {
+      font-size: 36px;
+      letter-spacing: -0.8px;
+    }
+
+    .lp-why-row h3,
+    .lp-timeline__step h3,
+    .lp-journal__lead h3,
+    .lp-faq__item summary {
+      font-size: 22px;
+    }
+
+    .lp-body,
+    .lp-lead,
+    .lp-hero__sub,
+    .lp-why-row p,
+    .lp-faq__panel p,
+    .lp-cta__sub {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .lp-hero__title {
+      font-size: clamp(36px, 9.5vw, 40px);
+      letter-spacing: -1px;
+    }
+
+    .lp-h2,
+    .lp-cta__title {
+      font-size: clamp(28px, 7.5vw, 32px);
+      letter-spacing: -0.6px;
+    }
+
+    .lp-why-row h3,
+    .lp-timeline__step h3,
+    .lp-journal__lead h3,
+    .lp-faq__item summary {
+      font-size: clamp(20px, 5vw, 22px);
+    }
+
+    .lp-product-card__body h3,
+    .lp-masonry__overlay h3,
+    .lp-journal__item h3 {
+      font-size: 18px;
+    }
+
+    .lp-product-card__meta,
+    .lp-journal__meta,
+    .lp-custom__media figcaption {
+      font-size: 12px;
     }
   }
 </style>

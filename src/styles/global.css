@@ -21,8 +21,21 @@
   --border: #dedad2;
   --border-dark: rgba(255, 255, 255, 0.14);
 
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --serif: var(--font-heading);
+  --sans: var(--font-body);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-hero: clamp(36px, 4.5vw, 64px);
+  --text-h2: clamp(28px, 3.5vw, 44px);
+  --text-h3: clamp(20px, 2vw, 24px);
+  --text-body: 17px;
+  --text-small: 13px;
 
   --max-w: 1280px;
   --max-w-wide: 1440px;
@@ -50,9 +63,10 @@ body {
   margin: 0;
   color: var(--charcoal);
   background: var(--ivory);
-  font-family: var(--sans);
-  font-size: 14.5px;
-  line-height: 1.62;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -509,7 +523,7 @@ textarea {
   color: var(--white);
 }
 
-/* Overlay header sits transparently over the homepage full-bleed photo */
+/* Overlay header sits transparently over dark photo banners */
 .site-header--overlay:not(.is-scrolled):not(.has-menu-open) .wordmark {
   color: #ffffff;
 }
@@ -536,6 +550,13 @@ textarea {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.85);
 }
+
+/* Overlay header sits transparently over the homepage full-bleed photo */
+
+
+
+
+
 
 /* Mobile drawer hidden on desktop */
 .mobile-nav {

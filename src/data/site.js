@@ -37,7 +37,7 @@ export const waLink = (
 export const navLinks = [
   { label: 'Beranda', href: '/' },
   { label: 'Layanan', href: '/layanan/' },
-  { label: 'Kategori', href: '/kategori/' },
+  { label: 'Paket', href: '/kategori/' },
   { label: 'Portofolio', href: '/portofolio/' },
   { label: 'Tentang Kami', href: '/tentang/' },
   { label: 'Artikel', href: '/artikel/' },

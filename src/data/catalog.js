@@ -298,6 +298,38 @@ export const hampersPackages = [
   },
 ];
 
+const slugify = (str) =>
+  str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+export const allPackages = [
+  ...hampersPackages.map((pkg) => ({
+    ...pkg,
+    slug: slugify(pkg.title),
+    desc: `Rangkaian paket ${pkg.category.toLowerCase()} untuk momen serah terima jabatan dengan personalisasi logo, nama, dan kemasan resmi instansi.`,
+  })),
+  {
+    id: '11',
+    slug: 'miniatur-gedung-memorabilia-custom',
+    group: 'plakat-meja',
+    category: 'Miniatur & Memorabilia',
+    title: 'Miniatur Gedung & Memorabilia Custom',
+    image: '/images/prod-miniatur.jpg',
+    imageAlt: 'Miniatur gedung berwarna emas dalam kotak display kaca di atas alas kayu walnut dengan plat kuningan Memorabilia Serah Terima Jabatan',
+    desc: 'Replika gedung kantor, ikon daerah, atau simbol satuan kerja dalam kotak display kaca di atas alas kayu walnut dengan plat kuningan custom.',
+    contents: [
+      'Miniatur gedung / ikon custom logam satin',
+      'Kotak display kaca pelindung bening',
+      'Alas kayu walnut solid',
+      'Plat kuningan grafir nama, jabatan & instansi',
+      'Kotak pengaman pengiriman',
+    ],
+    waText: 'Halo SertijabKu, saya ingin konsultasi Miniatur Gedung & Memorabilia Custom.',
+  },
+];
+
 export const institutionSegments = [
   { title: 'Instansi Pemerintah', desc: 'Cendera mata resmi yang menjaga kerapian lambang dan tata protokol dinas maupun lembaga.' },
   { title: 'TNI dan Polri', desc: 'Nuansa penghargaan yang tegas dan hormat untuk pergantian komando atau satuan kerja.' },

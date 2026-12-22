@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import { site, waLink } from '../../data/site.js';
+import { allPackages } from '../../data/catalog.js';
+
+export function getStaticPaths() {
+  return allPackages.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+const { pkg } = Astro.props;
+const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3);
+---
+<BaseLayout
+  title={`${pkg.title} — Paket Souvenir Sertijab`}
+  description={pkg.desc}
+  image={pkg.image}
+  overlayHeader={false}
+>
+  <section class="pkg-detail">
+    <div class="pkg-container">
+      <Breadcrumb
+        items={[
+          { label: 'Beranda', href: '/' },
+          { label: 'Paket', href: '/kategori/' },
+          { label: pkg.title },
+        ]}
+      />
+
+      <div class="pkg-grid">
+        <div class="pkg-media">
+          <img
+            src={pkg.image}
+            alt={pkg.imageAlt}
+            width="1152"
+            height="864"
+            loading="eager"
+          />
+          <span class="pkg-tag">Inspirasi Desain</span>
+        </div>
+
+        <div class="pkg-info">
+          <span class="pkg-eyebrow">{pkg.id} · {pkg.category}</span>
+          <h1 class="pkg-title">{pkg.title}</h1>
+          <p class="pkg-desc">{pkg.desc}</p>
+
+          <div class="pkg-contents">
+            <h2>Komponen &amp; Isi Paket</h2>
+            <ul>
+              {pkg.contents.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="pkg-note">
+            Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan dengan kebutuhan instansi Anda.
+          </p>
+
+          <div class="pkg-actions">
+            <a
+              class="pkg-btn pkg-btn--primary"
+              href={waLink(pkg.waText)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Konsultasi Paket Ini <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="pkg-btn pkg-btn--outline"
+              href={`/kontak/?produk=${encodeURIComponent(pkg.title)}`}
+            >
+              Isi Form Penawaran →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkg-related">
+        <div class="pkg-related__head">
+          <h2>Paket Lainnya</h2>
+          <a href="/kategori/">Lihat Semua 11 Paket →</a>
+        </div>
+        <div class="pkg-related__grid">
+          {related.map((item) => (
+            <a class="pkg-rel-card" href={`/paket/${item.slug}/`}>
+              <div class="pkg-rel-card__media">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                />
+              </div>
+              <h3>{item.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>
+
+<style>
+  .pkg-detail {
+    background: var(--ivory);
+    padding-top: calc(var(--announce-h) + var(--header-h) + 36px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .pkg-container {
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 4.5vw, 60px);
+    align-items: start;
+    margin-top: 24px;
+  }
+
+  .pkg-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(20, 40, 63, 0.06);
+  }
+
+  .pkg-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pkg-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(20, 40, 63, 0.84);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pkg-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 10px;
+  }
+
+  .pkg-title {
+    margin: 0 0 16px;
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 3.4vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--navy);
+  }
+
+  .pkg-desc {
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--charcoal);
+  }
+
+  .pkg-contents {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+
+  .pkg-contents h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .pkg-contents ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .pkg-contents li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--charcoal);
+  }
+
+  .pkg-contents li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .pkg-note {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .pkg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pkg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease);
+  }
+
+  .pkg-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .pkg-btn--primary {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  .pkg-btn--primary:hover {
+    background: var(--navy-hover);
+    border-color: var(--navy-hover);
+    color: var(--white);
+  }
+
+  .pkg-btn--outline {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--border);
+  }
+
+  .pkg-btn--outline:hover {
+    border-color: var(--navy);
+  }
+
+  .pkg-related {
+    margin-top: clamp(56px, 7vw, 88px);
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pkg-related__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .pkg-related__head h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .pkg-related__head a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 2px;
+  }
+
+  .pkg-related__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .pkg-rel-card {
+    display: block;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .pkg-rel-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .pkg-rel-card__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .pkg-rel-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .pkg-rel-card:hover .pkg-rel-card__media img {
+    transform: scale(1.04);
+  }
+
+  .pkg-rel-card h3 {
+    margin: 0;
+    padding: 16px 18px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--navy);
+  }
+
+  @media (max-width: 1024px) {
+    .pkg-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pkg-related__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pkg-related__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pkg-btn {
+      width: 100%;
+    }
+  }
+</style>

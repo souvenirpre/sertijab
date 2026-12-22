@@ -1,62 +1,23 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { site, waLink } from '../data/site.js';
-import { productCategories, hampersPackages, institutionSegments } from '../data/catalog.js';
+import { allPackages, institutionSegments } from '../data/catalog.js';
 import { articles } from '../data/articles.js';
 
-const groupMap = {
-  'plakat-eksklusif': {
-    group: 'penghargaan',
-    groupLabel: 'Penghargaan Utama',
-    highlights: ['Pejabat lama & pimpinan baru', 'Tata letak logo & gelar proporsional', 'Siap dikemas kotak presentasi'],
-  },
-  'miniatur-memorabilia': {
-    group: 'penghargaan',
-    groupLabel: 'Display & Memorabilia',
-    highlights: ['Replika gedung atau ikon instansi', 'Disesuaikan referensi visual', 'Opsi pelindung display bening'],
-  },
-  'bingkai-souvenir-dinding': {
-    group: 'penghargaan',
-    groupLabel: 'Display & Memorabilia',
-    highlights: ['Piagam & foto serah terima', 'Tampilan dinding bersih', 'Cocok untuk ruang kerja & rapat'],
-  },
-  'gift-set-premium': {
-    group: 'giftset',
-    groupLabel: 'Gift Set & Personal',
-    highlights: ['Isi paket dapat disesuaikan', 'Kemasan & pita presentasi rapi'],
-  },
-  'aksesori-pimpinan': {
-    group: 'giftset',
-    groupLabel: 'Gift Set & Personal',
-    highlights: ['Kesan personal & formal', 'Untuk pejabat utama & purna tugas'],
-  },
-  'tumbler-merchandise': {
-    group: 'merchandise',
-    groupLabel: 'Merchandise Acara',
-    highlights: ['Paket tamu, seminar & panitia', 'Penyesuaian identitas instansi'],
-  },
-};
-
-const enriched = productCategories.map((cat) => ({
-  ...cat,
-  ...(groupMap[cat.slug] ?? { group: 'penghargaan', groupLabel: 'Koleksi', highlights: [] }),
-}));
-
-const heroFeature = enriched[0];
-const landscapePair = enriched.slice(1, 3);
-const portraitTrio = enriched.slice(3, 6);
 
 const filters = [
-  { key: 'all', label: 'Semua Kategori', count: enriched.length },
-  { key: 'penghargaan', label: 'Penghargaan & Display', count: enriched.filter((c) => c.group === 'penghargaan').length },
-  { key: 'giftset', label: 'Gift Set & Personal', count: enriched.filter((c) => c.group === 'giftset').length },
-  { key: 'merchandise', label: 'Merchandise Acara', count: enriched.filter((c) => c.group === 'merchandise').length },
+  { key: 'all', label: 'Semua Paket', count: allPackages.length },
+  { key: 'plakat-meja', label: 'Plakat, Miniatur & Meja', count: allPackages.filter((p) => p.group === 'plakat-meja').length },
+  { key: 'batik-kayu', label: 'Batik & Kayu Nusantara', count: allPackages.filter((p) => p.group === 'batik-kayu').length },
+  { key: 'kulit-eksekutif', label: 'Kulit & Eksekutif', count: allPackages.filter((p) => p.group === 'kulit-eksekutif').length },
+  { key: 'corporate-kit', label: 'Corporate Kit', count: allPackages.filter((p) => p.group === 'corporate-kit').length },
 ];
 ---
 <BaseLayout
-  title="Kategori Souvenir Serah Terima Jabatan"
-  description={`Jelajahi kategori plakat eksklusif, trophy, miniatur, gift set premium, souvenir meja, dan custom corporate gift di ${site.brand}.`}
+  title="Paket Souvenir Serah Terima Jabatan"
+  description={`Jelajahi pilihan paket souvenir sertijab: plakat eksklusif, miniatur, gift set premium, aksesori pimpinan, dan corporate kit di ${site.brand}.`}
+  image="/images/header-kategori.jpg"
   overlayHeader={true}
 >
   <div class="kat-page">
@@ -65,7 +26,7 @@ const filters = [
       <img
         class="kat-hero__bg"
         src="/images/header-kategori.jpg"
-        alt="Rak display kayu berisi beragam koleksi plakat kristal, kayu, bingkai keris, dan medali penghargaan"
+        alt="Hardbox navy eksklusif SertijabKu berisi buku agenda kulit, pena hitam-emas, medali logam, dan kain batik"
         style="object-position: center 45%;"
         loading="eager"
       />
@@ -76,13 +37,13 @@ const filters = [
           <Breadcrumb
             items={[
               { label: 'Beranda', href: '/' },
-              { label: 'Kategori' },
+              { label: 'Paket' },
             ]}
           />
-          <span class="kat-eyebrow kat-eyebrow--light">Katalog Produk SertijabKu</span>
-          <h1>Koleksi Souvenir untuk Setiap Momen Resmi</h1>
+          <span class="kat-eyebrow kat-eyebrow--light">Paket Souvenir SertijabKu</span>
+          <h1>Pilihan Paket Souvenir untuk Setiap Momen Resmi</h1>
           <p class="kat-hero__lead">
-            Jelajahi enam kategori utama yang dapat dikonsultasikan mengenai ketersediaan, ukuran, personalisasi identitas instansi, hingga kemasan presentasi.
+            Jelajahi enam paket utama dan sepuluh inspirasi kombinasi isi hampers yang dapat disesuaikan dengan identitas instansi, profil penerima, hingga kemasan presentasi.
           </p>
           <p class="kat-aside__note">
             Seluruh foto berlabel <strong>Inspirasi Desain</strong> sebagai referensi awal sebelum dokumentasi asli berizin tersedia.
@@ -91,255 +52,72 @@ const filters = [
       </div>
     </section>
 
-    <!-- QUICK JUMP STRIP -->
-    <div class="kat-jump-wrap">
-      <div class="kat-container kat-quick-pills" aria-label="Lompat cepat ke kategori">
-        <span class="kat-jump-label">Lompat cepat:</span>
-        {enriched.map((cat) => (
-          <a class="kat-quick-pill" href={`#${cat.slug}`}>
-            <span>{cat.number}</span> {cat.title}
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- FILTER BAR -->
-    <div class="kat-filter-wrap">
-      <div class="kat-container kat-filter-inner">
-        <div class="kat-filters" role="group" aria-label="Filter kategori souvenir">
-          {filters.map((f, idx) => (
-            <button
-              type="button"
-              class="kat-filter-btn"
-              data-kat-filter={f.key}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              <span>{f.label}</span>
-              <span class="kat-filter-count">{f.count}</span>
-            </button>
-          ))}
-        </div>
-        <div class="kat-result-meta" id="kat-result-meta">
-          Menampilkan {enriched.length} kategori
-        </div>
-      </div>
-    </div>
-
-    <!-- CATALOG SHOWCASE -->
+    <!-- CATALOG WITH LEFT SIDEBAR + 11 CLEAN PHOTO+NAME CARDS -->
     <section class="kat-showcase">
-      <div class="kat-container">
-        <!-- 01 SPOTLIGHT FEATURE -->
-        <article
-          id={heroFeature.slug}
-          class="kat-spotlight"
-          data-kat-card
-          data-kat-group={heroFeature.group}
-        >
-          <div class="kat-spotlight__media">
-            <img
-              src={heroFeature.image}
-              alt={heroFeature.imageAlt}
-              width="1200"
-              height="800"
-              loading="eager"
-            />
-            <span class="kat-media-tag">{heroFeature.imageLabel}</span>
-          </div>
-
-          <div class="kat-spotlight__body">
-            <div class="kat-card__meta">
-              <span class="kat-card__num">{heroFeature.number}</span>
-              <span class="kat-card__group">{heroFeature.groupLabel}</span>
-            </div>
-            <h2>{heroFeature.title}</h2>
-            <p>{heroFeature.detail}</p>
-
-            <ul class="kat-highlights" aria-label={`Karakteristik ${heroFeature.title}`}>
-              {heroFeature.highlights.map((item) => (
-                <li>{item}</li>
+      <div class="kat-container kat-layout">
+        <!-- LEFT SIDEBAR: FILTERS & DAFTAR 11 PAKET -->
+        <aside class="kat-sidebar" aria-label="Filter dan daftar paket">
+          <div class="kat-sidebar__box">
+            <span class="kat-sidebar__title">Filter Paket</span>
+            <div class="kat-filters-vert" role="group" aria-label="Filter paket souvenir">
+              {filters.map((f, idx) => (
+                <button
+                  type="button"
+                  class="kat-filter-btn"
+                  data-kat-filter={f.key}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  <span>{f.label}</span>
+                  <span class="kat-filter-count">{f.count}</span>
+                </button>
               ))}
-            </ul>
-
-            <div class="kat-actions">
-              <a
-                class="kat-btn kat-btn--primary"
-                href={waLink(heroFeature.waText)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Tanyakan Produk <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                class="kat-link"
-                href={`/kontak/?produk=${encodeURIComponent(heroFeature.title)}`}
-              >
-                Isi Form Konsultasi <span aria-hidden="true">→</span>
-              </a>
             </div>
           </div>
-        </article>
 
-        <!-- 02 & 03 LANDSCAPE PAIR -->
-        <div class="kat-row-pair" data-kat-section>
-          {landscapePair.map((cat) => (
-            <article
-              id={cat.slug}
-              class="kat-card kat-card--landscape"
-              data-kat-card
-              data-kat-group={cat.group}
-            >
-              <div class="kat-card__media kat-card__media--4-3">
-                <img
-                  src={cat.image}
-                  alt={cat.imageAlt}
-                  width="900"
-                  height="675"
-                  loading="lazy"
-                />
-                <span class="kat-media-tag">{cat.imageLabel}</span>
-              </div>
-
-              <div class="kat-card__body">
-                <div class="kat-card__meta">
-                  <span class="kat-card__num">{cat.number}</span>
-                  <span class="kat-card__group">{cat.groupLabel}</span>
-                </div>
-                <h3>{cat.title}</h3>
-                <p>{cat.detail}</p>
-
-                <ul class="kat-highlights kat-highlights--compact" aria-label={`Karakteristik ${cat.title}`}>
-                  {cat.highlights.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-
-                <div class="kat-actions kat-card__foot">
-                  <a
-                    class="kat-btn kat-btn--primary"
-                    href={waLink(cat.waText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Tanyakan Produk <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="kat-link"
-                    href={`/kontak/?produk=${encodeURIComponent(cat.title)}`}
-                  >
-                    Form Konsultasi <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <!-- 04, 05, 06 PORTRAIT TRIO -->
-        <div class="kat-row-header" data-kat-header="portrait">
-          <span class="kat-eyebrow">Gift Set &amp; Pelengkap Acara</span>
-          <h2>Pilihan Personal, Fungsional, dan Berkesan</h2>
-        </div>
-
-        <div class="kat-row-trio" data-kat-section>
-          {portraitTrio.map((cat) => (
-            <article
-              id={cat.slug}
-              class="kat-card kat-card--portrait"
-              data-kat-card
-              data-kat-group={cat.group}
-            >
-              <div class="kat-card__media kat-card__media--4-3">
-                <img
-                  src={cat.image}
-                  alt={cat.imageAlt}
-                  width="1152"
-                  height="864"
-                  loading="lazy"
-                />
-                <span class="kat-media-tag">{cat.imageLabel}</span>
-              </div>
-
-              <div class="kat-card__body">
-                <div class="kat-card__meta">
-                  <span class="kat-card__num">{cat.number}</span>
-                  <span class="kat-card__group">{cat.groupLabel}</span>
-                </div>
-                <h3>{cat.title}</h3>
-                <p>{cat.desc}</p>
-
-                <div class="kat-actions kat-card__foot kat-actions--stacked">
-                  <a
-                    class="kat-btn kat-btn--primary kat-btn--full"
-                    href={waLink(cat.waText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Tanyakan Produk <span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    class="kat-link kat-link--center"
-                    href={`/kontak/?produk=${encodeURIComponent(cat.title)}`}
-                  >
-                    Isi Form Konsultasi <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- INSPIRASI PAKET & ISI HAMPERS (ALL 10 UPLOADED SETS) -->
-    <section class="kat-hampers" id="isi-hampers">
-      <div class="kat-container">
-        <div class="kat-section-head">
-          <div>
-            <span class="kat-eyebrow">Inspirasi Isi Paket</span>
-            <h2>10 Konsep Isi Hampers &amp; Souvenir Sertijab</h2>
-            <p class="kat-sublead">
-              Seluruh isi paket berikut adalah referensi kombinasi item sesuai foto (berlabel Inspirasi Desain) dan dapat disesuaikan kebutuhan acara.
-            </p>
+          <div class="kat-sidebar__box">
+            <span class="kat-sidebar__title">Daftar 11 Paket</span>
+            <nav class="kat-sidebar__nav" aria-label="Daftar paket souvenir">
+              {allPackages.map((pkg) => (
+                <a class="kat-sidebar__link" href={`/paket/${pkg.slug}/`}>
+                  <span class="kat-sidebar__num">{pkg.id}</span>
+                  <span>{pkg.title}</span>
+                </a>
+              ))}
+            </nav>
           </div>
-        </div>
+        </aside>
 
-        <div class="kat-hampers-grid">
-          {hampersPackages.map((pkg) => (
-            <article class="kat-hcard">
-              <div class="kat-hcard__media">
-                <img
-                  src={pkg.image}
-                  alt={pkg.imageAlt}
-                  width="1152"
-                  height="864"
-                  loading="lazy"
-                />
-                <span class="kat-media-tag">Inspirasi Desain</span>
-              </div>
-              <div class="kat-hcard__body">
-                <div class="kat-card__meta">
-                  <span class="kat-card__num">{pkg.id}</span>
-                  <span class="kat-card__group">{pkg.category}</span>
+        <!-- RIGHT MAIN: 11 CLEAN CARDS (PHOTO + NAME ONLY) -->
+        <div class="kat-main">
+          <div class="kat-main__bar">
+            <div class="kat-result-meta" id="kat-result-meta">
+              Menampilkan {allPackages.length} paket
+            </div>
+          </div>
+
+          <div class="kat-grid-6" data-kat-section>
+            {allPackages.map((pkg, idx) => (
+              <a
+                href={`/paket/${pkg.slug}/`}
+                class="kat-card kat-card--minimal"
+                data-kat-card
+                data-kat-group={pkg.group}
+              >
+                <div class="kat-card__media kat-card__media--4-3">
+                  <img
+                    src={pkg.image}
+                    alt={pkg.imageAlt}
+                    width="1152"
+                    height="864"
+                    loading={idx < 4 ? 'eager' : 'lazy'}
+                  />
                 </div>
-                <h3>{pkg.title}</h3>
-                <ul class="kat-hcard__list" aria-label={`Isi ${pkg.title}`}>
-                  {pkg.contents.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-                <div class="kat-card__foot">
-                  <a
-                    class="kat-link"
-                    href={waLink(pkg.waText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Tanyakan paket ini <span aria-hidden="true">↗</span>
-                  </a>
+                <div class="kat-card__minimal-body">
+                  <h3>{pkg.title}</h3>
                 </div>
-              </div>
-            </article>
-          ))}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -481,7 +259,7 @@ const filters = [
         }
 
         if (resultMeta) {
-          resultMeta.textContent = `Menampilkan ${visibleCount} kategori`;
+          resultMeta.textContent = `Menampilkan ${visibleCount} paket`;
         }
       });
     });
@@ -490,12 +268,12 @@ const filters = [
 
 <style>
   .kat-page {
-    background: #ffffff;
-    color: #292d30;
+    background: var(--ivory);
+    color: var(--charcoal);
   }
 
   .kat-container {
-    width: min(1240px, calc(100% - clamp(32px, 5vw, 80px)));
+    width: min(1280px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
   }
 
@@ -571,7 +349,7 @@ const filters = [
   }
 
   .kat-hero__copy h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 500;
     line-height: 1.08;
@@ -639,7 +417,7 @@ const filters = [
   }
 
   .kat-quick-pill span {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-weight: 600;
     color: #b79a68;
   }
@@ -756,7 +534,7 @@ const filters = [
   }
 
   .kat-spotlight__body h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(28px, 3vw, 38px);
     font-weight: 600;
     line-height: 1.15;
@@ -794,7 +572,7 @@ const filters = [
   }
 
   .kat-card__num {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 600;
     color: #b79a68;
@@ -908,7 +686,7 @@ const filters = [
   }
 
   .kat-card__body h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(23px, 2vw, 27px);
     font-weight: 600;
     line-height: 1.2;
@@ -935,7 +713,7 @@ const filters = [
   }
 
   .kat-row-header h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(26px, 2.8vw, 34px);
     font-weight: 600;
     color: #172b3a;
@@ -1103,7 +881,7 @@ const filters = [
   }
 
   .kat-hcard__body h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 24px;
     font-weight: 600;
     line-height: 1.22;
@@ -1156,7 +934,7 @@ const filters = [
   }
 
   .kat-segments-panel__intro h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(28px, 3vw, 38px);
     font-weight: 500;
     line-height: 1.15;
@@ -1186,14 +964,14 @@ const filters = [
   }
 
   .kat-seg-item__num {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 16px;
     font-weight: 600;
     color: #dfcba5;
   }
 
   .kat-seg-item h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 21px;
     font-weight: 500;
     color: #ffffff;
@@ -1224,7 +1002,7 @@ const filters = [
   }
 
   .kat-section-head h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(26px, 2.8vw, 34px);
     font-weight: 600;
     color: #172b3a;
@@ -1299,7 +1077,7 @@ const filters = [
   }
 
   .kat-article-card__body h3 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 24px;
     font-weight: 600;
     line-height: 1.22;
@@ -1338,7 +1116,7 @@ const filters = [
   }
 
   .kat-cta-card__copy h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(26px, 2.8vw, 34px);
     font-weight: 600;
     color: #172b3a;
@@ -1365,6 +1143,29 @@ const filters = [
     .kat-hero {
       padding-top: calc(var(--announce-h) + var(--header-h));
     }
+  }
+
+  .kat-card--minimal {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .kat-card__minimal-body {
+    padding: 18px 20px;
+  }
+
+  .kat-card__minimal-body h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  .kat-card--minimal:hover .kat-card__minimal-body h3 {
+    color: var(--gold-ink);
   }
 
   @media (max-width: 1024px) {
@@ -1523,6 +1324,290 @@ const filters = [
 
     .kat-cta-card__actions {
       width: 100%;
+    }
+  }
+  .kat-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(20px, 2.8vw, 32px);
+    box-shadow: 0 12px 32px rgba(20, 40, 63, 0.05);
+  }
+
+  .kat-spotlight__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .kat-spotlight__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .kat-spotlight:hover .kat-spotlight__media img {
+    transform: scale(1.04);
+  }
+
+  .kat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(20, 40, 63, 0.04);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .kat-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(20, 40, 63, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .kat-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .kat-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .kat-card:hover .kat-card__media img {
+    transform: scale(1.04);
+  }
+
+  .kat-card h3,
+  .kat-hampers-card h3 {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  .kat-hampers-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(20, 40, 63, 0.04);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .kat-hampers-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(20, 40, 63, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .kat-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .kat-sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .kat-sidebar__box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .kat-sidebar__title {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 14px;
+  }
+
+  .kat-filters-vert {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kat-filters-vert .kat-filter-btn {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+
+  .kat-sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kat-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .kat-sidebar__link:hover {
+    background: var(--ivory);
+    color: var(--navy);
+  }
+
+  .kat-sidebar__link--accent {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .kat-sidebar__num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-ink);
+    min-width: 20px;
+  }
+
+  .kat-main__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .kat-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .kat-hampers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .kat-hcard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(20, 40, 63, 0.04);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .kat-hcard:hover {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(20, 40, 63, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .kat-hcard__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+
+  .kat-hcard__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .kat-hcard:hover .kat-hcard__media img {
+    transform: scale(1.04);
+  }
+
+  .kat-hcard h3 {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  .kat-card--minimal {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .kat-card__minimal-body {
+    padding: 18px 20px;
+  }
+
+  .kat-card__minimal-body h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  .kat-card--minimal:hover .kat-card__minimal-body h3 {
+    color: var(--gold-ink);
+  }
+
+  @media (max-width: 1024px) {
+    .kat-layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .kat-sidebar {
+      position: static;
+    }
+
+    .kat-grid-6,
+    .kat-hampers-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .kat-grid-6,
+    .kat-hampers-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .kat-card h3,
+    .kat-hcard h3 {
+      font-size: 18px;
     }
   }
 </style>
