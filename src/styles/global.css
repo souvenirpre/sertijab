@@ -2586,33 +2586,7 @@ body.menu-open .announce-bar {
   /* Portfolio filter page grid */
   .pf-grid-filter {
     grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .pf-grid-filter .pf-card,
-  .article-card,
-  .service-card {
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .contact-form {
-    padding: 20px 16px;
-    border-radius: 12px;
-  }
-
-  .contact-form input,
-  .contact-form select,
-  .contact-form textarea {
-    font-size: 15px;
-  }
-
-  .contact-form .btn {
-    width: 100%;
-  }
-
-  .article-wrap .container {
-    padding-inline: 16px;
+    gap: 22px;
   }
 
   .cat-row__media--portrait .img-frame {
@@ -2722,6 +2696,65 @@ body.menu-open .announce-bar {
     bottom: 14px;
     width: 44px;
     height: 44px;
+  }
+
+  /* Structured mobile polish for internal pages (/layanan/, /portofolio/, /tentang/, /artikel/, /kontak/) */
+  .ph--banner {
+    min-height: 270px !important;
+  }
+
+  .ph__title {
+    font-size: 26px !important;
+    line-height: 1.18 !important;
+  }
+
+  .ph__lead {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  .ph__note {
+    font-size: 12px !important;
+    margin-top: 12px !important;
+  }
+
+  .split-2,
+  .contact-layout,
+  .pf-grid-filter,
+  .articles-list-grid,
+  .segments-grid,
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .contact-form,
+  .contact-card,
+  .segment-card,
+  .article-card {
+    padding: 18px 16px;
+    border-radius: 10px;
+  }
+
+  .article-wrap {
+    padding-top: calc(var(--announce-h) + var(--header-h) + 20px);
+    padding-bottom: 48px;
+  }
+
+  .article-wrap h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .article-wrap h2 {
+    font-size: 21px;
+    line-height: 1.26;
+  }
+
+  .article-wrap p,
+  .article-wrap li {
+    font-size: 15px;
+    line-height: 1.66;
   }
 }
 
