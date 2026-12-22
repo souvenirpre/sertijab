@@ -1539,8 +1539,12 @@ const filters = [
 
   .kat-grid-6 {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .kat-grid-6 .kat-card__media--4-3 {
+    aspect-ratio: 16 / 9;
   }
 
   .kat-hampers-grid {
@@ -1728,8 +1732,8 @@ const filters = [
     }
 
     .kat-grid-6 {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 8px !important;
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
     }
 
     .kat-card--minimal {
@@ -1738,12 +1742,12 @@ const filters = [
 
     .kat-card__minimal-body {
       display: block;
-      padding: 18px 8px 7px;
+      padding: 24px 12px 10px;
     }
 
     .kat-card__minimal-body h3 {
-      font-size: 10.5px;
-      line-height: 1.25;
+      font-size: 13.5px;
+      line-height: 1.3;
     }
 
     .kat-hampers-grid {
