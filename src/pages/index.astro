@@ -1912,6 +1912,48 @@ const faqSchema = {
   }
 
   /* ---------- RESPONSIVE ---------- */
+  /* Compact #custom-design & #mengapa so each fits cleanly in 1 laptop screen */
+  #custom-design,
+  #mengapa {
+    padding-block: clamp(44px, 4.8vw, 68px);
+  }
+
+  #custom-design .lp-custom__lead {
+    margin: 10px 0 16px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  #custom-design .lp-custom__list {
+    margin-bottom: 20px;
+  }
+
+  #custom-design .lp-custom__list li {
+    padding: 9px 0;
+  }
+
+  #mengapa .lp-head {
+    margin-bottom: 22px;
+  }
+
+  #mengapa .lp-why-row {
+    padding: 16px 0;
+  }
+
+  #faq .lp-faq__item summary {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    padding: 18px 0;
+  }
+
+  @media (max-width: 720px) {
+    #faq .lp-faq__item summary {
+      font-size: 16.5px;
+      padding: 15px 0;
+    }
+  }
+
   @media (max-width: 1024px) {
     .lp-trust__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2305,6 +2347,48 @@ const faqSchema = {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
+  }
+
+  /* Compact #custom-design & #mengapa so each fits cleanly in 1 laptop screen */
+  #custom-design,
+  #mengapa {
+    padding-block: clamp(44px, 4.8vw, 68px);
+  }
+
+  #custom-design .lp-custom__lead {
+    margin: 10px 0 16px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  #custom-design .lp-custom__list {
+    margin-bottom: 20px;
+  }
+
+  #custom-design .lp-custom__list li {
+    padding: 9px 0;
+  }
+
+  #mengapa .lp-head {
+    margin-bottom: 22px;
+  }
+
+  #mengapa .lp-why-row {
+    padding: 16px 0;
+  }
+
+  #faq .lp-faq__item summary {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    padding: 18px 0;
+  }
+
+  @media (max-width: 720px) {
+    #faq .lp-faq__item summary {
+      font-size: 16.5px;
+      padding: 15px 0;
+    }
   }
 
   @media (max-width: 1024px) {
