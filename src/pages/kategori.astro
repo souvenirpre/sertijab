@@ -1625,22 +1625,26 @@ const filters = [
   }
 
   @media (max-width: 720px) {
+    .kat-container {
+      width: calc(100% - 20px);
+    }
+
     .kat-hero h1 {
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.18;
     }
 
     .kat-hero__lead {
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .kat-aside__note {
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .kat-layout {
-      grid-template-columns: 88px minmax(0, 1fr);
+      grid-template-columns: 92px minmax(0, 1fr);
       gap: 8px;
       align-items: start;
     }
@@ -1676,10 +1680,10 @@ const filters = [
       overflow-wrap: anywhere;
       width: 100%;
       align-items: flex-start;
-      padding: 5px 6px;
+      padding: 5px 5px;
       font-size: 10px;
-      line-height: 1.2;
-      border-radius: 6px;
+      line-height: 1.22;
+      border-radius: 5px;
       gap: 3px;
     }
 
@@ -1697,21 +1701,21 @@ const filters = [
     }
 
     .kat-grid-6 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
 
     .kat-card--minimal {
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     .kat-card__minimal-body {
-      padding: 5px 6px;
+      padding: 6px 7px;
     }
 
     .kat-card__minimal-body h3 {
-      font-size: 10.5px;
-      line-height: 1.22;
+      font-size: 11px;
+      line-height: 1.25;
     }
 
     .kat-hampers-grid {
