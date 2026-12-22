@@ -1652,11 +1652,17 @@ const filters = [
       position: sticky;
       top: var(--header-h);
       z-index: 20;
+      min-width: 0;
+      max-width: 100%;
       background: var(--ivory);
       padding-block: 6px;
       margin-inline: -10px;
       padding-inline: 10px;
       gap: 0;
+    }
+
+    .kat-main {
+      min-width: 0;
     }
 
     .kat-sidebar__box {
@@ -1710,8 +1716,8 @@ const filters = [
     }
 
     .kat-grid-6 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
     }
 
     .kat-card--minimal {
