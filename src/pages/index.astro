@@ -113,19 +113,15 @@ const faqSchema = {
 
   <!-- SECTION 2 — HERO (Full-Bleed Luxury Editorial) -->
   <section class="lp-hero" id="beranda">
-    <video
+    <img
       class="lp-hero__media"
-      id="hero-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      poster="/images/hero-sertijab.jpg"
-      aria-hidden="true"
-    >
-      <source src="/videos/hero-sertijab.mp4" type="video/mp4" />
-    </video>
+      src="/images/hero-sertijab.jpg"
+      alt="Prosesi penyerahan plakat kristal eksklusif dalam kotak beludru biru pada acara serah terima jabatan"
+      width="1600"
+      height="900"
+      loading="eager"
+      fetchpriority="high"
+    />
     <div class="lp-hero__scrim" aria-hidden="true"></div>
 
     <div class="lp-container lp-hero__inner">
@@ -666,17 +662,7 @@ const faqSchema = {
   </section>
 
   <script>
-    const heroVideo = document.querySelector('#hero-video');
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (heroVideo instanceof HTMLVideoElement) {
-      if (prefersReduced) {
-        heroVideo.pause();
-      } else {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
-      }
-    }
 
     // Progressive enhancement subtle reveal
     const revealEls = document.querySelectorAll('[data-reveal]');
