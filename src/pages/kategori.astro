@@ -1644,20 +1644,25 @@ const filters = [
     }
 
     .kat-layout {
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 8px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
     .kat-sidebar {
       position: sticky;
-      top: calc(var(--header-h) + 8px);
+      top: var(--header-h);
+      z-index: 20;
+      background: var(--ivory);
+      padding-block: 6px;
+      margin-inline: -10px;
+      padding-inline: 10px;
       gap: 0;
     }
 
     .kat-sidebar__box {
-      padding: 8px 6px;
-      border-radius: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(20, 40, 63, 0.06);
     }
 
     .kat-sidebar__box:nth-child(2) {
@@ -1665,30 +1670,34 @@ const filters = [
     }
 
     .kat-sidebar__title {
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
+      display: none;
     }
 
     .kat-filters-vert {
-      gap: 4px;
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
+    }
+
+    .kat-filters-vert::-webkit-scrollbar {
+      display: none;
     }
 
     .kat-filters-vert .kat-filter-btn {
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      width: 100%;
-      align-items: flex-start;
-      padding: 5px 5px;
-      font-size: 10px;
-      line-height: 1.22;
-      border-radius: 5px;
-      gap: 3px;
+      width: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-items: center;
+      padding: 6px 10px;
+      font-size: 11px;
+      line-height: 1.2;
+      border-radius: 999px;
+      gap: 5px;
     }
 
     .kat-filter-count {
-      font-size: 9px;
+      font-size: 10px;
       flex-shrink: 0;
     }
 
@@ -1702,7 +1711,7 @@ const filters = [
 
     .kat-grid-6 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      gap: 8px;
     }
 
     .kat-card--minimal {
@@ -1710,11 +1719,11 @@ const filters = [
     }
 
     .kat-card__minimal-body {
-      padding: 6px 7px;
+      padding: 5px 7px;
     }
 
     .kat-card__minimal-body h3 {
-      font-size: 11px;
+      font-size: 10.5px;
       line-height: 1.25;
     }
 
