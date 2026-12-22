@@ -2586,7 +2586,33 @@ body.menu-open .announce-bar {
   /* Portfolio filter page grid */
   .pf-grid-filter {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 18px;
+  }
+
+  .pf-grid-filter .pf-card,
+  .article-card,
+  .service-card {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .contact-form {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 15px;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+  }
+
+  .article-wrap .container {
+    padding-inline: 16px;
   }
 
   .cat-row__media--portrait .img-frame {
