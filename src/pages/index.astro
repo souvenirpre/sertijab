@@ -113,15 +113,18 @@ const faqSchema = {
 
   <!-- SECTION 2 — HERO (Full-Bleed Luxury Editorial) -->
   <section class="lp-hero" id="beranda">
-    <img
-      class="lp-hero__media"
-      src="/images/hero-sertijab.jpg"
-      alt="Prosesi penyerahan plakat kristal eksklusif dalam kotak beludru biru pada acara serah terima jabatan"
-      width="1600"
-      height="900"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(max-width: 720px)" srcset="/images/hero-sertijab-mobile.jpg" />
+      <img
+        class="lp-hero__media"
+        src="/images/hero-sertijab.jpg"
+        alt="Prosesi penyerahan plakat kristal eksklusif dalam kotak beludru biru pada acara serah terima jabatan"
+        width="1600"
+        height="900"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
     <div class="lp-hero__scrim" aria-hidden="true"></div>
 
     <div class="lp-container lp-hero__inner">
@@ -2055,7 +2058,7 @@ const faqSchema = {
     }
 
     .lp-hero__media {
-      object-position: 60% center;
+      object-position: center 35%;
     }
 
     .lp-hero__scrim {
