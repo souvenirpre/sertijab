@@ -100,28 +100,28 @@ export const orderProcess = [
 
 export const homepageFaqs = [
   {
-    question: 'Apakah produk bisa custom?',
+    question: 'Berapa kisaran harga dan minimal order pemesanan?',
     answer:
-      'Opsi penyesuaian desain seperti logo instansi, nama, gelar, jabatan, tanggal acara, pesan apresiasi, maupun warna aksen dapat dikonsultasikan. Ketersediaan teknis bergantung pada jenis produk yang dipilih.',
+      'Harga souvenir sertijab mulai dari Rp100.000 per paket/unit tergantung jenis produk dan tingkat kustomisasi, dengan minimal order 5 pcs.',
   },
   {
-    question: 'Apakah bisa memesan dalam jumlah banyak?',
+    question: 'Berapa lama proses produksi dan batas waktu pemesanan?',
     answer:
-      'Kebutuhan satuan maupun jumlah lebih banyak dapat didiskusikan sejak awal. Mohon sampaikan perkiraan jumlah dan jadwal acara agar ketersediaan kapasitas dapat dikonfirmasi oleh tim kami.',
+      'Estimasi lama pengerjaan berkisar 7–14 hari kerja setelah desain disetujui. Sebaiknya lakukan pemesanan minimal 2 minggu sebelum tanggal acara agar jadwal produksi dan pengiriman tetap aman.',
   },
   {
-    question: 'Apakah bisa konsultasi desain terlebih dahulu?',
+    question: 'Apakah bisa custom dan revisi desain terlebih dahulu?',
     answer:
-      'Tentu. Anda dapat menyampaikan konsep awal, referensi visual, atau kebutuhan identitas lembaga. Tim kami akan membantu memetakan opsi produk dan arah desain sebelum penawaran disepakati.',
+      'Tentu. Anda dapat menyesuaikan logo instansi, nama, gelar, jabatan, maupun kemasan. Revisi desain dapat dilakukan sebelum masuk tahap cetak/produksi.',
   },
   {
-    question: 'Berapa lama proses produksi?',
+    question: 'Bagaimana ketentuan pembayaran dan garansi jika ada kesalahan?',
     answer:
-      'Waktu pengerjaan berbeda-beda tergantung jenis produk, tingkat kustomisasi, jumlah pesanan, dan jadwal antrean produksi. Sampaikan tanggal acara Anda agar estimasi yang realistis dapat dikonfirmasi.',
+      'Pembayaran menggunakan sistem DP 50% di awal dan pelunasan sebelum pengiriman. Kami memberikan garansi perbaikan atau penggantian apabila terjadi kesalahan produksi dari pihak SertijabKu.',
   },
   {
-    question: 'Apakah melayani pengiriman ke luar kota?',
+    question: 'Bagaimana cakupan pengiriman dan ketentuan ongkos kirim?',
     answer:
-      'Kebutuhan pengiriman antar kota dapat dikonsultasikan dengan menyertakan kota tujuan, jumlah paket, dan tenggat penerimaan agar opsi pengemasan pengaman dan pengiriman dapat diperiksa.',
+      'Kami melayani pengiriman ke seluruh Indonesia. Untuk area sekitar Malang, ongkos kirim ditanggung oleh SertijabKu; sedangkan untuk pengiriman di luar Malang, ongkos kirim ditanggung oleh customer.',
   },
 ];

@@ -2,42 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { site, waLink } from '../data/site.js';
-import { allPackages, institutionSegments } from '../data/catalog.js';
+import { institutionSegments } from '../data/catalog.js';
+import { packages38, packageCategories9 } from '../data/packages38.js';
 import { articles } from '../data/articles.js';
 
 
-const filterTagMap = {
-  '01': ['batik', 'tumbler'],
-  '02': ['plakat', 'desk-set'],
-  '03': ['corporate-kit', 'tumbler'],
-  '04': ['kayu', 'tenun', 'tumbler'],
-  '05': ['corporate-kit', 'kulit'],
-  '06': ['desk-set', 'plakat'],
-  '07': ['kulit', 'gift-box'],
-  '08': ['kayu', 'batik'],
-  '09': ['watch-box', 'kayu'],
-  '10': ['tech-kit', 'kulit', 'tumbler'],
-  '11': ['miniatur', 'kayu'],
-};
-
-const taggedPackages = allPackages.map((pkg) => ({
-  ...pkg,
-  tags: filterTagMap[pkg.id] ?? [pkg.group],
-}));
-
-const filters = [
-  { key: 'all', label: 'Semua Paket', count: taggedPackages.length },
-  { key: 'plakat', label: 'Plakat', count: taggedPackages.filter((p) => p.tags.includes('plakat')).length },
-  { key: 'miniatur', label: 'Miniatur', count: taggedPackages.filter((p) => p.tags.includes('miniatur')).length },
-  { key: 'desk-set', label: 'Desk Set', count: taggedPackages.filter((p) => p.tags.includes('desk-set')).length },
-  { key: 'batik', label: 'Hampers Batik', count: taggedPackages.filter((p) => p.tags.includes('batik')).length },
-  { key: 'kayu', label: 'Kotak Kayu', count: taggedPackages.filter((p) => p.tags.includes('kayu')).length },
-  { key: 'kulit', label: 'Gift Box Kulit', count: taggedPackages.filter((p) => p.tags.includes('kulit')).length },
-  { key: 'watch-box', label: 'Watch Box', count: taggedPackages.filter((p) => p.tags.includes('watch-box')).length },
-  { key: 'tech-kit', label: 'Tech Kit', count: taggedPackages.filter((p) => p.tags.includes('tech-kit')).length },
-  { key: 'corporate-kit', label: 'Corporate Kit', count: taggedPackages.filter((p) => p.tags.includes('corporate-kit')).length },
-  { key: 'tumbler', label: 'Tumbler', count: taggedPackages.filter((p) => p.tags.includes('tumbler')).length },
-];
+const filters = packageCategories9;
 ---
 <BaseLayout
   title="Paket Souvenir Serah Terima Jabatan"
@@ -66,9 +36,9 @@ const filters = [
             ]}
           />
           <span class="kat-eyebrow kat-eyebrow--light">Paket Souvenir SertijabKu</span>
-          <h1>Pilihan Paket Souvenir untuk Setiap Momen Resmi</h1>
+          <h1>38 Pilihan Paket Souvenir Sertijab</h1>
           <p class="kat-hero__lead">
-            Jelajahi enam paket utama dan sepuluh inspirasi kombinasi isi hampers yang dapat disesuaikan dengan identitas instansi, profil penerima, hingga kemasan presentasi.
+            Tersusun dalam 9 kategori utama (Pemerintah, Perusahaan, Pendidikan, Plakat, Kado Personal, Apresiasi, Seni Budaya, Hampers, dan Pengadaan) sesuai kebutuhan acara serah terima jabatan.
           </p>
           <p class="kat-aside__note">
             Seluruh foto berlabel <strong>Inspirasi Desain</strong> sebagai referensi awal sebelum dokumentasi asli berizin tersedia.
@@ -80,7 +50,7 @@ const filters = [
     <!-- CATALOG WITH LEFT SIDEBAR + 11 CLEAN PHOTO+NAME CARDS -->
     <section class="kat-showcase">
       <div class="kat-container kat-layout">
-        <!-- LEFT SIDEBAR: FILTERS & DAFTAR 11 PAKET -->
+        <!-- LEFT SIDEBAR: FILTERS & Daftar 38 Paket -->
         <aside class="kat-sidebar" aria-label="Filter dan daftar paket">
           <div class="kat-sidebar__box">
             <span class="kat-sidebar__title">Filter Paket</span>
@@ -100,9 +70,9 @@ const filters = [
           </div>
 
           <div class="kat-sidebar__box">
-            <span class="kat-sidebar__title">Daftar 11 Paket</span>
+            <span class="kat-sidebar__title">Daftar 38 Paket</span>
             <nav class="kat-sidebar__nav" aria-label="Daftar paket souvenir">
-              {allPackages.map((pkg) => (
+              {packages38.map((pkg) => (
                 <a class="kat-sidebar__link" href={`/paket/${pkg.slug}/`}>
                   <span class="kat-sidebar__num">{pkg.id}</span>
                   <span>{pkg.title}</span>
@@ -116,17 +86,17 @@ const filters = [
         <div class="kat-main">
           <div class="kat-main__bar">
             <div class="kat-result-meta" id="kat-result-meta">
-              Menampilkan {allPackages.length} paket
+              Menampilkan {packages38.length} paket
             </div>
           </div>
 
           <div class="kat-grid-6" data-kat-section>
-            {taggedPackages.map((pkg, idx) => (
+            {packages38.map((pkg, idx) => (
               <a
                 href={`/paket/${pkg.slug}/`}
                 class="kat-card kat-card--minimal"
                 data-kat-card
-                data-kat-group={pkg.group} data-kat-tags={pkg.tags.join(",")}
+                data-kat-group={pkg.group} data-kat-tags={pkg.group}
               >
                 <div class="kat-card__media kat-card__media--4-3">
                   <img
@@ -1456,6 +1426,10 @@ const filters = [
   .kat-sidebar {
     position: sticky;
     top: calc(var(--header-h) + 24px);
+    max-height: calc(100vh - var(--header-h) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -1539,12 +1513,12 @@ const filters = [
 
   .kat-grid-6 {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
   .kat-grid-6 .kat-card__media--4-3 {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .kat-hampers-grid {

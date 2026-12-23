@@ -3,24 +3,49 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { site, waLink } from '../../data/site.js';
-import { allPackages } from '../../data/catalog.js';
+import { packages38 } from '../../data/packages38.js';
 
 export function getStaticPaths() {
-  return allPackages.map((pkg) => ({
+  return packages38.map((pkg) => ({
     params: { slug: pkg.slug },
     props: { pkg },
   }));
 }
 
 const { pkg } = Astro.props;
-const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3);
+const sameCategory = packages38.filter((item) => item.group === pkg.group && item.slug !== pkg.slug);
+const others = packages38.filter((item) => item.group !== pkg.group);
+const related = [...sameCategory, ...others].slice(0, 3);
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: pkg.title,
+  category: pkg.category,
+  description: pkg.desc,
+  keywords: pkg.keywords.join(', '),
+  provider: {
+    '@type': 'Organization',
+    name: site.brand,
+    url: site.domain,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Indonesia',
+  },
+};
 ---
 <BaseLayout
-  title={`${pkg.title} — Paket Souvenir Sertijab`}
+  title={`${pkg.title} — Paket ${pkg.id} Souvenir Sertijab`}
   description={pkg.desc}
   image={pkg.image}
   overlayHeader={false}
 >
+  <Fragment slot="head">
+    <meta name="keywords" content={pkg.keywords.join(', ')} />
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  </Fragment>
+
   <section class="pkg-detail">
     <div class="pkg-container">
       <Breadcrumb
@@ -40,11 +65,11 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
             height="864"
             loading="eager"
           />
-          <span class="pkg-tag">Inspirasi Desain</span>
+          <span class="pkg-tag">Paket {pkg.id} · {pkg.sublevel}</span>
         </div>
 
         <div class="pkg-info">
-          <span class="pkg-eyebrow">{pkg.id} · {pkg.category}</span>
+          <span class="pkg-eyebrow">{pkg.category}</span>
           <h1 class="pkg-title">{pkg.title}</h1>
           <p class="pkg-desc">{pkg.desc}</p>
 
@@ -57,8 +82,16 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
             </ul>
           </div>
 
+          <div class="pkg-keywords" aria-label="Topik dan kata kunci paket">
+            <span class="pkg-kw-label">Kata kunci utama:</span>
+            <span class="pkg-kw-pill pkg-kw-pill--main">{pkg.primaryKeyword}</span>
+            {pkg.keywords.slice(1, 5).map((kw) => (
+              <span class="pkg-kw-pill">{kw}</span>
+            ))}
+          </div>
+
           <p class="pkg-note">
-            Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan dengan kebutuhan instansi Anda.
+            Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan. MOQ, estimasi harga, dan lama produksi dikonfirmasi saat konsultasi sesuai kebutuhan instansi.
           </p>
 
           <div class="pkg-actions">
@@ -82,8 +115,8 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
 
       <div class="pkg-related">
         <div class="pkg-related__head">
-          <h2>Paket Lainnya</h2>
-          <a href="/kategori/">Lihat Semua 11 Paket →</a>
+          <h2>Paket Terkait Lainnya</h2>
+          <a href="/kategori/">Lihat Semua 38 Paket →</a>
         </div>
         <div class="pkg-related__grid">
           {related.map((item) => (
@@ -122,7 +155,7 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
 
   .pkg-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(28px, 4.5vw, 60px);
     align-items: start;
     margin-top: 24px;
@@ -150,12 +183,11 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
     left: 14px;
     padding: 5px 11px;
     border-radius: 999px;
-    background: rgba(20, 40, 63, 0.84);
+    background: rgba(20, 40, 63, 0.86);
     color: var(--white);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
   .pkg-eyebrow {
@@ -171,16 +203,16 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
   .pkg-title {
     margin: 0 0 16px;
     font-family: var(--font-heading);
-    font-size: clamp(32px, 3.4vw, 44px);
+    font-size: clamp(30px, 3.2vw, 42px);
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -1px;
+    line-height: 1.16;
+    letter-spacing: -0.8px;
     color: var(--navy);
   }
 
   .pkg-desc {
-    margin: 0 0 24px;
-    font-size: 17px;
+    margin: 0 0 22px;
+    font-size: 16.5px;
     line-height: 1.7;
     color: var(--charcoal);
   }
@@ -189,14 +221,14 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 22px 24px;
-    margin-bottom: 20px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
   }
 
   .pkg-contents h2 {
     margin: 0 0 12px;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -214,8 +246,8 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
   .pkg-contents li {
     position: relative;
     padding-left: 18px;
-    font-size: 15.5px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.52;
     color: var(--charcoal);
   }
 
@@ -230,9 +262,40 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
     background: var(--gold);
   }
 
+  .pkg-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .pkg-kw-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .pkg-kw-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--charcoal);
+  }
+
+  .pkg-kw-pill--main {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    font-weight: 500;
+  }
+
   .pkg-note {
-    margin: 0 0 24px;
-    font-size: 14px;
+    margin: 0 0 22px;
+    font-size: 13.5px;
     line-height: 1.6;
     color: var(--muted);
   }
@@ -300,13 +363,13 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
   .pkg-related__head h2 {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(26px, 2.6vw, 34px);
+    font-size: clamp(24px, 2.5vw, 32px);
     font-weight: 600;
     color: var(--navy);
   }
 
   .pkg-related__head a {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--navy);
     border-bottom: 1.5px solid var(--gold);
@@ -354,7 +417,7 @@ const related = allPackages.filter((item) => item.slug !== pkg.slug).slice(0, 3)
     margin: 0;
     padding: 16px 18px;
     font-family: var(--font-body);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.35;
     color: var(--navy);

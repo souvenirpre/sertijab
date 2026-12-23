@@ -25,34 +25,270 @@ import { articles } from '../../data/articles.js';
 
   <section class="section section--white">
     <div class="container">
-      <div class="articles-list-grid">
-        {articles.map((post) => (
-          <article class="article-card">
-            <a class="img-frame" href={post.href} style="display: block;">
-              <img
-                src={post.image}
-                alt={post.imageAlt}
-                width="960"
-                height="570"
-                loading="lazy"
-              />
-            </a>
+      {articles.length > 0 && (
+        <article class="art-featured">
+          <a class="art-featured__media img-frame" href={articles[0].href}>
+            <img
+              src={articles[0].image}
+              alt={articles[0].imageAlt}
+              width="960"
+              height="570"
+              loading="eager"
+            />
+          </a>
+          <div class="art-featured__body">
             <div class="journal-meta">
-              <span>{post.tag}</span>
-              <span>{post.date} · {post.readTime}</span>
+              <span class="art-tag">{articles[0].tag}</span>
+              <span>{articles[0].date} · {articles[0].readTime}</span>
             </div>
-            <h2>
-              <a href={post.href}>{post.title}</a>
+            <h2 class="art-featured__title">
+              <a href={articles[0].href}>{articles[0].title}</a>
             </h2>
-            <p>{post.excerpt}</p>
-            <a class="text-cta" href={post.href}>
-              Baca artikel <span aria-hidden="true">→</span>
+            <p class="art-featured__excerpt">{articles[0].excerpt}</p>
+            <a class="text-cta" href={articles[0].href}>
+              Baca artikel selengkapnya <span aria-hidden="true">→</span>
             </a>
-          </article>
-        ))}
-      </div>
+          </div>
+        </article>
+      )}
+
+      {articles.length > 1 && (
+        <div class="art-grid-head">
+          <span class="eyebrow">Artikel Lainnya</span>
+        </div>
+        <div class="art-grid">
+          {articles.slice(1).map((post) => (
+            <article class="art-card">
+              <a class="art-card__media img-frame" href={post.href}>
+                <img
+                  src={post.image}
+                  alt={post.imageAlt}
+                  width="960"
+                  height="570"
+                  loading="lazy"
+                />
+              </a>
+              <div class="art-card__body">
+                <div class="journal-meta">
+                  <span class="art-tag">{post.tag}</span>
+                  <span>{post.date} · {post.readTime}</span>
+                </div>
+                <h3 class="art-card__title">
+                  <a href={post.href}>{post.title}</a>
+                </h3>
+                <p class="art-card__excerpt">{post.excerpt}</p>
+                <a class="text-cta" href={post.href}>
+                  Baca artikel <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
   <CtaSection />
 </BaseLayout>
+
+<style>
+  .art-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 36px;
+    align-items: center;
+    padding: 24px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 48px;
+  }
+
+  .art-featured__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .art-featured__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .art-featured:hover .art-featured__media img {
+    transform: scale(1.03);
+  }
+
+  .art-featured__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 8px;
+  }
+
+  .art-tag {
+    color: var(--gold-ink);
+    font-weight: 600;
+  }
+
+  .art-featured__title {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+
+  .art-featured__title a:hover {
+    color: var(--gold-ink);
+  }
+
+  .art-featured__excerpt {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .art-grid-head {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .art-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .art-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .art-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .art-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .art-card:hover .art-card__media img {
+    transform: scale(1.03);
+  }
+
+  .art-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    flex: 1;
+  }
+
+  .art-card__title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+
+  .art-card__title a:hover {
+    color: var(--gold-ink);
+  }
+
+  .art-card__excerpt {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  @media (max-width: 1024px) {
+    .art-featured {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 18px;
+    }
+
+    .art-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .art-featured {
+      padding: 16px;
+      gap: 16px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .art-featured__body {
+      gap: 10px;
+      padding-right: 0;
+    }
+
+    .art-featured__title {
+      font-size: 22px;
+      line-height: 1.28;
+    }
+
+    .art-featured__excerpt {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .art-grid-head {
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+    }
+
+    .art-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .art-card__body {
+      padding: 16px;
+      gap: 8px;
+    }
+
+    .art-card__title {
+      font-size: 18.5px;
+      line-height: 1.32;
+    }
+
+    .journal-meta {
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 12.5px;
+    }
+
+    .art-featured .text-cta,
+    .art-card .text-cta {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>

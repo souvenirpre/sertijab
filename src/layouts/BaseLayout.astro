@@ -113,6 +113,17 @@ const orgSchema = {
     <SiteHeader overlay={overlayHeader} />
     <main id="main"><slot /></main>
     <SiteFooter />
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Kembali ke atas"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+
     <a
       class="floating-wa"
       href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir sertijab.')}
@@ -204,10 +215,16 @@ const orgSchema = {
         }
       });
 
+      const backToTop = document.querySelector('#back-to-top');
+      backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
       const onScroll = () => {
         const scrolled = window.scrollY > 28;
         header?.classList.toggle('is-scrolled', scrolled);
         announce?.classList.toggle('is-passed', scrolled);
+        backToTop?.classList.toggle('is-visible', window.scrollY > 420);
       };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
