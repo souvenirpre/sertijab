@@ -8,7 +8,7 @@ export const site = {
   category: 'Souvenir dan Merchandise Serah Terima Jabatan',
   positioning: 'Premium Souvenir & Memorabilia for Special Moments',
   tagline: 'Mengabadikan Momen, Menghargai Pengabdian.',
-  domain: 'https://www.domain-anda.com', // TODO: ganti dengan domain produksi resmi (dan samakan di astro.config.mjs, public/robots.txt, public/llms.txt)
+  domain: 'https://sertijab-gamma.vercel.app',
   whatsapp: '6282131087971',
   phoneDisplay: '0821-3108-7971',
   phoneE164: '+6282131087971',
