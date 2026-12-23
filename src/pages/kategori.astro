@@ -82,8 +82,26 @@ const filters = packageCategories9;
           </div>
         </aside>
 
-        <!-- RIGHT MAIN: 11 CLEAN CARDS (PHOTO + NAME ONLY) -->
+        <!-- RIGHT MAIN: QUICK PICKS + PACKAGE GRID -->
         <div class="kat-main">
+          <div class="kat-quick-picks" aria-label="Rekomendasi cepat sesuai kebutuhan">
+            <span class="kat-quick-picks__label">Rekomendasi Cepat:</span>
+            <div class="kat-quick-picks__list">
+              <a class="kat-quick-chip" href="/paket/kado-sertijab-untuk-atasan/">
+                <strong>Untuk Pimpinan &amp; Pejabat</strong>
+                <span>Plakat &amp; Gift Set Eksklusif →</span>
+              </a>
+              <a class="kat-quick-chip" href="/paket/gift-set-sertijab-bumn-dan-perbankan/">
+                <strong>Untuk Instansi &amp; BUMN</strong>
+                <span>Set Hardbox &amp; Logo Resmi →</span>
+              </a>
+              <a class="kat-quick-chip" href="/paket/merchandise-tamu-undangan-sertijab/">
+                <strong>Untuk Tamu &amp; Rekan Kerja</strong>
+                <span>Merchandise &amp; Tumbler →</span>
+              </a>
+            </div>
+          </div>
+
           <div class="kat-main__bar">
             <div class="kat-result-meta" id="kat-result-meta">
               Menampilkan {packages38.length} paket
@@ -1504,6 +1522,63 @@ const filters = packageCategories9;
     min-width: 20px;
   }
 
+  .kat-quick-picks {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .kat-quick-picks__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 10px;
+  }
+
+  .kat-quick-picks__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .kat-quick-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .kat-quick-chip:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .kat-quick-chip strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .kat-quick-chip span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .kat-quick-picks__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .kat-main__bar {
     display: flex;
     align-items: center;
@@ -1697,7 +1772,64 @@ const filters = packageCategories9;
       flex-shrink: 0;
     }
 
-    .kat-main__bar {
+    .kat-quick-picks {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .kat-quick-picks__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 10px;
+  }
+
+  .kat-quick-picks__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .kat-quick-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .kat-quick-chip:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .kat-quick-chip strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .kat-quick-chip span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    .kat-quick-picks__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kat-main__bar {
       margin-bottom: 8px;
     }
 

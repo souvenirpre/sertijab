@@ -82,16 +82,15 @@ const productSchema = {
             </ul>
           </div>
 
-          <div class="pkg-keywords" aria-label="Topik dan kata kunci paket">
-            <span class="pkg-kw-label">Kata kunci utama:</span>
-            <span class="pkg-kw-pill pkg-kw-pill--main">{pkg.primaryKeyword}</span>
-            {pkg.keywords.slice(1, 5).map((kw) => (
-              <span class="pkg-kw-pill">{kw}</span>
-            ))}
+          <div class="pkg-specs">
+            <div><span>Harga</span><strong>Mulai Rp100.000</strong></div>
+            <div><span>Minimal Order</span><strong>5 pcs</strong></div>
+            <div><span>Estimasi Produksi</span><strong>7–14 hari kerja</strong></div>
+            <div><span>Garansi &amp; Revisi</span><strong>Revisi pra-cetak · Garansi produksi</strong></div>
           </div>
 
           <p class="pkg-note">
-            Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan. MOQ, estimasi harga, dan lama produksi dikonfirmasi saat konsultasi sesuai kebutuhan instansi.
+            Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan. Pembayaran DP 50% dan pelunasan sebelum pengiriman (gratis ongkir area sekitar Malang).
           </p>
 
           <div class="pkg-actions">
@@ -101,14 +100,11 @@ const productSchema = {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Konsultasi Paket Ini <span aria-hidden="true">↗</span>
+              Minta Penawaran Harga <span aria-hidden="true">↗</span>
             </a>
-            <a
-              class="pkg-btn pkg-btn--outline"
-              href={`/kontak/?produk=${encodeURIComponent(pkg.title)}`}
-            >
-              Isi Form Penawaran →
-            </a>
+            <button type="button" class="pkg-btn pkg-btn--outline" id="share-pkg-btn">
+              Bagikan Produk
+            </button>
           </div>
         </div>
       </div>
@@ -442,4 +438,60 @@ const productSchema = {
       width: 100%;
     }
   }
+
+  .pkg-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .pkg-specs > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pkg-specs span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+
+  .pkg-specs strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  @media (max-width: 520px) {
+    .pkg-specs {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
+
+<script>
+  const shareBtn = document.getElementById('share-pkg-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+          const orig = shareBtn.textContent;
+          shareBtn.textContent = 'Link Tersalin ✓';
+          setTimeout(() => { shareBtn.textContent = orig; }, 2200);
+        }
+      } catch {}
+    });
+  }
+</script>

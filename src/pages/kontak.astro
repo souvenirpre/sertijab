@@ -112,27 +112,51 @@ import { site, waLink } from '../data/site.js';
 
         <div class="form-row">
           <div class="field">
-            <label for="quantity">Jumlah Pesanan</label>
-            <input id="quantity" name="quantity" placeholder="Contoh: 5, 20, atau 100 paket" />
+            <label for="quantity">Jumlah Kebutuhan (pcs)</label>
+            <input id="quantity" name="quantity" placeholder="Contoh: 5, 20, atau 50 pcs" />
           </div>
           <div class="field">
-            <label for="date">Tanggal Kebutuhan</label>
+            <label for="budget">Anggaran per Paket</label>
+            <select id="budget" name="budget">
+              <option value="Belum menentukan">Belum menentukan</option>
+              <option value="Rp100.000–200.000/paket">Rp100.000–200.000/paket</option>
+              <option value="Rp200.000–500.000/paket">Rp200.000–500.000/paket</option>
+              <option value="Di atas Rp500.000/paket">Di atas Rp500.000/paket</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="date">Tanggal Barang Harus Diterima</label>
             <input id="date" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="city">Kota Pengiriman</label>
+            <input id="city" name="city" placeholder="Contoh: Malang, Surabaya, Jakarta" />
           </div>
         </div>
 
         <div class="field">
-          <label for="message">Detail Permintaan</label>
+          <label for="message">Catatan Tambahan (Opsional)</label>
           <textarea
             id="message"
             name="message"
-            placeholder="Jelaskan profil penerima, konsep personalisasi, kisaran anggaran, serta kota tujuan pengiriman."
+            placeholder="Jelaskan profil penerima atau konsep personalisasi bila sudah ada."
           ></textarea>
         </div>
 
-        <div>
+        <div class="field" style="background: var(--ivory); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);">
+          <span style="display:block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px;">Preview Pesan untuk Sales</span>
+          <pre id="wa-preview" style="margin:0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.55; color: var(--charcoal);"></pre>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
           <button class="btn btn-primary" type="submit">
             Kirim melalui WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <button class="btn btn-outline" type="button" id="copy-wa-btn">
+            Salin Pesan
           </button>
         </div>
         <p class="form-status" id="form-status" role="status" aria-live="polite">
@@ -154,6 +178,45 @@ import { site, waLink } from '../data/site.js';
 
     const form = document.querySelector('#inquiry-form');
     const statusEl = document.querySelector('#form-status');
+    const previewEl = document.querySelector('#wa-preview');
+    const copyBtn = document.querySelector('#copy-wa-btn');
+
+    function buildMessage() {
+      if (!(form instanceof HTMLFormElement)) return '';
+      const data = new FormData(form);
+      const lines = [
+        `Halo ${site.brand}, saya ingin meminta rekomendasi dan penawaran harga souvenir.`,
+        '',
+        `Nama: ${data.get('name') || '-'}`,
+        `Instansi/Perusahaan: ${data.get('institution') || '-'}`,
+        `Acara: ${data.get('event') || '-'}`,
+        `Produk: ${data.get('product') || 'Belum menentukan (mohon rekomendasi)'}`,
+        `Jumlah: ${data.get('quantity') || '-'}`,
+        `Anggaran: ${data.get('budget') || 'Belum menentukan'}`,
+        `Tanggal kebutuhan: ${data.get('date') || 'Belum ditentukan'}`,
+        `Kota: ${data.get('city') || 'Belum ditentukan'}`,
+      ];
+      const msg = data.get('message');
+      if (msg) lines.push(`Catatan: ${msg}`);
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      if (previewEl) previewEl.textContent = buildMessage();
+    }
+
+    form?.addEventListener('input', updatePreview);
+    form?.addEventListener('change', updatePreview);
+    updatePreview();
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Pesan Tersalin ✓';
+        setTimeout(() => { copyBtn.textContent = orig; }, 2200);
+      } catch {}
+    });
 
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -163,21 +226,9 @@ import { site, waLink } from '../data/site.js';
         if (statusEl) statusEl.textContent = 'Mohon lengkapi kolom wajib (Nama) sebelum melanjutkan ke WhatsApp.';
         return;
       }
-      const data = new FormData(form);
-      const lines = [
-        `Halo ${site.brand}, saya ingin konsultasi souvenir sertijab.`,
-        '',
-        `Nama: ${data.get('name') || '-'}`,
-        `Instansi/Perusahaan: ${data.get('institution') || '-'}`,
-        `Jenis acara: ${data.get('event') || '-'}`,
-        `Produk dibutuhkan: ${data.get('product') || '-'}`,
-        `Jumlah pesanan: ${data.get('quantity') || '-'}`,
-        `Tanggal kebutuhan: ${data.get('date') || '-'}`,
-        `Detail permintaan: ${data.get('message') || '-'}`,
-      ];
       if (statusEl) statusEl.textContent = 'Membuka WhatsApp dengan ringkasan kebutuhan Anda...';
       window.open(
-        `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`,
+        `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
         '_blank',
         'noopener,noreferrer'
       );
