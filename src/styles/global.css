@@ -2728,12 +2728,27 @@ body.menu-open .announce-bar {
     gap: 4px;
   }
 
+.floating-wa__label {
+  display: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
   .floating-wa {
     right: 14px;
     bottom: 14px;
-    width: 44px;
+    width: auto;
     height: 44px;
+    padding: 0 14px;
+    gap: 7px;
   }
+
+  .floating-wa__label {
+    display: inline;
+  }
+}
 
   .back-to-top {
     right: 14px;
