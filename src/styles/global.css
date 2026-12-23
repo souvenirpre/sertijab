@@ -2729,23 +2729,10 @@ body.menu-open .announce-bar {
   }
 
   .floating-wa {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     right: 14px;
     bottom: 14px;
-    width: auto;
-    height: 42px;
-    padding: 0 14px;
-    gap: 7px;
-    border-radius: 999px;
-  }
-
-  .floating-wa__label {
-    display: inline;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
+    width: 44px;
+    height: 44px;
   }
 
   .back-to-top {
