@@ -2729,10 +2729,13 @@ body.menu-open .announce-bar {
   }
 
   .floating-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     right: 14px;
     bottom: 14px;
     width: auto;
-    height: 44px;
+    height: 42px;
     padding: 0 14px;
     gap: 7px;
     border-radius: 999px;
