@@ -2815,3 +2815,8 @@ body.menu-open .announce-bar {
     font-size: 22px;
   }
 }
+
+/* Real product photos: focus framing on the product rather than upper wall */
+img[src*="/images/real/"] {
+  object-position: center 60%;
+}
