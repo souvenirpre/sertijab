@@ -5,12 +5,65 @@ import CtaSection from '../components/CtaSection.astro';
 import { site } from '../data/site.js';
 import { portfolioItems } from '../data/catalog.js';
 
+const productionStories = [
+  {
+    title: 'Garis Lipat Box',
+    desc: 'Proses pembuatan garis lipat (creasing) pada karton dengan mesin agar lipatan kotak presisi.',
+    image: '/images/produksi/produksi-09.png',
+  },
+  {
+    title: 'Pelapisan Kertas',
+    desc: 'Proses penempelan dan pelapisan kertas luar pada rangka karton hardbox secara rapi.',
+    image: '/images/produksi/produksi-06.png',
+  },
+  {
+    title: 'Perakitan Rangka',
+    desc: 'Proses perakitan dan perekatan bagian-bagian rangka karton box di workshop.',
+    image: '/images/produksi/produksi-01.png',
+  },
+  {
+    title: 'Pelipatan Kemasan',
+    desc: 'Proses pelipatan dan pembentukan box kemasan oleh tim produksi kami.',
+    image: '/images/produksi/produksi-10.png',
+  },
+  {
+    title: 'Perakitan Box Custom',
+    desc: 'Proses perakitan box kemasan custom bermotif penuh sesuai desain pesanan.',
+    image: '/images/produksi/produksi-02.png',
+  },
+  {
+    title: 'Pelubangan Tali',
+    desc: 'Proses pelubangan sisi kotak kemasan untuk dudukan tali pegangan.',
+    image: '/images/produksi/produksi-04.png',
+  },
+  {
+    title: 'Pasang Tali Kulit',
+    desc: 'Proses pemasangan tali pegangan kulit pada kotak kemasan berlogo.',
+    image: '/images/produksi/produksi-05.png',
+  },
+  {
+    title: 'Hasil Rakit Box',
+    desc: 'Tumpukan kotak kemasan berlogo instansi/perusahaan yang sudah selesai dirakit.',
+    image: '/images/produksi/produksi-03.png',
+  },
+  {
+    title: 'Pasang Busa Dalam',
+    desc: 'Proses pemasangan sekat busa pelindung di dalam kotak agar isi souvenir aman.',
+    image: '/images/produksi/produksi-08.png',
+  },
+  {
+    title: 'Penataan & QC',
+    desc: 'Penataan isi souvenir ke dalam hardbox sekaligus pengecekan kelengkapan sebelum kirim.',
+    image: '/images/produksi/produksi-07.png',
+  },
+];
+
 const filters = [
   { key: 'all', label: 'Semua' },
-  { key: 'detail', label: 'Material Plakat' },
-  { key: 'miniatur', label: 'Miniatur' },
-  { key: 'kulit', label: 'Produk Kulit' },
-  { key: 'alat-tulis', label: 'Alat Tulis & Meja' },
+  { key: 'detail', label: 'Gift Box Instansi' },
+  { key: 'miniatur', label: 'Jam & Tumbler' },
+  { key: 'kulit', label: 'Executive & Tech Kit' },
+  { key: 'alat-tulis', label: 'Souvenir Custom' },
 ];
 ---
 <BaseLayout
@@ -35,6 +88,28 @@ const filters = [
 
   <section class="section section--white">
     <div class="container">
+      <!-- Story Highlights: Proses Produksi -->
+      <div class="story-wrap" aria-label="Dokumentasi proses produksi">
+        <span class="story-kicker">Bukti Produksi Sendiri · Klik untuk lihat proses</span>
+        <div class="story-strip">
+          {productionStories.map((st, i) => (
+            <button
+              type="button"
+              class="story-btn"
+              data-story-idx={i}
+              data-story-title={st.title}
+              data-story-desc={st.desc}
+              data-story-img={st.image}
+            >
+              <span class="story-ring">
+                <img src={st.image} alt={st.title} width="120" height="120" loading="lazy" />
+              </span>
+              <span class="story-label">{st.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div class="filter-bar" role="group" aria-label="Filter inspirasi desain">
         {filters.map((f, idx) => (
           <button
@@ -76,6 +151,194 @@ const filters = [
     description="Kirimkan gambaran konsep atau identitas visual lembaga Anda untuk didiskusikan bersama tim SertijabKu."
   />
 
+  <!-- Story Modal Popup -->
+  <div class="story-modal" id="story-modal" hidden aria-modal="true" role="dialog" aria-label="Detail proses produksi">
+    <div class="story-modal__backdrop" data-story-close></div>
+    <div class="story-modal__card">
+      <div class="story-modal__head">
+        <span class="story-modal__badge" id="story-modal-title"></span>
+        <button type="button" class="story-modal__close" data-story-close aria-label="Tutup">×</button>
+      </div>
+      <div class="story-modal__media">
+        <img id="story-modal-img" src="" alt="" />
+        <button type="button" class="story-modal__nav story-modal__nav--prev" id="story-prev" aria-label="Sebelumnya">‹</button>
+        <button type="button" class="story-modal__nav story-modal__nav--next" id="story-next" aria-label="Berikutnya">›</button>
+      </div>
+      <p class="story-modal__desc" id="story-modal-desc"></p>
+    </div>
+  </div>
+
+  <style>
+    .story-wrap {
+      margin-bottom: 32px;
+      padding: 20px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .story-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-bottom: 14px;
+    }
+
+    .story-strip {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .story-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 84px;
+    }
+
+    .story-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--gold);
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .story-btn:hover .story-ring {
+      transform: scale(1.05);
+      border-color: var(--navy);
+    }
+
+    .story-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .story-label {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .story-modal[hidden] {
+      display: none;
+    }
+
+    .story-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 28, 39, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .story-modal__card {
+      position: relative;
+      z-index: 1;
+      width: min(400px, 100%);
+      background: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--white);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .story-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .story-modal__badge {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .story-modal__close {
+      background: transparent;
+      color: var(--white);
+      border: 0;
+      border-radius: 0;
+      width: 32px;
+      height: 32px;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .story-modal__media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0d1c27;
+    }
+
+    .story-modal__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-modal__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(13, 28, 39, 0.68);
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .story-modal__nav--prev { left: 10px; }
+    .story-modal__nav--next { right: 10px; }
+
+    .story-modal__desc {
+      padding: 14px 16px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+  </style>
+
   <script>
     const buttons = document.querySelectorAll('.filter-btn');
     const items = document.querySelectorAll('#portfolio-gallery .pf-card');
@@ -89,6 +352,46 @@ const filters = [
           else item.setAttribute('hidden', '');
         });
       });
+    });
+
+    // Story Highlights Modal
+    const storyBtns = Array.from(document.querySelectorAll('.story-btn'));
+    const storyModal = document.getElementById('story-modal');
+    const storyTitle = document.getElementById('story-modal-title');
+    const storyImg = document.getElementById('story-modal-img');
+    const storyDesc = document.getElementById('story-modal-desc');
+    const storyPrev = document.getElementById('story-prev');
+    const storyNext = document.getElementById('story-next');
+    let currentStory = 0;
+
+    function showStory(idx) {
+      if (!storyBtns.length || !storyModal) return;
+      currentStory = (idx + storyBtns.length) % storyBtns.length;
+      const btn = storyBtns[currentStory];
+      if (storyTitle) storyTitle.textContent = btn.getAttribute('data-story-title') || '';
+      if (storyDesc) storyDesc.textContent = btn.getAttribute('data-story-desc') || '';
+      if (storyImg instanceof HTMLImageElement) {
+        storyImg.src = btn.getAttribute('data-story-img') || '';
+        storyImg.alt = btn.getAttribute('data-story-title') || '';
+      }
+      storyModal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStory() {
+      storyModal?.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+    }
+
+    storyBtns.forEach((btn, idx) => btn.addEventListener('click', () => showStory(idx)));
+    document.querySelectorAll('[data-story-close]').forEach((el) => el.addEventListener('click', closeStory));
+    storyPrev?.addEventListener('click', () => showStory(currentStory - 1));
+    storyNext?.addEventListener('click', () => showStory(currentStory + 1));
+    document.addEventListener('keydown', (e) => {
+      if (storyModal?.hasAttribute('hidden')) return;
+      if (e.key === 'Escape') closeStory();
+      if (e.key === 'ArrowLeft') showStory(currentStory - 1);
+      if (e.key === 'ArrowRight') showStory(currentStory + 1);
     });
   </script>
 </BaseLayout>
