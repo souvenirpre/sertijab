@@ -8,7 +8,7 @@ export const articles = [
     excerpt:
       'Pertimbangan profil penerima, karakter instansi, fungsi jangka panjang, personalisasi, dan anggaran sebelum menentukan produk.',
     readTime: '4 menit baca',
-    image: '/images/journal-notes.jpg',
+    image: '/images/real/real-09.png',
     imageAlt: 'Pena dan buku catatan terbuka sebagai ilustrasi panduan memilih souvenir sertijab',
   },
   {
@@ -20,7 +20,7 @@ export const articles = [
     excerpt:
       'Daftar informasi dasar acara, logo resmi, daftar nama pejabat, dan jadwal agar proses konsultasi berjalan lebih terarah.',
     readTime: '3 menit baca',
-    image: '/images/story-calligraphy.jpg',
+    image: '/images/real/real-10.png',
     imageAlt: 'Alat tulis kayu di atas kertas catatan editorial sebagai ilustrasi persiapan pengadaan',
   },
   {
@@ -32,7 +32,7 @@ export const articles = [
     excerpt:
       'Menimbang opsi plakat eksklusif, miniatur, gift set fungsional, dan souvenir meja untuk momen serah terima jabatan.',
     readTime: '4 menit baca',
-    image: '/images/gift-leather-journal.jpg',
+    image: '/images/real/real-11.png',
     imageAlt: 'Buku agenda kulit dan pena di atas meja kayu hangat',
   },
   {
@@ -44,7 +44,7 @@ export const articles = [
     excerpt:
       'Memahami keseimbangan komposisi, proporsi ruang kosong, dan penempatan tipografi agar cendera mata pantas disimpan lintas waktu.',
     readTime: '4 menit baca',
-    image: '/images/hampers-plakat-polri-set.jpg',
+    image: '/images/real/real-12.png',
     imageAlt: 'Inspirasi plakat kristal ukiran emas di atas alas kayu gelap lengkap dengan kotak beludru biru dan desk set',
   },
 ];

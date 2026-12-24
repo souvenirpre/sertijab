@@ -1,4 +1,4 @@
-// 38 Paket Souvenir Sertijab dalam 9 Kategori (A–I) sesuai dokumen "Pecah Keyword Sertijab per Paket: Segmen Middle"
+﻿// 38 Paket Souvenir Sertijab dalam 9 Kategori (A–I) sesuai dokumen "Pecah Keyword Sertijab per Paket: Segmen Middle"
 
 export const packageCategories9 = [
   { key: 'all', label: 'Semua Paket', count: 38 },
@@ -23,7 +23,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'souvenir sertijab',
     keywords: ['souvenir sertijab', 'souvenir serah terima jabatan', 'souvenir untuk sertijab', 'cinderamata sertijab', 'pesan souvenir sertijab', 'jual souvenir sertijab', 'paket souvenir sertijab', 'souvenir sertijab custom', 'hadiah serah terima jabatan berkesan'],
-    image: '/images/prod-serah-terima-navy.jpg',
+    image: '/images/real/real-01.png',
     desc: 'Set souvenir berpasangan untuk pejabat lama dan pejabat baru di dinas, badan, atau sekretariat daerah dengan rincian siap dilampirkan ke administrasi pengadaan.',
     contents: [
       'Dua plakat akrilik kombinasi kayu (pejabat lama & baru) dengan lambang daerah',
@@ -40,7 +40,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'souvenir sertijab ramah gratifikasi',
     keywords: ['souvenir sertijab ramah gratifikasi', 'souvenir sertijab fungsional', 'cinderamata mutasi pejabat', 'aturan gratifikasi sertijab'],
-    image: '/images/hampers-merch-hitam.jpg',
+    image: '/images/real/real-02.png',
     desc: 'Memisahkan cendera mata kedinasan untuk instansi dari barang pakai bernilai wajar antarrekan kerja, lengkap dengan rincian nilai per item untuk konsultasi UPG.',
     contents: [
       'Satu cendera mata kedinasan berupa plakat atau pajangan meja untuk instansi',
@@ -57,7 +57,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'sertijab kepala desa',
     keywords: ['sertijab kepala desa', 'kenang-kenangan sertijab kepala desa', 'plakat sertijab desa'],
-    image: '/images/hampers-kayu-tenun.jpg',
+    image: '/images/real/real-03.png',
     desc: 'Paket ringkas dan efisien untuk pergantian kepala desa, lurah, atau camat yang tetap layak, resmi, dan berguna di balai desa atau kantor kecamatan.',
     contents: [
       'Satu plakat kombinasi kayu dan akrilik berisi nama desa, lambang kabupaten & periode',
@@ -74,7 +74,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'souvenir sertijab polri',
     keywords: ['souvenir sertijab polri', 'sertijab polri', 'souvenir pisah sambut polri', 'tumbler grafir polri'],
-    image: '/images/hampers-merch-hijau.jpg',
+    image: '/images/real/real-04.png',
     desc: 'Souvenir barang pakai tahan lama tanpa plakat untuk acara pisah sambut di polres, polsek, atau satuan setara dengan satu desain seragam untuk pejabat dan tamu.',
     contents: [
       'Tumbler baja warna gelap dengan grafir nama satuan dan tanggal sertijab',
@@ -91,7 +91,7 @@ const rawPackages = [
     sublevel: 'Standar hingga eksekutif',
     primaryKeyword: 'plakat sertijab tni polri custom',
     keywords: ['plakat sertijab tni polri custom', 'plakat logam kuningan sertijab', 'sertijab tni polri', 'serah terima jabatan tni'],
-    image: '/images/hampers-plakat-polri-set.jpg',
+    image: '/images/real/real-05.png',
     desc: 'Plakat berdasar kayu kokoh dengan emblem kesatuan dari kuningan atau logam berlapis untuk upacara pergantian komandan di kodim, batalyon, atau polres.',
     contents: [
       'Plakat dasar kayu dengan emblem kesatuan timbul dari kuningan / logam berlapis',
@@ -110,7 +110,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'gift set sertijab eksklusif',
     keywords: ['gift set sertijab eksklusif', 'pesan gift set sertijab eksklusif', 'souvenir sertijab eksklusif', 'souvenir sertijab bumn', 'corporate gift perbankan'],
-    image: '/images/hampers-kulit-cokelat.jpg',
+    image: '/images/real/real-06.png',
     desc: 'Set kulit sintetis premium senada untuk pergantian kepala divisi atau pemimpin cabang BUMN, BUMD, dan perbankan dengan rincian nilai per item.',
     contents: [
       'Set kulit sintetis premium berisi map dokumen, agenda & tempat kartu nama',
@@ -127,7 +127,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'executive farewell gift indonesia',
     keywords: ['executive farewell gift indonesia', 'corporate gift sertijab premium', 'hadiah perpisahan ekspatriat'],
-    image: '/images/hampers-batik-kayu-kaca.jpg',
+    image: '/images/real/real-07.png',
     desc: 'Hadiah perpisahan bilingual bertema Indonesia untuk pimpinan ekspatriat atau direksi regional yang berpindah negara dengan ukuran ramah koper.',
     contents: [
       'Pajangan meja bertema Indonesia (panel batik atau peta kayu berbingkai)',
@@ -144,7 +144,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'vendor souvenir sertijab perusahaan',
     keywords: ['vendor souvenir sertijab perusahaan', 'souvenir sertijab perusahaan', 'souvenir perusahaan', 'souvenir kantor kekinian', 'souvenir kantor unik'],
-    image: '/images/hampers-eksekutif-tech-hitam.jpg',
+    image: '/images/real/real-08.png',
     desc: 'Set perlengkapan kerja modern untuk rotasi manajer, kepala cabang, dan pimpinan departemen perusahaan swasta dengan logo kecil minimalis.',
     contents: [
       'Tas laptop atau organizer kerja berlogo kecil perusahaan',
@@ -161,7 +161,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'merchandise sertijab custom',
     keywords: ['merchandise sertijab custom', 'vendor merchandise sertijab', 'souvenir tamu undangan sertijab'],
-    image: '/images/hampers-merch-hijau.jpg',
+    image: '/images/real/real-09.png',
     desc: 'Buah tangan seragam dan layak pakai bagi tamu undangan acara sertijab tanpa nama pribadi penerima sehingga produksi cepat dan biaya terkendali.',
     contents: [
       'Satu barang ringkas per tamu (pouch kanvas, mug, atau payung lipat)',
@@ -180,7 +180,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'souvenir sertijab kampus',
     keywords: ['souvenir sertijab kampus', 'souvenir sertijab rektor dekan', 'cenderamata perguruan tinggi'],
-    image: '/images/hampers-navy-batik.jpg',
+    image: '/images/real/real-10.png',
     desc: 'Set souvenir akademik berwarna almamater untuk pergantian rektor, dekan, atau ketua program studi dengan pemeriksaan teliti gelar akademik.',
     contents: [
       'Selempang atau syal almamater berkualitas dengan bordir lambang kampus',
@@ -197,7 +197,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'kenang kenangan untuk sekolah yang bermanfaat',
     keywords: ['kenang kenangan untuk sekolah yang bermanfaat', 'hadiah kenang kenangan yang berkesan untuk guru', 'serah terima jabatan kepala sekolah'],
-    image: '/images/header-kategori.jpg',
+    image: '/images/real/real-11.png',
     desc: 'Menggabungkan kenangan hangat berupa bingkai foto bersama warga sekolah dan buku pesan dengan satu barang bermanfaat untuk sekolah.',
     contents: [
       'Bingkai foto besar kepala sekolah bersama guru dan siswa',
@@ -214,7 +214,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'sertijab osis',
     keywords: ['sertijab osis', 'serah terima jabatan osis', 'sertijab pramuka', 'sertijab pmr', 'sertijab paskibra'],
-    image: '/images/hampers-merch-hijau.jpg',
+    image: '/images/real/real-12.png',
     desc: 'Medali pengurus, pin jabatan, piagam cetak, dan gantungan kunci untuk memberi apresiasi kepada banyak pengurus OSIS, Pramuka, PMR, atau Paskibra.',
     contents: [
       'Medali pengurus dengan logo organisasi dan periode kepengurusan',
@@ -231,7 +231,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'sertijab organisasi',
     keywords: ['sertijab organisasi', 'serah terima jabatan organisasi', 'bendera meja organisasi'],
-    image: '/images/hampers-desk-clock-set.jpg',
+    image: '/images/real/real-13.png',
     desc: 'Simbol estafet kepemimpinan lembaga berupa bendera meja atau pataka mini organisasi dengan pelat periode yang dapat ditambah setiap kepengurusan.',
     contents: [
       'Bendera meja atau pataka mini organisasi dengan dudukan dan pelat periode',
@@ -250,7 +250,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'plakat akrilik sertijab',
     keywords: ['plakat', 'plakat akrilik', 'plakat akrilik sertijab', 'plakat sertijab', 'harga plakat akrilik', 'plakat akrilik custom', 'custom plakat akrilik'],
-    image: '/images/hampers-plakat-polri-set.jpg',
+    image: '/images/real/real-14.png',
     desc: 'Plakat akrilik bening dua lapis berbentuk standar dengan cetak UV penuh warna agar logo dan tulisan tampil tajam serta efisien untuk berbagai instansi.',
     contents: [
       'Plakat akrilik bening dua lapis berbentuk standar (logo, nama, jabatan, tanggal)',
@@ -267,7 +267,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'plakat kayu sertijab',
     keywords: ['plakat kayu', 'plakat kayu sertijab', 'plakat kayu custom', 'plakat kayu unik', 'plakat kayu ukir', 'plakat kayu akrilik'],
-    image: '/images/hampers-kayu-tenun.jpg',
+    image: '/images/real/real-01.png',
     desc: 'Plakat berbahan kayu bernuansa alami dan klasik dengan pilihan pengerjaan grafir, ukir, atau kombinasi akrilik yang dapat berdiri di meja atau digantung.',
     contents: [
       'Plakat kayu dengan pilihan polos grafir, ukir, atau kombinasi akrilik',
@@ -284,7 +284,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'plakat kristal sertijab',
     keywords: ['plakat kristal sertijab', 'harga plakat kristal', 'harga plakat kaca', 'plakat grafir laser 3d'],
-    image: '/images/prod-serah-terima-navy.jpg',
+    image: '/images/real/real-02.png',
     desc: 'Plakat kristal atau kaca optik jernih dan berbobot dengan grafir permukaan maupun laser 3D di dalam untuk serah terima pejabat senior.',
     contents: [
       'Plakat kristal atau kaca optik dengan grafir permukaan atau laser 3D di dalam',
@@ -301,7 +301,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'plakat resin sertijab custom',
     keywords: ['plakat resin sertijab custom', 'plakat resin relief', 'plakat lambang timbul'],
-    image: '/images/hampers-plakat-polri-set.jpg',
+    image: '/images/real/real-03.png',
     desc: 'Plakat resin cetak dengan detail relief lambang atau maskot instansi tiga dimensi yang menonjol serta cetakan dapat dipakai ulang untuk pesanan berikutnya.',
     contents: [
       'Plakat resin cetak dengan relief lambang atau maskot instansi 3D',
@@ -318,7 +318,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'plakat custom',
     keywords: ['plakat custom', 'custom plakat', 'plakat sertijab custom', 'desain plakat sertijab', 'harga plakat custom'],
-    image: '/images/prod-miniatur.jpg',
+    image: '/images/real/real-04.png',
     desc: 'Plakat berbentuk siluet logo, gedung, atau peta wilayah yang dirancang dari sketsa awal sehingga identitas lembaga langsung terlihat dari bentuknya.',
     contents: [
       'Plakat berbentuk siluet logo, gedung, atau peta wilayah sesuai desain',
@@ -337,7 +337,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'kado sertijab atasan',
     keywords: ['kado sertijab atasan', 'jual kado sertijab untuk atasan', 'kado pisah sambut atasan eksklusif', 'hadiah kenangan untuk atasan'],
-    image: '/images/hampers-kulit-cokelat.jpg',
+    image: '/images/real/real-05.png',
     desc: 'Hadiah kolektif tim untuk atasan berupa dompet atau tas tangan kulit berinisial penerima (tanpa logo kantor) agar tetap terpakai di luar jabatan.',
     contents: [
       'Dompet atau tas tangan kulit dengan inisial penerima',
@@ -354,7 +354,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'pesan papan nama meja pejabat',
     keywords: ['pesan papan nama meja pejabat', 'papan nama meja pejabat', 'papan nama pintu pejabat'],
-    image: '/images/hampers-desk-clock-set.jpg',
+    image: '/images/real/real-06.png',
     desc: 'Perlengkapan ruang kerja pejabat baru pada hari pertama bertugas meliputi papan nama meja, papan nama pintu, dan tanda pengenal dada yang seragam.',
     contents: [
       'Papan nama meja dari kayu, akrilik, atau kombinasi (nama, gelar, jabatan)',
@@ -371,7 +371,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'pesan pulpen grafir sertijab',
     keywords: ['pesan pulpen grafir sertijab', 'pulpen grafir nama', 'pulpen sertijab'],
-    image: '/images/desk-fountain-pen.jpg',
+    image: '/images/real/real-07.png',
     desc: 'Pulpen logam rollerball dengan grafir nama dan tanggal yang dapat langsung dipakai saat penandatanganan berita acara serah terima jabatan.',
     contents: [
       'Pulpen logam rollerball dengan grafir nama dan tanggal',
@@ -388,7 +388,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'pesan jam meja custom sertijab',
     keywords: ['pesan jam meja custom sertijab', 'jam meja custom berlogo', 'jam meja kenangan sertijab'],
-    image: '/images/hampers-jam-tangan-mahoni.jpg',
+    image: '/images/real/real-08.png',
     desc: 'Jam meja kayu, akrilik, atau logam berlogo dengan pelat masa jabatan — menggabungkan nilai pajangan dan fungsi harian di meja kerja.',
     contents: [
       'Jam meja kayu, akrilik, atau logam dengan pelat masa jabatan',
@@ -405,7 +405,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'souvenir alih tugas',
     keywords: ['souvenir alih tugas', 'souvenir perpisahan kantor', 'souvenir perpisahan unik', 'hadiah untuk kenang kenangan perpisahan'],
-    image: '/images/hampers-merch-hitam.jpg',
+    image: '/images/real/real-09.png',
     desc: 'Satu barang pakai harian bernama penerima untuk rekan satu divisi yang pindah unit atau kota — hangat, akrab, dan mudah dijangkau patungan tim.',
     contents: [
       'Satu barang pakai harian (tumbler, mug, atau pouch kerja) dengan nama penerima',
@@ -422,7 +422,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'kado perpisahan untuk rekan kerja wanita',
     keywords: ['kado perpisahan untuk rekan kerja wanita', 'hadiah perpisahan rekan wanita'],
-    image: '/images/hampers-navy-batik.jpg',
+    image: '/images/real/real-10.png',
     desc: 'Barang bawaan harian bernuansa lembut dan sopan dengan bordir inisial penerima untuk kolega wanita yang berpindah tugas.',
     contents: [
       'Tote bag kanvas tebal atau pouch kosmetik dengan bordir inisial',
@@ -439,7 +439,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'kado perpisahan untuk rekan kerja pria',
     keywords: ['kado perpisahan untuk rekan kerja pria', 'hadiah perpisahan rekan pria'],
-    image: '/images/hampers-eksekutif-tech-hitam.jpg',
+    image: '/images/real/real-11.png',
     desc: 'Perlengkapan mobilitas harian yang praktis dan tahan pakai berupa tas selempang atau organizer kabel berinisial untuk kolega pria.',
     contents: [
       'Tas selempang atau tas perlengkapan kabel dengan inisial penerima',
@@ -458,7 +458,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'plakat penghargaan',
     keywords: ['plakat penghargaan', 'harga plakat penghargaan', 'plakat penghargaan akrilik', 'plakat penghargaan kayu', 'plakat penghargaan bahasa inggris'],
-    image: '/images/hampers-desk-clock-set.jpg',
+    image: '/images/real/real-12.png',
     desc: 'Plakat dan piagam berbingkai senada yang menempatkan teks capaian serta masa pengabdian sebagai pusat desain untuk pelepasan pejabat.',
     contents: [
       'Plakat akrilik atau kayu dengan teks penghargaan, capaian & masa pengabdian',
@@ -475,7 +475,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'plakat terima kasih',
     keywords: ['plakat terima kasih', 'plakat ucapan terima kasih atas kerjasama', 'harga plakat ucapan terima kasih'],
-    image: '/images/prod-serah-terima-navy.jpg',
+    image: '/images/real/real-13.png',
     desc: 'Plakat ringkas berlogo ganda (pemberi dan mitra) disertai surat ucapan terima kasih dalam map berlogo untuk menjaga hubungan kerja eksternal.',
     contents: [
       'Plakat ringkas dengan dua logo (lembaga pemberi dan mitra)',
@@ -492,7 +492,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'hadiah kenang-kenangan yang berkesan',
     keywords: ['hadiah kenang-kenangan yang berkesan', 'plakat kenang kenangan', 'tulisan di plakat kenang kenangan', 'kado untuk kenang kenangan'],
-    image: '/images/hampers-batik-kayu-kaca.jpg',
+    image: '/images/real/real-14.png',
     desc: 'Album foto perjalanan jabatan bersampul keras dipadukan plakat kecil berisi pesan kenangan rekan kerja untuk momen purna tugas.',
     contents: [
       'Album foto perjalanan jabatan bersampul keras sesuai garis waktu',
@@ -511,7 +511,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'pesan wayang kulit cinderamata sertijab',
     keywords: ['pesan wayang kulit cinderamata sertijab', 'wayang kulit berbingkai', 'cinderamata budaya sertijab'],
-    image: '/images/header-kategori.jpg',
+    image: '/images/real/real-01.png',
     desc: 'Karya budaya tradisional wayang kulit satu tokoh dalam bingkai kaca dan pelat makna tokoh untuk instansi yang menjunjung kearifan lokal.',
     contents: [
       'Wayang kulit satu tokoh dalam bingkai kaca siap pajang',
@@ -528,7 +528,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'pesan miniatur custom sertijab',
     keywords: ['pesan miniatur custom sertijab', 'kenang kenangan sertijab anti mainstream', 'miniatur gedung maket'],
-    image: '/images/prod-miniatur.jpg',
+    image: '/images/real/real-02.png',
     desc: 'Karya tiga dimensi berupa miniatur gedung kantor, kendaraan dinas, atau alat kerja khas dalam kotak pajang akrilik/kaca dengan pelat nama.',
     contents: [
       'Miniatur gedung kantor, kendaraan dinas, atau alat kerja khas',
@@ -545,7 +545,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'pesan karikatur sertijab',
     keywords: ['pesan karikatur sertijab', 'karikatur custom perpisahan'],
-    image: '/images/journal-notes.jpg',
+    image: '/images/real/real-03.png',
     desc: 'Potret karikatur digital bernuansa hangat dan akrab (pakaian kerja, latar kantor, atau hobi) lengkap dengan bingkai minimalis dan file digital.',
     contents: [
       'Karikatur digital penerima dengan pakaian kerja dan latar kantor',
@@ -562,7 +562,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'pesan lukisan wajah sertijab',
     keywords: ['pesan lukisan wajah sertijab', 'lukisan potret pejabat', 'lukisan kanvas serah terima'],
-    image: '/images/story-calligraphy.jpg',
+    image: '/images/real/real-04.png',
     desc: 'Lukisan wajah realis buatan tangan di kanvas atau kertas gambar berkualitas dengan bingkai kayu dan pelat nama untuk galeri atau ruang pimpinan.',
     contents: [
       'Lukisan wajah realis buatan tangan di kanvas atau kertas gambar berkualitas',
@@ -581,7 +581,7 @@ const rawPackages = [
     sublevel: 'Eksekutif/semi-premium',
     primaryKeyword: 'souvenir sertijab hardbox',
     keywords: ['souvenir sertijab hardbox', 'souvenir sertijab hardbox custom', 'paket souvenir sertijab hardbox', 'hampers sertijab hardbox', 'gift set sertijab hardbox', 'pesan souvenir sertijab hardbox'],
-    image: '/images/hampers-navy-batik.jpg',
+    image: '/images/real/real-05.png',
     desc: 'Set barang nonmakanan dan hardbox berlogo foil sudah menyatu dalam sekat presisi sehingga panitia tidak perlu mengemas ulang dan siap langsung diserahkan.',
     contents: [
       'Hardbox berlogo foil berisi tumbler, agenda & pulpen dalam sekat presisi',
@@ -598,7 +598,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'hampers sertijab',
     keywords: ['hampers sertijab', 'pesan hampers sertijab', 'hampers pisah sambut kantor modern'],
-    image: '/images/hampers-kayu-tenun.jpg',
+    image: '/images/real/real-06.png',
     desc: 'Hampers makanan dan minuman (kopi/teh, kue kering, camilan lokal) untuk menyambut pejabat baru atau melepas pejabat lama dalam suasana hangat.',
     contents: [
       'Kopi atau teh kemasan, kue kering & camilan lokal',
@@ -615,7 +615,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'hardbox sertijab custom logo',
     keywords: ['hardbox sertijab custom logo', 'hardbox souvenir pejabat', 'hardbox magnet souvenir sertijab'],
-    image: '/images/hampers-eksekutif-tech-hitam.jpg',
+    image: '/images/real/real-07.png',
     desc: 'Kotak hardbox kosong bertutup magnet berlapis kertas tekstur dengan ukuran busa/sekat custom mengikuti dimensi barang yang sudah dimiliki pembeli.',
     contents: [
       'Hardbox kosong bertutup magnet sesuai ukuran barang pembeli',
@@ -632,7 +632,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'box beludru plakat',
     keywords: ['box beludru plakat', 'pesan box beludru cinderamata', 'hardbox beludru souvenir sertijab'],
-    image: '/images/prod-serah-terima-navy.jpg',
+    image: '/images/real/real-08.png',
     desc: 'Kotak kaku berlapis beludru biru tua, merah marun, atau hitam dengan rongga khusus plakat agar tampil seremonial saat dibuka di atas panggung.',
     contents: [
       'Kotak kaku berlapis beludru (biru tua, merah marun, atau hitam)',
@@ -651,7 +651,7 @@ const rawPackages = [
     sublevel: 'Standar profesional',
     primaryKeyword: 'vendor souvenir sertijab',
     keywords: ['vendor souvenir sertijab', 'pengadaan souvenir sertijab multi unit', 'souvenir rotasi pejabat serentak'],
-    image: '/images/hampers-merch-hitam.jpg',
+    image: '/images/real/real-09.png',
     desc: 'Pengadaan terpusat satu desain induk dengan nama pejabat berbeda per unit/cabang, dilengkapi daftar periksa nama, jadwal bertahap, dan dokumen pengadaan.',
     contents: [
       'Satu desain induk souvenir atau plakat dengan nama pejabat berbeda per unit',
@@ -668,7 +668,7 @@ const rawPackages = [
     sublevel: 'Fungsional/efisien',
     primaryKeyword: 'vendor plakat sertijab jakarta',
     keywords: ['vendor plakat sertijab jakarta', 'pesan plakat sertijab surabaya', 'vendor souvenir sertijab terdekat', 'plakat akrilik terdekat', 'plakat akrilik bandung', 'plakat akrilik malang', 'plakat akrilik jogja', 'harga plakat akrilik medan'],
-    image: '/images/hampers-plakat-polri-set.jpg',
+    image: '/images/real/real-10.png',
     desc: 'Layanan pemesanan cepat dengan pilihan ringkas siap produksi, persetujuan desain daring, foto hasil sebelum kirim, serta opsi kurir lokal maupun ekspedisi.',
     contents: [
       'Pilihan ringkas plakat dan souvenir siap produksi sesuai tenggat kota',
