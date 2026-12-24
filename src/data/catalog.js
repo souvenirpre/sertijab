@@ -87,14 +87,14 @@ export const productCategories = [
 // Pilihan untuk Momen Istimewa (Beranda) — 3 paket hampers berbeda dari 6 kategori di atas
 export const featuredCollection = [
   {
-    slug: 'gift-box-tni-al-pouch-tumbler',
-    category: 'Gift Box Instansi',
-    title: 'Gift Box Pouch, Tumbler & Powerbank',
-    desc: 'Hardbox custom bergambar resmi berisi tas tangan kulit hitam, tumbler stainless grafir, gantungan kunci kulit, dan powerbank.',
-    image: '/images/real/real-03.png',
-    imageAlt: 'Gift box custom bergambar resmi berisi tas tangan kulit hitam, tumbler stainless, gantungan kunci, dan powerbank',
+    slug: 'gift-set-sertijab-bumn-dan-perbankan',
+    category: 'Hardbox Navy Korporasi',
+    title: 'Hardbox Navy Tumbler & Cangkir Set',
+    desc: 'Hardbox biru dongker berlogo korporasi berisi tumbler, cangkir/mug, sendok, dan kotak aksesori hitam.',
+    image: '/images/real/real-06.png',
+    imageAlt: 'Hardbox biru dongker berlogo korporasi berisi tumbler, cangkir, sendok, dan kotak aksesori hitam',
     label: 'Produk Asli',
-    waText: 'Halo SertijabKu, saya tertarik dengan paket Gift Box Pouch, Tumbler & Powerbank.',
+    waText: 'Halo SertijabKu, saya tertarik dengan paket Hardbox Navy Tumbler & Cangkir Set.',
   },
   {
     slug: 'gift-set-jam-tumbler-korporasi',
