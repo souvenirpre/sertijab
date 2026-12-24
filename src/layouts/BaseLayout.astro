@@ -183,6 +183,11 @@ const orgSchema = {
 
         const url = new URL(target.href, window.location.origin);
         if (url.origin !== window.location.origin) return;
+        if (window.matchMedia('(max-width: 768px)').matches) {
+          target.setAttribute('target', '_blank');
+          target.setAttribute('rel', 'noopener noreferrer');
+          return;
+        }
         // Skip same-page hash jumps
         if (url.pathname === window.location.pathname && url.search === window.location.search) return;
 
