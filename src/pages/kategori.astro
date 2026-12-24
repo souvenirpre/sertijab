@@ -7,6 +7,20 @@ import { packages38, packageCategories9 } from '../data/packages38.js';
 import { articles } from '../data/articles.js';
 
 
+const prioritySlugs = [
+  'gift-set-sertijab-bumn-dan-perbankan',
+  'souvenir-sertijab-polri',
+  'executive-farewell-gift-perusahaan-multinasional',
+  'souvenir-sertijab-perusahaan-swasta',
+  'merchandise-tamu-undangan-sertijab',
+  'souvenir-sertijab-kampus',
+];
+
+const orderedPackages = [
+  ...prioritySlugs.map((slug) => packages38.find((p) => p.slug === slug)).filter(Boolean),
+  ...packages38.filter((p) => !prioritySlugs.includes(p.slug)),
+];
+
 const filters = packageCategories9;
 ---
 <BaseLayout
@@ -109,7 +123,7 @@ const filters = packageCategories9;
           </div>
 
           <div class="kat-grid-6" data-kat-section>
-            {packages38.map((pkg, idx) => (
+            {orderedPackages.map((pkg, idx) => (
               <a
                 href={`/paket/${pkg.slug}/`}
                 class="kat-card kat-card--minimal"
