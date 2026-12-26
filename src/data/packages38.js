@@ -336,8 +336,14 @@ const rawPackages = [
     primaryKeyword: 'pesan jam meja custom sertijab',
     keywords: ['pesan jam meja custom sertijab', 'jam meja custom berlogo', 'jam meja kenangan sertijab'],
     image: '/images/real/real-08.png',
+    priceStart: 'Mulai Rp189.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp189.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp199.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp209.000' },
+    ],
     desc: 'Jam meja kayu, akrilik, atau logam berlogo dengan pelat masa jabatan — menggabungkan nilai pajangan dan fungsi harian di meja kerja.',
-    contents: ['Jam meja custom berlogo instansi', 'Plat ucapan nama & masa bakti', 'Kemasan kotak sesuai penawaran', 'Cocok untuk meja kerja pimpinan'],
+    contents: ['Tumbler Canteen', 'Jam Dinding', 'Hardbox Top Bottom + Skat Karton'],
   },
   {
     id: '23',
