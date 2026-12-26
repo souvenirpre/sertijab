@@ -73,7 +73,7 @@ const rawPackages = [
     keywords: ['plakat sertijab tni polri custom', 'plakat logam kuningan sertijab', 'sertijab tni polri', 'serah terima jabatan tni'],
     image: '/images/real/real-03.png',
     desc: 'Plakat berdasar kayu kokoh dengan emblem kesatuan dari kuningan atau logam berlapis untuk upacara pergantian komandan di kodim, batalyon, atau polres.',
-    contents: ['Tumbler stainless hitam berlogo', 'Buku agenda kulit & pulpen metal', 'Hardbox hitam dengan foil emas', 'Paper bag serasi berlogo instansi'],
+    contents: ['Plakat emblem logam custom TNI/Polri', 'Penulisan nama, pangkat & jabatan', 'Plat logo satuan atau kesatuan', 'Kemasan kotak beludru / hardbox sesuai penawaran'],
   },
 
   // Kategori B: Perusahaan
@@ -187,7 +187,7 @@ const rawPackages = [
     keywords: ['plakat', 'plakat akrilik', 'plakat akrilik sertijab', 'plakat sertijab', 'harga plakat akrilik', 'plakat akrilik custom', 'custom plakat akrilik'],
     image: '/images/real/real-14.png',
     desc: 'Plakat akrilik bening dua lapis berbentuk standar dengan cetak UV penuh warna agar logo dan tulisan tampil tajam serta efisien untuk berbagai instansi.',
-    contents: ['Tas tangan kulit kombinasi batik', 'Hardbox merah bermotif batik', 'Cetak ucapan kenang-kenangan', 'Siap serah untuk acara resmi'],
+    contents: ['Plakat akrilik custom', 'Cetak logo instansi', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak sesuai penawaran'],
   },
   {
     id: '15',
@@ -199,7 +199,7 @@ const rawPackages = [
     keywords: ['plakat kayu', 'plakat kayu sertijab', 'plakat kayu custom', 'plakat kayu unik', 'plakat kayu ukir', 'plakat kayu akrilik'],
     image: '/images/real/real-01.png',
     desc: 'Plakat berbahan kayu bernuansa alami dan klasik dengan pilihan pengerjaan grafir, ukir, atau kombinasi akrilik yang dapat berdiri di meja atau digantung.',
-    contents: ['Tas tangan kulit kombinasi batik', 'Kemasan hardbox merah eksklusif', 'Plat atau emboss logo instansi', 'Kartu ucapan kenang-kenangan custom'],
+    contents: ['Plakat kayu custom', 'Plat logo instansi & tulisan', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak sesuai penawaran'],
   },
   {
     id: '16',
@@ -211,7 +211,7 @@ const rawPackages = [
     keywords: ['plakat kristal sertijab', 'harga plakat kristal', 'harga plakat kaca', 'plakat grafir laser 3d'],
     image: '/images/real/real-02.png',
     desc: 'Plakat kristal atau kaca optik jernih dan berbobot dengan grafir permukaan maupun laser 3D di dalam untuk serah terima pejabat senior.',
-    contents: ['2 handuk bordir nama & instansi', 'Kemasan kotak krem berpita', 'Kartu ucapan kenang-kenangan', 'Custom warna bordir & pita'],
+    contents: ['Plakat kristal/kaca custom', 'Grafir atau cetak logo instansi', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak beludru sesuai penawaran'],
   },
   {
     id: '17',
@@ -223,7 +223,7 @@ const rawPackages = [
     keywords: ['plakat resin sertijab custom', 'plakat resin relief', 'plakat lambang timbul'],
     image: '/images/real/real-03.png',
     desc: 'Plakat resin cetak dengan detail relief lambang atau maskot instansi tiga dimensi yang menonjol serta cetakan dapat dipakai ulang untuk pesanan berikutnya.',
-    contents: ['Tas tangan kulit hitam', 'Tumbler stainless hitam grafir logo', 'Gantungan kunci kulit & powerbank', 'Hardbox custom bergambar & ucapan'],
+    contents: ['Plakat resin relief custom', 'Cetak logo & ornamen instansi', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak sesuai penawaran'],
   },
   {
     id: '18',
@@ -235,7 +235,7 @@ const rawPackages = [
     keywords: ['plakat custom', 'custom plakat', 'plakat sertijab custom', 'desain plakat sertijab', 'harga plakat custom'],
     image: '/images/real/real-04.png',
     desc: 'Plakat berbentuk siluet logo, gedung, atau peta wilayah yang dirancang dari sketsa awal sehingga identitas lembaga langsung terlihat dari bentuknya.',
-    contents: ['Jam dinding/meja custom logo', 'Tumbler putih grafir identitas', 'Kemasan gift box hijau-putih', 'Kartu ucapan serah terima jabatan'],
+    contents: ['Plakat bentuk custom sesuai desain', 'Cetak logo instansi', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak sesuai penawaran'],
   },
 
   // Kategori E: Kado Personal
@@ -261,7 +261,7 @@ const rawPackages = [
     keywords: ['pesan papan nama meja pejabat', 'papan nama meja pejabat', 'papan nama pintu pejabat'],
     image: '/images/real/real-06.png',
     desc: 'Perlengkapan ruang kerja pejabat baru pada hari pertama bertugas meliputi papan nama meja, papan nama pintu, dan tanda pengenal dada yang seragam.',
-    contents: ['Tumbler & cangkir/mug custom', 'Sendok & kotak aksesori hitam', 'Hardbox biru dongker berlogo', 'Kemasan siap serah dengan ucapan'],
+    contents: ['Papan nama meja pejabat custom', 'Grafir nama, gelar & jabatan', 'Logo instansi atau perusahaan', 'Kemasan kotak pelindung sesuai penawaran'],
   },
   {
     id: '21',
@@ -273,7 +273,7 @@ const rawPackages = [
     keywords: ['pesan pulpen grafir sertijab', 'pulpen grafir nama', 'pulpen sertijab'],
     image: '/images/real/real-07.png',
     desc: 'Pulpen logam rollerball dengan grafir nama dan tanggal yang dapat langsung dipakai saat penandatanganan berita acara serah terima jabatan.',
-    contents: ['Tumbler stainless hitam matte', 'Powerbank & aksesori audio', 'Hardbox hitam berlogo instansi', 'Paper bag hitam bertali kulit'],
+    contents: ['Pulpen metal eksklusif custom grafir', 'Grafir nama pejabat atau logo instansi', 'Kotak kemasan pena sesuai penawaran', 'Siap serah untuk acara resmi'],
   },
   {
     id: '22',
@@ -285,7 +285,7 @@ const rawPackages = [
     keywords: ['pesan jam meja custom sertijab', 'jam meja custom berlogo', 'jam meja kenangan sertijab'],
     image: '/images/real/real-08.png',
     desc: 'Jam meja kayu, akrilik, atau logam berlogo dengan pelat masa jabatan — menggabungkan nilai pajangan dan fungsi harian di meja kerja.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Jam meja custom berlogo instansi', 'Plat ucapan nama & masa bakti', 'Kemasan kotak sesuai penawaran', 'Cocok untuk meja kerja pimpinan'],
   },
   {
     id: '23',
@@ -335,7 +335,7 @@ const rawPackages = [
     keywords: ['plakat penghargaan', 'harga plakat penghargaan', 'plakat penghargaan akrilik', 'plakat penghargaan kayu', 'plakat penghargaan bahasa inggris'],
     image: '/images/real/real-12.png',
     desc: 'Plakat dan piagam berbingkai senada yang menempatkan teks capaian serta masa pengabdian sebagai pusat desain untuk pelepasan pejabat.',
-    contents: ['Tumbler grafir nama & logo', 'Jar/lilin aromaterapi custom', 'Kain selendang/hijab cokelat', 'Paper bag & box bergambar instansi'],
+    contents: ['Plakat penghargaan custom', 'Logo instansi & kalimat apresiasi', 'Personalisasi nama, gelar & jabatan', 'Kemasan kotak sesuai penawaran'],
   },
   {
     id: '27',
@@ -347,7 +347,7 @@ const rawPackages = [
     keywords: ['plakat terima kasih', 'plakat ucapan terima kasih atas kerjasama', 'harga plakat ucapan terima kasih'],
     image: '/images/real/real-13.png',
     desc: 'Plakat ringkas berlogo ganda (pemberi dan mitra) disertai surat ucapan terima kasih dalam map berlogo untuk menjaga hubungan kerja eksternal.',
-    contents: ['Tumbler hitam berlogo instansi', 'Buku agenda kulit & pulpen metal', 'Hardbox hitam foil emas', 'Paper bag resmi serah terima'],
+    contents: ['Plakat terima kasih custom', 'Logo perusahaan/instansi', 'Personalisasi nama penerima & tanggal', 'Kemasan kotak sesuai penawaran'],
   },
   {
     id: '28',
@@ -373,7 +373,7 @@ const rawPackages = [
     keywords: ['pesan wayang kulit cinderamata sertijab', 'wayang kulit berbingkai', 'cinderamata budaya sertijab'],
     image: '/images/real/real-01.png',
     desc: 'Karya budaya tradisional wayang kulit satu tokoh dalam bingkai kaca dan pelat makna tokoh untuk instansi yang menjunjung kearifan lokal.',
-    contents: ['Tas tangan kulit kombinasi batik', 'Kemasan hardbox merah eksklusif', 'Plat atau emboss logo instansi', 'Kartu ucapan kenang-kenangan custom'],
+    contents: ['Cinderamata wayang kulit dalam bingkai', 'Plat nama, jabatan & ucapan resmi', 'Logo instansi/perusahaan', 'Kemasan pelindung aman kirim'],
   },
   {
     id: '30',
@@ -385,7 +385,7 @@ const rawPackages = [
     keywords: ['pesan miniatur custom sertijab', 'kenang kenangan sertijab anti mainstream', 'miniatur gedung maket'],
     image: '/images/real/real-02.png',
     desc: 'Karya tiga dimensi berupa miniatur gedung kantor, kendaraan dinas, atau alat kerja khas dalam kotak pajang akrilik/kaca dengan pelat nama.',
-    contents: ['2 handuk bordir nama & instansi', 'Kemasan kotak krem berpita', 'Kartu ucapan kenang-kenangan', 'Custom warna bordir & pita'],
+    contents: ['Miniatur custom sesuai objek/gedung', 'Tutup display bening & alas', 'Plat nama, jabatan & logo instansi', 'Kemasan pengaman pengiriman'],
   },
   {
     id: '31',
@@ -397,7 +397,7 @@ const rawPackages = [
     keywords: ['pesan karikatur sertijab', 'karikatur custom perpisahan'],
     image: '/images/real/real-03.png',
     desc: 'Potret karikatur digital bernuansa hangat dan akrab (pakaian kerja, latar kantor, atau hobi) lengkap dengan bingkai minimalis dan file digital.',
-    contents: ['Tas tangan kulit hitam', 'Tumbler stainless hitam grafir logo', 'Gantungan kunci kulit & powerbank', 'Hardbox custom bergambar & ucapan'],
+    contents: ['Karya karikatur custom pejabat', 'Bingkai rapi siap pajang', 'Penulisan nama, jabatan & ucapan', 'Kemasan pelindung aman kirim'],
   },
   {
     id: '32',
@@ -409,7 +409,7 @@ const rawPackages = [
     keywords: ['pesan lukisan wajah sertijab', 'lukisan potret pejabat', 'lukisan kanvas serah terima'],
     image: '/images/real/real-04.png',
     desc: 'Lukisan wajah realis buatan tangan di kanvas atau kertas gambar berkualitas dengan bingkai kayu dan pelat nama untuk galeri atau ruang pimpinan.',
-    contents: ['Jam dinding/meja custom logo', 'Tumbler putih grafir identitas', 'Kemasan gift box hijau-putih', 'Kartu ucapan serah terima jabatan'],
+    contents: ['Lukisan wajah custom pejabat', 'Bingkai elegan siap pajang', 'Plat ucapan & nama penerima', 'Kemasan pelindung aman kirim'],
   },
 
   // Kategori H: Hampers dan Kemasan
@@ -459,7 +459,7 @@ const rawPackages = [
     keywords: ['box beludru plakat', 'pesan box beludru cinderamata', 'hardbox beludru souvenir sertijab'],
     image: '/images/real/real-08.png',
     desc: 'Kotak kaku berlapis beludru biru tua, merah marun, atau hitam dengan rongga khusus plakat agar tampil seremonial saat dibuka di atas panggung.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Kotak beludru eksklusif penahan plakat', 'Dudukan dalam rapi & kokoh', 'Opsi plat/emblem logo instansi', 'Siap untuk prosesi serah terima'],
   },
 
   // Kategori I: Pengadaan
@@ -473,7 +473,7 @@ const rawPackages = [
     keywords: ['vendor souvenir sertijab', 'pengadaan souvenir sertijab multi unit', 'souvenir rotasi pejabat serentak'],
     image: '/images/real/real-09.png',
     desc: 'Pengadaan terpusat satu desain induk dengan nama pejabat berbeda per unit/cabang, dilengkapi daftar periksa nama, jadwal bertahap, dan dokumen pengadaan.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Paket souvenir seragam lintas unit kerja', 'Cetak/grafir logo instansi konsisten', 'Penyesuaian nama unit/cabang', 'Pengemasan per unit siap distribusi'],
   },
   {
     id: '38',
