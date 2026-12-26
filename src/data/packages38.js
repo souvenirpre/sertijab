@@ -605,7 +605,6 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/real-06.png',
     '/images/real/bumn-detail-1.jpg',
     '/images/real/bumn-detail-2.jpg',
-    '/images/real/bumn-detail-3.jpg',
     '/images/real/bumn-detail-4.jpg',
     '/images/real/bumn-detail-5.jpg',
   ],

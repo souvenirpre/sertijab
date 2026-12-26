@@ -100,11 +100,22 @@ const productSchema = {
 
           <div class="pkg-contents">
             <h2>Komponen &amp; Isi Paket</h2>
-            <ul>
-              {pkg.contents.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            <table class="pkg-contents-table">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Komponen / Isi Paket</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pkg.contents.map((item, idx) => (
+                  <tr>
+                    <td>{idx + 1}</td>
+                    <td>{item}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <div class="pkg-specs">
