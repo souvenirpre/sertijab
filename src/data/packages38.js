@@ -625,6 +625,11 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/atasan-detail-2.jpg',
     '/images/real/atasan-detail-3.jpg',
   ],
+  'jam-meja-custom-sertijab': [
+    '/images/real/real-04.png',
+    '/images/real/jam-detail-1.jpg',
+    '/images/real/jam-detail-2.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
