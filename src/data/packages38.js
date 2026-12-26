@@ -1,4 +1,4 @@
-﻿// 38 Paket Souvenir Sertijab dalam 9 Kategori (A–I) sesuai dokumen "Pecah Keyword Sertijab per Paket: Segmen Middle"
+// 38 Paket Souvenir Sertijab dalam 9 Kategori (A–I) sesuai dokumen "Pecah Keyword Sertijab per Paket: Segmen Middle"
 
 export const packageCategories9 = [
   { key: 'all', label: 'Semua Paket', count: 38 },
@@ -93,7 +93,7 @@ const rawPackages = [
     keywords: ['gift set sertijab eksklusif', 'pesan gift set sertijab eksklusif', 'souvenir sertijab eksklusif', 'souvenir sertijab bumn', 'corporate gift perbankan'],
     image: '/images/real/real-06.png',
     desc: 'Set kulit sintetis premium senada untuk pergantian kepala divisi atau pemimpin cabang BUMN, BUMD, dan perbankan dengan rincian nilai per item.',
-    contents: ['Tumbler & cangkir/mug custom', 'Sendok & kotak aksesori hitam', 'Hardbox biru dongker berlogo', 'Kemasan siap serah dengan ucapan'],
+    contents: ['Pouch kulit hitam berlogo', 'Tumbler botol hitam & mug senada', 'Diffuser motif kayu & pulpen metal', 'Cardholder, pouch kecil & hardbox hitam'],
   },
   {
     id: '07',
@@ -463,13 +463,13 @@ const rawPackages = [
     status: 'draf',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
-    title: 'Hampers Pisah Sambut Kantor',
+    title: 'Gift Box Eksekutif Hitam Lengkap',
     sublevel: 'Standar profesional',
     primaryKeyword: 'hampers sertijab',
     keywords: ['hampers sertijab', 'pesan hampers sertijab', 'hampers pisah sambut kantor modern'],
     image: '/images/real/real-06.png',
-    desc: 'Hampers makanan dan minuman (kopi/teh, kue kering, camilan lokal) untuk menyambut pejabat baru atau melepas pejabat lama dalam suasana hangat.',
-    contents: ['Tumbler & cangkir/mug custom', 'Sendok & kotak aksesori hitam', 'Hardbox biru dongker berlogo', 'Kemasan siap serah dengan ucapan'],
+    desc: 'Gift box eksekutif hitam berisi pouch kulit, tumbler botol hitam, diffuser motif kayu, mug, pulpen metal, cardholder, dan pouch kecil dalam hardbox eksklusif.',
+    contents: ['Pouch kulit hitam berlogo', 'Tumbler botol hitam & mug senada', 'Diffuser motif kayu & pulpen metal', 'Cardholder, pouch kecil & hardbox hitam'],
   },
   {
     id: '35',
