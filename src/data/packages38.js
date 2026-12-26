@@ -516,8 +516,14 @@ const rawPackages = [
     primaryKeyword: 'hampers sertijab',
     keywords: ['hampers sertijab', 'pesan hampers sertijab', 'hampers pisah sambut kantor modern'],
     image: '/images/real/real-01.png',
+    priceStart: 'Mulai Rp525.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp525.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp550.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp575.000' },
+    ],
     desc: 'Gift box eksekutif hitam berisi pouch kulit, tumbler botol hitam, diffuser motif kayu, mug, pulpen metal, cardholder, dan pouch kecil dalam hardbox eksklusif.',
-    contents: ['Pouch kulit hitam berlogo', 'Tumbler botol hitam & mug senada', 'Diffuser motif kayu & pulpen metal', 'Cardholder, pouch kecil & hardbox hitam'],
+    contents: ['Multibag kulit + plat custom', 'Tumbler Cokka', 'Tumbler Pullu', 'Humidifuser', 'Ballpoint Rollos + case', 'RFID blocker', 'Notebook tali A6', 'Hardbox top bottom + sekat spons'],
   },
   {
     id: '35',
