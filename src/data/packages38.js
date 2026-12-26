@@ -625,6 +625,16 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/atasan-detail-2.jpg',
     '/images/real/atasan-detail-3.jpg',
   ],
+  'gift-box-eksekutif-javas-lengkap': [
+    '/images/real/real-01.png',
+    '/images/real/javas-detail-1.jpg',
+    '/images/real/javas-detail-2.jpg',
+    '/images/real/javas-detail-3.jpg',
+    '/images/real/javas-detail-4.jpg',
+    '/images/real/javas-detail-5.jpg',
+    '/images/real/javas-detail-6.jpg',
+    '/images/real/javas-detail-7.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
