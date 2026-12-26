@@ -588,7 +588,6 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/wanita-detail-1.jpg',
     '/images/real/wanita-detail-2.jpg',
     '/images/real/wanita-detail-3.jpg',
-    '/images/real/wanita-detail-4.jpg',
   ],
   'souvenir-sertijab-polri': [
     '/images/real/real-05.png',
