@@ -62,10 +62,10 @@ export const productCategories = [
   },
   {
     slug: 'aksesori-pimpinan',
-    href: '/paket/gift-box-eksekutif-hitam-lengkap/',
+    href: '/paket/gift-box-eksekutif-javas-lengkap/',
     number: '05',
     orientation: 'landscape',
-    title: 'Gift Box Eksekutif Hitam Lengkap',
+    title: 'Gift Box Eksekutif Javas Lengkap',
     desc: 'Gift box eksekutif hitam berisi pouch kulit, tumbler botol hitam, diffuser motif kayu, mug, pulpen metal, cardholder, dan pouch kecil dalam hardbox eksklusif.',
     detail:
       'Cendera mata personal bernuansa modern dan berwibawa untuk pejabat utama maupun pimpinan pada momen serah terima jabatan dan pisah sambut.',
@@ -288,7 +288,7 @@ export const hampersPackages = [
     id: '10',
     group: 'kulit-eksekutif',
     category: 'Eksekutif Tech & Bisnis',
-    title: 'Gift Box Eksekutif Hitam Lengkap',
+    title: 'Gift Box Eksekutif Javas Lengkap',
     image: '/images/real/real-01.png',
     imageAlt: 'Gift box eksekutif hitam berisi pouch kulit, tumbler botol, diffuser motif kayu, mug, pulpen, dan cardholder',
     contents: [
@@ -298,7 +298,7 @@ export const hampersPackages = [
       'Cardholder & pouch kecil',
       'Hardbox hitam eksklusif',
     ],
-    waText: 'Halo SertijabKu, saya ingin konsultasi Gift Box Eksekutif Hitam Lengkap.',
+    waText: 'Halo SertijabKu, saya ingin konsultasi Gift Box Eksekutif Javas Lengkap.',
   },
 ];
 

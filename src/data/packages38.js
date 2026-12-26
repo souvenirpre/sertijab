@@ -463,7 +463,7 @@ const rawPackages = [
     status: 'aktif',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
-    title: 'Gift Box Eksekutif Hitam Lengkap',
+    title: 'Gift Box Eksekutif Javas Lengkap',
     sublevel: 'Standar profesional',
     primaryKeyword: 'hampers sertijab',
     keywords: ['hampers sertijab', 'pesan hampers sertijab', 'hampers pisah sambut kantor modern'],
@@ -541,7 +541,7 @@ export const packages38 = rawPackages.map((pkg) => ({
 }));
 
 const ACTIVE_IMAGE_MAP = {
-  'gift-box-eksekutif-hitam-lengkap': '/images/real/real-01.png',
+  'gift-box-eksekutif-javas-lengkap': '/images/real/real-01.png',
   'souvenir-sertijab-dinas-dan-pemerintah-daerah': '/images/real/real-02.png',
   'executive-farewell-gift-perusahaan-multinasional': '/images/real/real-03.png',
   'jam-meja-custom-sertijab': '/images/real/real-04.png',
