@@ -609,6 +609,16 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/exec-detail-2.jpg',
     '/images/real/exec-detail-3.jpg',
   ],
+  'souvenir-sertijab-kampus': [
+    '/images/real/real-12.png',
+    '/images/real/kampus-detail-1.jpg',
+    '/images/real/kampus-detail-2.jpg',
+  ],
+  'merchandise-tamu-undangan-sertijab': [
+    '/images/real/real-11.png',
+    '/images/real/merch-detail-1.jpg',
+    '/images/real/merch-detail-2.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
