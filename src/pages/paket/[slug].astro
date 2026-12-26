@@ -91,6 +91,12 @@ const productSchema = {
           <span class="pkg-eyebrow">{pkg.category}</span>
           <h1 class="pkg-title">{pkg.title}</h1>
           <p class="pkg-desc">{pkg.desc}</p>
+          {pkg.detailDesc && <p class="pkg-desc">{pkg.detailDesc}</p>}
+          {pkg.suitableFor && (
+            <p class="pkg-note">
+              <strong>Cocok untuk:</strong> {pkg.suitableFor}
+            </p>
+          )}
 
           <div class="pkg-contents">
             <h2>Komponen &amp; Isi Paket</h2>
@@ -149,7 +155,7 @@ const productSchema = {
             <dt>Apakah {pkg.title} bisa menggunakan logo instansi?</dt>
             <dd>Ya, logo instansi, nama, gelar, jabatan, dan tanggal acara dapat disesuaikan sebelum tahap cetak/produksi.</dd>
             <dt>Berapa minimal pemesanan dan estimasi produksinya?</dt>
-            <dd>Minimal order 5 pcs dengan harga mulai dari Rp100.000 (menyesuaikan spesifikasi) dan estimasi produksi 7–14 hari kerja.</dd>
+            <dd>Minimal order 5 pcs dengan harga {pkg.priceStart || 'mulai dari Rp100.000'} (menyesuaikan spesifikasi) dan estimasi produksi 7–14 hari kerja.</dd>
             <dt>Bagaimana ketentuan pembayaran dan garansinya?</dt>
             <dd>Pembayaran DP 50% di awal dan pelunasan sebelum pengiriman. Tersedia garansi perbaikan atau penggantian bila kesalahan berasal dari pihak SertijabKu.</dd>
           </dl>

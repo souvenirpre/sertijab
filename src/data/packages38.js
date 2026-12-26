@@ -641,6 +641,74 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/jam-detail-2.jpg',
   ],
 };
+const ACTIVE_DETAIL_MAP = {
+  'gift-box-eksekutif-javas-lengkap': {
+    detailDesc:
+      'Dirancang untuk momen serah terima jabatan pimpinan maupun apresiasi eksekutif yang membutuhkan kesan modern, rapi, dan berkelas. Seluruh item ditata dalam sekat busa presisi di dalam hardbox hitam sehingga siap langsung diserahkan tanpa perlu pengemasan ulang.',
+    suitableFor: 'Direksi, manajer, pejabat perusahaan, serta tamu kehormatan acara pisah sambut.',
+  },
+  'souvenir-sertijab-dinas-dan-pemerintah-daerah': {
+    detailDesc:
+      'Mengutamakan fungsi pakai jangka panjang dengan tampilan formal yang sesuai untuk lingkungan kedinasan. Kemasan kotak krem berpita memberikan kesan santun dan rapi saat prosesi serah terima jabatan maupun purna tugas.',
+    suitableFor: 'Dinas daerah, kementerian, sekretariat daerah, dan panitia sertijab instansi pemerintah.',
+  },
+  'executive-farewell-gift-perusahaan-multinasional': {
+    detailDesc:
+      'Mengedepankan estetika minimalis dan material bernuansa hangat untuk acara perpisahan pimpinan maupun relasi bisnis. Desain logo dan nama dapat diaplikasikan secara halus agar tetap elegan digunakan sehari-hari.',
+    suitableFor: 'Eksekutif perusahaan multinasional, ekspatriat, dan jajaran manajemen senior.',
+  },
+  'jam-meja-custom-sertijab': {
+    detailDesc:
+      'Menghadirkan fungsi penunjuk waktu sekaligus elemen dekorasi meja kerja yang terus terlihat setiap hari. Penambahan logo instansi dan tulisan kenang-kenangan menjadikannya pengingat momen sertijab yang fungsional.',
+    suitableFor: 'Pejabat baru, pimpinan unit kerja, serta cendera mata resmi kantor.',
+  },
+  'souvenir-sertijab-polri': {
+    detailDesc:
+      'Menampilkan kesan tegas dan berwibawa dengan dominasi warna hitam serta sentuhan logo instansi yang presisi. Cocok untuk mendukung kekhidmatan upacara serah terima jabatan di lingkungan kepolisian.',
+    suitableFor: 'Jajaran Polri, panitia sertijab kesatuan, dan tamu undangan kedinasan.',
+  },
+  'gift-set-sertijab-bumn-dan-perbankan': {
+    detailDesc:
+      'Dikemas dalam nuansa biru dongker yang formal dan selaras dengan identitas korporat BUMN maupun perbankan. Setiap komponen dipilih agar langsung bermanfaat untuk aktivitas rapat dan kerja harian.',
+    suitableFor: 'Pejabat BUMN, pimpinan cabang perbankan, dan panitia acara korporat.',
+  },
+  'kado-perpisahan-rekan-kerja-pria': {
+    detailDesc:
+      'Memadukan perlengkapan kerja dan mobilitas harian dalam satu set berwarna gelap yang maskulin dan praktis. Memberikan kesan profesional bagi rekan kerja yang berpindah tugas atau promosi jabatan.',
+    suitableFor: 'Rekan kerja pria, kepala divisi, dan staf yang mendapatkan promosi atau mutasi.',
+  },
+  'souvenir-sertijab-perusahaan-swasta': {
+    detailDesc:
+      'Menawarkan kombinasi perlengkapan kantor yang ringkas, fungsional, dan mudah disesuaikan dengan warna identitas perusahaan. Pilihan tepat untuk kebutuhan acara internal maupun apresiasi mitra bisnis.',
+    suitableFor: 'Perusahaan swasta, HR/GA, dan panitia acara internal perusahaan.',
+  },
+  'plakat-emblem-logam-tni-polri': {
+    detailDesc:
+      'Dirancang khusus sebagai tanda kehormatan dan kenang-kenangan resmi dengan detail emblem logam yang menonjol. Cocok dipajang di ruang kerja atau lemari penghargaan sebagai simbol pengabdian.',
+    suitableFor: 'Kesatuan TNI/Polri, pejabat komando, dan acara pisah sambut militer maupun kepolisian.',
+  },
+  'kado-sertijab-untuk-atasan': {
+    detailDesc:
+      'Menghadirkan nuansa personal dan berwibawa sebagai bentuk penghormatan dari tim kepada pimpinan yang berpindah tugas. Tata letak kotak dan personalisasi nama membuat hadiah terasa lebih bermakna.',
+    suitableFor: 'Atasan langsung, kepala bagian, direktur, dan pimpinan lembaga.',
+  },
+  'merchandise-tamu-undangan-sertijab': {
+    detailDesc:
+      'Solusi cendera mata yang praktis dibagikan dalam jumlah banyak tanpa mengurangi kerapian tampilan. Setiap paket sudah tertata rapi sehingga memudahkan panitia saat registrasi tamu.',
+    suitableFor: 'Tamu undangan sertijab, peserta rapat kerja, dan acara seremonial instansi.',
+  },
+  'souvenir-sertijab-kampus': {
+    detailDesc:
+      'Menyesuaikan kebutuhan serah terima jabatan di lingkungan akademik, mulai dari rektorat hingga organisasi mahasiswa. Tampilannya bersih, modern, dan mendukung aktivitas perkuliahan maupun administrasi.',
+    suitableFor: 'Pimpinan kampus, fakultas, senat mahasiswa, dan organisasi kemahasiswaan.',
+  },
+  'kado-perpisahan-rekan-kerja-wanita': {
+    detailDesc:
+      'Mengusung perpaduan warna yang anggun dan fungsional untuk menemani aktivitas kerja maupun harian. Dikemas rapi dalam hardbox sehingga siap diberikan pada momen perpisahan yang berkesan.',
+    suitableFor: 'Rekan kerja wanita, pimpinan tim, dan staf yang purna tugas atau pindah unit.',
+  },
+};
+
 export const activePackages = packages38
   .map((p) => ({
     ...p,
@@ -648,6 +716,8 @@ export const activePackages = packages38
     gallery: p.slug === 'souvenir-sertijab-perusahaan-swasta' ? ['/images/real/real-08.png', '/images/real/swasta-detail-1.jpg', '/images/real/swasta-detail-2.jpg', '/images/real/swasta-detail-3.jpg', '/images/real/swasta-detail-4.jpg'] : [],
     image: ACTIVE_IMAGE_MAP[p.slug] || p.image,
     gallery: ACTIVE_GALLERY_MAP[p.slug] || null,
+    detailDesc: ACTIVE_DETAIL_MAP[p.slug]?.detailDesc || '',
+    suitableFor: ACTIVE_DETAIL_MAP[p.slug]?.suitableFor || '',
   }))
   .filter((p) => p.status === 'aktif');
 
