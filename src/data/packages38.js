@@ -570,6 +570,19 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/mandiri-detail-3.jpg',
     '/images/real/mandiri-detail-4.jpg',
   ],
+  'plakat-emblem-logam-tni-polri': [
+    '/images/real/real-09.png',
+    '/images/real/emblem-detail-1.jpg',
+    '/images/real/emblem-detail-2.jpg',
+    '/images/real/emblem-detail-3.jpg',
+  ],
+  'souvenir-sertijab-dinas-dan-pemerintah-daerah': [
+    '/images/real/real-02.png',
+    '/images/real/dinas-detail-1.jpg',
+    '/images/real/dinas-detail-2.jpg',
+    '/images/real/dinas-detail-3.jpg',
+    '/images/real/dinas-detail-4.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
