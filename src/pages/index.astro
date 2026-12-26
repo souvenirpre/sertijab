@@ -298,7 +298,7 @@ const faqSchema = {
       <div class="lp-catalog-grid">
         {productCategories.map((cat) => (
           <article class="lp-product-card" data-reveal>
-            <a class="lp-product-card__media" href={`/kategori/#${cat.slug}`}>
+            <a class="lp-product-card__media" href={cat.href || `/kategori/#${cat.slug}`}>
               <img
                 src={cat.image}
                 alt={cat.imageAlt}
@@ -313,10 +313,10 @@ const faqSchema = {
                 <span>{cat.imageLabel}</span>
               </div>
               <h3>
-                <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+                <a href={cat.href || `/kategori/#${cat.slug}`}>{cat.title}</a>
               </h3>
               <p>{cat.desc}</p>
-              <a class="lp-card-link" href={`/kategori/#${cat.slug}`}>
+              <a class="lp-card-link" href={cat.href || `/kategori/#${cat.slug}`}>
                 <span>Detail Produk &amp; Harga</span>
                 <span aria-hidden="true">→</span>
               </a>
@@ -327,7 +327,7 @@ const faqSchema = {
 
       <div class="lp-catalog-foot">
         <p>Tersedia 10 variasi isi hampers siap disesuaikan dengan identitas lembaga.</p>
-        <a class="lp-btn lp-btn--outline-navy" href="/kategori/#isi-hampers">
+        <a class="lp-btn lp-btn--outline-navy" href="/kategori/">
           <span>Lihat Isi Paket Hampers</span>
           <span aria-hidden="true">→</span>
         </a>

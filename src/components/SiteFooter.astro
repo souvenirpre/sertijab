@@ -25,7 +25,7 @@ import { productCategories } from '../data/catalog.js';
       <div class="footer-col">
         <h3>Kategori Produk</h3>
         {productCategories.map((cat) => (
-          <a href={`/kategori/#${cat.slug}`}>{cat.title}</a>
+          <a href={cat.href || `/kategori/#${cat.slug}`}>{cat.title}</a>
         ))}
       </div>
 
@@ -33,7 +33,7 @@ import { productCategories } from '../data/catalog.js';
         <h3>Layanan</h3>
         <div class="footer-service-links">
           <a href="/layanan/">Desain &amp; Personalisasi</a>
-          <a href="/kategori/#isi-hampers">Pilihan Paket Hampers</a>
+          <a href="/kategori/">Pilihan Paket Hampers</a>
           <a href="/portofolio/">Galeri Inspirasi</a>
           <a
             href={waLink('Halo SertijabKu, saya ingin konsultasi kebutuhan souvenir sertijab.')}

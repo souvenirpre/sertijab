@@ -6,6 +6,7 @@
 export const productCategories = [
   {
     slug: 'plakat-eksklusif',
+    href: '/paket/kenang-kenangan-kepala-sekolah-dan-guru/',
     number: '01',
     orientation: 'landscape',
     title: 'Gift Box Tumbler & Mug',
@@ -19,6 +20,7 @@ export const productCategories = [
   },
   {
     slug: 'miniatur-memorabilia',
+    href: '/paket/sertijab-osis-dan-ekstrakurikuler/',
     number: '02',
     orientation: 'landscape',
     title: 'Hampers Kenang-Kenangan Instansi',
@@ -32,6 +34,7 @@ export const productCategories = [
   },
   {
     slug: 'bingkai-souvenir-dinding',
+    href: '/paket/sertijab-organisasi-asosiasi-dan-komunitas/',
     number: '03',
     orientation: 'landscape',
     title: 'Executive Gift Set Hardbox Hitam',
@@ -45,6 +48,7 @@ export const productCategories = [
   },
   {
     slug: 'gift-set-premium',
+    href: '/paket/kenang-kenangan-purna-jabatan/',
     number: '04',
     orientation: 'landscape',
     title: 'Hampers Tas Batik & Hardbox Merah',
@@ -58,6 +62,7 @@ export const productCategories = [
   },
   {
     slug: 'aksesori-pimpinan',
+    href: '/paket/hampers-pisah-sambut-kantor/',
     number: '05',
     orientation: 'landscape',
     title: 'Koleksi Tas Kulit Batik Eksklusif',
@@ -71,6 +76,7 @@ export const productCategories = [
   },
   {
     slug: 'tumbler-merchandise',
+    href: '/paket/souvenir-sertijab-dinas-dan-pemerintah-daerah/',
     number: '06',
     orientation: 'landscape',
     title: 'Paket Handuk Bordir Custom',
