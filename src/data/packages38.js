@@ -64,8 +64,14 @@ const rawPackages = [
     primaryKeyword: 'souvenir sertijab polri',
     keywords: ['souvenir sertijab polri', 'sertijab polri', 'souvenir pisah sambut polri', 'tumbler grafir polri'],
     image: '/images/real/real-05.png',
-    desc: 'Souvenir barang pakai tahan lama tanpa plakat untuk acara pisah sambut di polres, polsek, atau satuan setara dengan satu desain seragam untuk pejabat dan tamu.',
-    contents: ['Jam dinding/meja custom logo', 'Tumbler putih grafir identitas', 'Kemasan gift box hijau-putih', 'Kartu ucapan serah terima jabatan'],
+    priceStart: 'Mulai Rp225.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp225.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp235.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp250.000' },
+    ],
+    desc: 'Gift set formal bernuansa hitam yang terdiri dari tumbler, notebook, dan pulpen custom. Dikemas dalam hardbox eksklusif dan paperbag yang memberikan kesan mewah dengan personalisasi nama dan logo perusahaan.',
+    contents: ['Tumbler Kolosal', 'Notebook', 'Ballpoint Rollos', 'Hardbox + Skat spons', 'Paperbag'],
   },
   {
     id: '05',
