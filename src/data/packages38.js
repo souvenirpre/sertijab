@@ -460,14 +460,14 @@ const rawPackages = [
   },
   {
     id: '34',
-    status: 'draf',
+    status: 'aktif',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
     title: 'Gift Box Eksekutif Hitam Lengkap',
     sublevel: 'Standar profesional',
     primaryKeyword: 'hampers sertijab',
     keywords: ['hampers sertijab', 'pesan hampers sertijab', 'hampers pisah sambut kantor modern'],
-    image: '/images/real/real-06.png',
+    image: '/images/real/real-01.png',
     desc: 'Gift box eksekutif hitam berisi pouch kulit, tumbler botol hitam, diffuser motif kayu, mug, pulpen metal, cardholder, dan pouch kecil dalam hardbox eksklusif.',
     contents: ['Pouch kulit hitam berlogo', 'Tumbler botol hitam & mug senada', 'Diffuser motif kayu & pulpen metal', 'Cardholder, pouch kecil & hardbox hitam'],
   },
@@ -541,7 +541,7 @@ export const packages38 = rawPackages.map((pkg) => ({
 }));
 
 const ACTIVE_IMAGE_MAP = {
-  'hampers-pisah-sambut-kantor': '/images/real/real-01.png',
+  'gift-box-eksekutif-hitam-lengkap': '/images/real/real-01.png',
   'souvenir-sertijab-dinas-dan-pemerintah-daerah': '/images/real/real-02.png',
   'executive-farewell-gift-perusahaan-multinasional': '/images/real/real-03.png',
   'jam-meja-custom-sertijab': '/images/real/real-04.png',
@@ -624,11 +624,6 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/atasan-detail-1.jpg',
     '/images/real/atasan-detail-2.jpg',
     '/images/real/atasan-detail-3.jpg',
-  ],
-  'jam-meja-custom-sertijab': [
-    '/images/real/real-04.png',
-    '/images/real/jam-detail-1.jpg',
-    '/images/real/jam-detail-2.jpg',
   ],
 };
 export const activePackages = packages38

@@ -62,7 +62,7 @@ export const productCategories = [
   },
   {
     slug: 'aksesori-pimpinan',
-    href: '/paket/hampers-pisah-sambut-kantor/',
+    href: '/paket/gift-box-eksekutif-hitam-lengkap/',
     number: '05',
     orientation: 'landscape',
     title: 'Gift Box Eksekutif Hitam Lengkap',
