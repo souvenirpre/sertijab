@@ -381,8 +381,14 @@ const rawPackages = [
     primaryKeyword: 'kado perpisahan untuk rekan kerja pria',
     keywords: ['kado perpisahan untuk rekan kerja pria', 'hadiah perpisahan rekan pria'],
     image: '/images/real/real-11.png',
+    priceStart: 'Mulai Rp325.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp325.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp350.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp375.000' },
+    ],
     desc: 'Perlengkapan mobilitas harian yang praktis dan tahan pakai berupa tas selempang atau organizer kabel berinisial untuk kolega pria.',
-    contents: ['Tumbler stainless hitam berlogo', 'Mug keramik/stainless senada', 'Hardbox hitam eksklusif', 'Kartu ucapan serah terima jabatan'],
+    contents: ['Tumbler Cokka', 'Powerbank Robot', 'TWS Pro', 'Greeting card', 'Hardbox Slide jinjing + Skat spons'],
   },
 
   // Kategori F: Apresiasi
