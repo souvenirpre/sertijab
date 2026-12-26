@@ -114,6 +114,21 @@ const productSchema = {
             <div><span>Garansi &amp; Revisi</span><strong>Revisi pra-cetak · Garansi produksi</strong></div>
           </div>
 
+          {pkg.priceTiers && pkg.priceTiers.length > 0 && (
+            <div class="pkg-tiers">
+              <h2>Harga Berdasarkan Kuantitas</h2>
+              <div class="pkg-tiers__grid">
+                {pkg.priceTiers.map((tier) => (
+                  <div class={`pkg-tier-card ${tier.badge ? 'is-best' : ''}`}>
+                    <span class="pkg-tier-card__qty">{tier.qty}</span>
+                    <strong class="pkg-tier-card__price">{tier.price}</strong>
+                    {tier.badge && <span class="pkg-tier-card__badge">{tier.badge}</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <p class="pkg-note">
             Seluruh komponen, warna kemasan, serta penempatan logo, nama, gelar, dan tanggal acara dapat disesuaikan. Pembayaran DP 50% dan pelunasan sebelum pengiriman (gratis ongkir area sekitar Malang).
           </p>

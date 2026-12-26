@@ -92,8 +92,14 @@ const rawPackages = [
     primaryKeyword: 'gift set sertijab eksklusif',
     keywords: ['gift set sertijab eksklusif', 'pesan gift set sertijab eksklusif', 'souvenir sertijab eksklusif', 'souvenir sertijab bumn', 'corporate gift perbankan'],
     image: '/images/real/real-06.png',
-    desc: 'Set kulit sintetis premium senada untuk pergantian kepala divisi atau pemimpin cabang BUMN, BUMD, dan perbankan dengan rincian nilai per item.',
-    contents: ['Pouch kulit hitam berlogo', 'Tumbler botol hitam & mug senada', 'Diffuser motif kayu & pulpen metal', 'Cardholder, pouch kecil & hardbox hitam'],
+    priceStart: 'Mulai Rp345.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp345.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp375.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp385.000' },
+    ],
+    desc: 'Koleksi lifestyle premium dengan dua tumbler, humidifuser, dan RFID blocker dalam kemasan berkelas.',
+    contents: ['Tumbler Cokka', 'Tumbler Pullu', 'RFID blocker', 'Humidifuser', 'Hardbox top bottom + sekat karton'],
   },
   {
     id: '07',
