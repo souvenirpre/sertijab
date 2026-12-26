@@ -595,7 +595,6 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/polri-detail-1.jpg',
     '/images/real/polri-detail-2.jpg',
     '/images/real/polri-detail-3.jpg',
-    '/images/real/polri-detail-4.jpg',
   ],
   'gift-set-sertijab-bumn-dan-perbankan': [
     '/images/real/real-06.png',
