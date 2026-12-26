@@ -130,8 +130,14 @@ const rawPackages = [
     primaryKeyword: 'vendor souvenir sertijab perusahaan',
     keywords: ['vendor souvenir sertijab perusahaan', 'souvenir sertijab perusahaan', 'souvenir perusahaan', 'souvenir kantor kekinian', 'souvenir kantor unik'],
     image: '/images/real/real-08.png',
+    priceStart: 'Mulai Rp175.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp175.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp185.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp200.000' },
+    ],
     desc: 'Set perlengkapan kerja modern untuk rotasi manajer, kepala cabang, dan pimpinan departemen perusahaan swasta dengan logo kecil minimalis.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Notebook tali A5', 'Ballpoint Rollos + Case', 'Tumbler Cokka', 'Hardbox Top Bottom + Skat Spons'],
   },
   {
     id: '09',
