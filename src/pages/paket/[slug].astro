@@ -3,18 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaSection from '../../components/CtaSection.astro';
 import { site, waLink } from '../../data/site.js';
-import { packages38 } from '../../data/packages38.js';
+import { activePackages } from '../../data/packages38.js';
 
 export function getStaticPaths() {
-  return packages38.map((pkg) => ({
+  return activePackages.map((pkg) => ({
     params: { slug: pkg.slug },
     props: { pkg },
   }));
 }
 
 const { pkg } = Astro.props;
-const sameCategory = packages38.filter((item) => item.group === pkg.group && item.slug !== pkg.slug);
-const others = packages38.filter((item) => item.group !== pkg.group);
+const sameCategory = activePackages.filter((item) => item.group === pkg.group && item.slug !== pkg.slug);
+const others = activePackages.filter((item) => item.group !== pkg.group);
 const related = [...sameCategory, ...others].slice(0, 3);
 
 const productSchema = {
@@ -140,7 +140,7 @@ const productSchema = {
       <div class="pkg-related">
         <div class="pkg-related__head">
           <h2>Paket Terkait Lainnya</h2>
-          <a href="/kategori/">Lihat Semua 38 Paket →</a>
+          <a href="/kategori/">Lihat Semua {activePackages.length} Paket →</a>
         </div>
         <div class="pkg-related__grid">
           {related.map((item) => (

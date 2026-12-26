@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { site, waLink } from '../data/site.js';
 import { institutionSegments } from '../data/catalog.js';
-import { packages38, packageCategories9 } from '../data/packages38.js';
+import { activePackages, packageCategories9 } from '../data/packages38.js';
 import { articles } from '../data/articles.js';
 
 
@@ -17,15 +17,15 @@ const prioritySlugs = [
 ];
 
 const orderedPackages = [
-  ...prioritySlugs.map((slug) => packages38.find((p) => p.slug === slug)).filter(Boolean),
-  ...packages38.filter((p) => !prioritySlugs.includes(p.slug)),
+  ...prioritySlugs.map((slug) => activePackages.find((p) => p.slug === slug)).filter(Boolean),
+  ...activePackages.filter((p) => !prioritySlugs.includes(p.slug)),
 ];
 
-const filters = packageCategories9;
+const filters = packageCategories9.map((f) => ({ ...f, count: f.key === 'all' ? activePackages.length : activePackages.filter((p) => p.group === f.key).length })).filter((f) => f.count > 0);
 ---
 <BaseLayout
   title="Paket Souvenir Serah Terima Jabatan"
-  description={`Jelajahi 38 paket souvenir sertijab dalam 9 kategori: Pemerintah & Keamanan, Perusahaan, Pendidikan & Organisasi, Plakat Menurut Bahan, Kado Personal, Apresiasi, Seni & Budaya, Hampers & Kemasan, dan Pengadaan dari ${site.brand}.`}
+  description={`Jelajahi ${activePackages.length} paket souvenir sertijab dalam ${filters.filter((f) => f.key !== 'all').length} kategori dari ${site.brand}.`}
   image="/images/header-kategori.jpg"
   overlayHeader={true}
 >
@@ -86,7 +86,7 @@ const filters = packageCategories9;
           <div class="kat-sidebar__box">
             <span class="kat-sidebar__title">Daftar 38 Paket</span>
             <nav class="kat-sidebar__nav" aria-label="Daftar paket souvenir">
-              {packages38.map((pkg) => (
+              {activePackages.map((pkg) => (
                 <a class="kat-sidebar__link" href={`/paket/${pkg.slug}/`}>
                   <span class="kat-sidebar__num">{pkg.id}</span>
                   <span>{pkg.title}</span>
@@ -118,7 +118,7 @@ const filters = packageCategories9;
 
           <div class="kat-main__bar">
             <div class="kat-result-meta" id="kat-result-meta">
-              Menampilkan {packages38.length} paket
+              Menampilkan {activePackages.length} paket
             </div>
           </div>
 

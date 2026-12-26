@@ -17,6 +17,7 @@ const rawPackages = [
   // Kategori A: Pemerintah dan Keamanan
   {
     id: '01',
+    status: 'draf',
     group: 'pemerintah-keamanan',
     category: 'A. Pemerintah dan Keamanan',
     title: 'Souvenir Sertijab Dinas dan Pemerintah Daerah',
@@ -29,6 +30,7 @@ const rawPackages = [
   },
   {
     id: '02',
+    status: 'draf',
     group: 'pemerintah-keamanan',
     category: 'A. Pemerintah dan Keamanan',
     title: 'Cinderamata Ramah Gratifikasi Kementerian dan Lembaga',
@@ -41,6 +43,7 @@ const rawPackages = [
   },
   {
     id: '03',
+    status: 'draf',
     group: 'pemerintah-keamanan',
     category: 'A. Pemerintah dan Keamanan',
     title: 'Souvenir Sertijab Kepala Desa dan Kecamatan',
@@ -53,6 +56,7 @@ const rawPackages = [
   },
   {
     id: '04',
+    status: 'draf',
     group: 'pemerintah-keamanan',
     category: 'A. Pemerintah dan Keamanan',
     title: 'Souvenir Sertijab Polri',
@@ -65,6 +69,7 @@ const rawPackages = [
   },
   {
     id: '05',
+    status: 'draf',
     group: 'pemerintah-keamanan',
     category: 'A. Pemerintah dan Keamanan',
     title: 'Plakat Emblem Logam TNI/Polri',
@@ -79,6 +84,7 @@ const rawPackages = [
   // Kategori B: Perusahaan
   {
     id: '06',
+    status: 'draf',
     group: 'perusahaan',
     category: 'B. Perusahaan',
     title: 'Gift Set Sertijab BUMN dan Perbankan',
@@ -91,6 +97,7 @@ const rawPackages = [
   },
   {
     id: '07',
+    status: 'draf',
     group: 'perusahaan',
     category: 'B. Perusahaan',
     title: 'Executive Farewell Gift Perusahaan Multinasional',
@@ -103,6 +110,7 @@ const rawPackages = [
   },
   {
     id: '08',
+    status: 'draf',
     group: 'perusahaan',
     category: 'B. Perusahaan',
     title: 'Souvenir Sertijab Perusahaan Swasta',
@@ -115,6 +123,7 @@ const rawPackages = [
   },
   {
     id: '09',
+    status: 'draf',
     group: 'perusahaan',
     category: 'B. Perusahaan',
     title: 'Merchandise Tamu Undangan Sertijab',
@@ -129,6 +138,7 @@ const rawPackages = [
   // Kategori C: Pendidikan dan Organisasi
   {
     id: '10',
+    status: 'draf',
     group: 'pendidikan-organisasi',
     category: 'C. Pendidikan dan Organisasi',
     title: 'Souvenir Sertijab Kampus',
@@ -141,6 +151,7 @@ const rawPackages = [
   },
   {
     id: '11',
+    status: 'draf',
     group: 'pendidikan-organisasi',
     category: 'C. Pendidikan dan Organisasi',
     title: 'Kenang-kenangan Kepala Sekolah dan Guru',
@@ -153,6 +164,7 @@ const rawPackages = [
   },
   {
     id: '12',
+    status: 'draf',
     group: 'pendidikan-organisasi',
     category: 'C. Pendidikan dan Organisasi',
     title: 'Sertijab OSIS dan Ekstrakurikuler',
@@ -165,6 +177,7 @@ const rawPackages = [
   },
   {
     id: '13',
+    status: 'draf',
     group: 'pendidikan-organisasi',
     category: 'C. Pendidikan dan Organisasi',
     title: 'Sertijab Organisasi, Asosiasi, dan Komunitas',
@@ -179,6 +192,7 @@ const rawPackages = [
   // Kategori D: Plakat Menurut Bahan
   {
     id: '14',
+    status: 'draf',
     group: 'plakat-bahan',
     category: 'D. Plakat Menurut Bahan',
     title: 'Plakat Akrilik Sertijab',
@@ -191,6 +205,7 @@ const rawPackages = [
   },
   {
     id: '15',
+    status: 'draf',
     group: 'plakat-bahan',
     category: 'D. Plakat Menurut Bahan',
     title: 'Plakat Kayu Sertijab',
@@ -203,6 +218,7 @@ const rawPackages = [
   },
   {
     id: '16',
+    status: 'draf',
     group: 'plakat-bahan',
     category: 'D. Plakat Menurut Bahan',
     title: 'Plakat Kristal dan Kaca Sertijab',
@@ -215,6 +231,7 @@ const rawPackages = [
   },
   {
     id: '17',
+    status: 'draf',
     group: 'plakat-bahan',
     category: 'D. Plakat Menurut Bahan',
     title: 'Plakat Resin Relief Sertijab',
@@ -227,6 +244,7 @@ const rawPackages = [
   },
   {
     id: '18',
+    status: 'draf',
     group: 'plakat-bahan',
     category: 'D. Plakat Menurut Bahan',
     title: 'Plakat Bentuk Custom Sertijab',
@@ -241,6 +259,7 @@ const rawPackages = [
   // Kategori E: Kado Personal
   {
     id: '19',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Kado Sertijab untuk Atasan',
@@ -253,6 +272,7 @@ const rawPackages = [
   },
   {
     id: '20',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Papan Nama Meja Pejabat Baru',
@@ -265,6 +285,7 @@ const rawPackages = [
   },
   {
     id: '21',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Pulpen Grafir Sertijab',
@@ -277,6 +298,7 @@ const rawPackages = [
   },
   {
     id: '22',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Jam Meja Custom Sertijab',
@@ -289,6 +311,7 @@ const rawPackages = [
   },
   {
     id: '23',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Souvenir Alih Tugas untuk Rekan Kerja',
@@ -301,6 +324,7 @@ const rawPackages = [
   },
   {
     id: '24',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Kado Perpisahan Rekan Kerja Wanita',
@@ -313,6 +337,7 @@ const rawPackages = [
   },
   {
     id: '25',
+    status: 'draf',
     group: 'kado-personal',
     category: 'E. Kado Personal',
     title: 'Kado Perpisahan Rekan Kerja Pria',
@@ -327,6 +352,7 @@ const rawPackages = [
   // Kategori F: Apresiasi
   {
     id: '26',
+    status: 'draf',
     group: 'apresiasi',
     category: 'F. Apresiasi',
     title: 'Plakat Penghargaan Jasa Pejabat',
@@ -339,6 +365,7 @@ const rawPackages = [
   },
   {
     id: '27',
+    status: 'draf',
     group: 'apresiasi',
     category: 'F. Apresiasi',
     title: 'Plakat Terima Kasih untuk Mitra',
@@ -351,6 +378,7 @@ const rawPackages = [
   },
   {
     id: '28',
+    status: 'draf',
     group: 'apresiasi',
     category: 'F. Apresiasi',
     title: 'Kenang-kenangan Purna Jabatan',
@@ -365,6 +393,7 @@ const rawPackages = [
   // Kategori G: Seni dan Budaya
   {
     id: '29',
+    status: 'draf',
     group: 'seni-budaya',
     category: 'G. Seni dan Budaya',
     title: 'Cinderamata Wayang Kulit Sertijab',
@@ -377,6 +406,7 @@ const rawPackages = [
   },
   {
     id: '30',
+    status: 'draf',
     group: 'seni-budaya',
     category: 'G. Seni dan Budaya',
     title: 'Miniatur Custom Sertijab',
@@ -389,6 +419,7 @@ const rawPackages = [
   },
   {
     id: '31',
+    status: 'draf',
     group: 'seni-budaya',
     category: 'G. Seni dan Budaya',
     title: 'Karikatur Sertijab',
@@ -401,6 +432,7 @@ const rawPackages = [
   },
   {
     id: '32',
+    status: 'draf',
     group: 'seni-budaya',
     category: 'G. Seni dan Budaya',
     title: 'Lukisan Wajah Pejabat',
@@ -415,6 +447,7 @@ const rawPackages = [
   // Kategori H: Hampers dan Kemasan
   {
     id: '33',
+    status: 'draf',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
     title: 'Set Souvenir Hardbox Siap Serah',
@@ -427,6 +460,7 @@ const rawPackages = [
   },
   {
     id: '34',
+    status: 'draf',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
     title: 'Hampers Pisah Sambut Kantor',
@@ -439,6 +473,7 @@ const rawPackages = [
   },
   {
     id: '35',
+    status: 'draf',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
     title: 'Kotak Hardbox Magnet Custom Logo',
@@ -451,6 +486,7 @@ const rawPackages = [
   },
   {
     id: '36',
+    status: 'draf',
     group: 'hampers-kemasan',
     category: 'H. Hampers dan Kemasan',
     title: 'Box Beludru untuk Penyerahan Plakat',
@@ -465,6 +501,7 @@ const rawPackages = [
   // Kategori I: Pengadaan
   {
     id: '37',
+    status: 'draf',
     group: 'pengadaan',
     category: 'I. Pengadaan',
     title: 'Pengadaan Seragam Multi-Unit',
@@ -477,6 +514,7 @@ const rawPackages = [
   },
   {
     id: '38',
+    status: 'draf',
     group: 'pengadaan',
     category: 'I. Pengadaan',
     title: 'Pemesanan Plakat dan Souvenir per Kota',
@@ -501,3 +539,43 @@ export const packages38 = rawPackages.map((pkg) => ({
   imageAlt: `Inspirasi ${pkg.title} — ${pkg.category} (${pkg.primaryKeyword})`,
   waText: `Halo SertijabKu, saya ingin konsultasi Paket ${pkg.id}: ${pkg.title}.`,
 }));
+
+const ACTIVE_IMAGE_MAP = {
+  'hampers-pisah-sambut-kantor': '/images/real/real-01.png',
+  'souvenir-sertijab-dinas-dan-pemerintah-daerah': '/images/real/real-02.png',
+  'executive-farewell-gift-perusahaan-multinasional': '/images/real/real-03.png',
+  'jam-meja-custom-sertijab': '/images/real/real-04.png',
+  'souvenir-sertijab-polri': '/images/real/real-05.png',
+  'gift-set-sertijab-bumn-dan-perbankan': '/images/real/real-06.png',
+  'kado-perpisahan-rekan-kerja-pria': '/images/real/real-07.png',
+  'souvenir-sertijab-perusahaan-swasta': '/images/real/real-08.png',
+  'plakat-emblem-logam-tni-polri': '/images/real/real-09.png',
+  'kado-sertijab-untuk-atasan': '/images/real/real-10.png',
+  'merchandise-tamu-undangan-sertijab': '/images/real/real-11.png',
+  'souvenir-sertijab-kampus': '/images/real/real-12.png',
+  'kado-perpisahan-rekan-kerja-wanita': '/images/real/real-14.png',
+};
+export const activePackages = packages38
+  .map((p) => ({
+    ...p,
+    status: ACTIVE_IMAGE_MAP[p.slug] ? 'aktif' : 'draf',
+    image: ACTIVE_IMAGE_MAP[p.slug] || p.image,
+  }))
+  .filter((p) => p.status === 'aktif');
+
+// Validasi build: pastikan tidak ada foto atau nama ganda pada paket aktif
+const seenImages = new Set();
+const seenTitles = new Set();
+for (const pkg of activePackages) {
+  if (!pkg.image || !pkg.title || !pkg.contents?.length) {
+    throw new Error(`Paket aktif tidak lengkap: ${pkg.slug}`);
+  }
+  if (seenImages.has(pkg.image)) {
+    throw new Error(`Foto ganda pada paket aktif: ${pkg.image} (${pkg.slug})`);
+  }
+  if (seenTitles.has(pkg.title)) {
+    throw new Error(`Nama ganda pada paket aktif: ${pkg.title} (${pkg.slug})`);
+  }
+  seenImages.add(pkg.image);
+  seenTitles.add(pkg.title);
+}
