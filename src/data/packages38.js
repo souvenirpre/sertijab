@@ -603,6 +603,12 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/bumn-detail-4.jpg',
     '/images/real/bumn-detail-5.jpg',
   ],
+  'executive-farewell-gift-perusahaan-multinasional': [
+    '/images/real/real-03.png',
+    '/images/real/exec-detail-1.jpg',
+    '/images/real/exec-detail-2.jpg',
+    '/images/real/exec-detail-3.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
