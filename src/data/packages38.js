@@ -368,8 +368,14 @@ const rawPackages = [
     primaryKeyword: 'kado perpisahan untuk rekan kerja wanita',
     keywords: ['kado perpisahan untuk rekan kerja wanita', 'hadiah perpisahan rekan wanita'],
     image: '/images/real/real-10.png',
+    priceStart: 'Mulai Rp250.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp250.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp275.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp299.999' },
+    ],
     desc: 'Barang bawaan harian bernuansa lembut dan sopan dengan bordir inisial penerima untuk kolega wanita yang berpindah tugas.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Handbag', 'Hardbox Top Bottom'],
   },
   {
     id: '25',
