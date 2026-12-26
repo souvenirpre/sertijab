@@ -619,6 +619,12 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/merch-detail-1.jpg',
     '/images/real/merch-detail-2.jpg',
   ],
+  'kado-sertijab-untuk-atasan': [
+    '/images/real/real-10.png',
+    '/images/real/atasan-detail-1.jpg',
+    '/images/real/atasan-detail-2.jpg',
+    '/images/real/atasan-detail-3.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
