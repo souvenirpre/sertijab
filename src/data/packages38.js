@@ -559,6 +559,7 @@ export const activePackages = packages38
   .map((p) => ({
     ...p,
     status: ACTIVE_IMAGE_MAP[p.slug] ? 'aktif' : 'draf',
+    gallery: p.slug === 'souvenir-sertijab-perusahaan-swasta' ? ['/images/real/real-08.png', '/images/real/swasta-detail-1.jpg', '/images/real/swasta-detail-2.jpg', '/images/real/swasta-detail-3.jpg', '/images/real/swasta-detail-4.jpg'] : [],
     image: ACTIVE_IMAGE_MAP[p.slug] || p.image,
   }))
   .filter((p) => p.status === 'aktif');
