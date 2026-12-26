@@ -563,6 +563,13 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/inaca-detail-3.jpg',
     '/images/real/inaca-detail-4.jpg',
   ],
+  'kado-perpisahan-rekan-kerja-pria': [
+    '/images/real/real-07.png',
+    '/images/real/mandiri-detail-1.jpg',
+    '/images/real/mandiri-detail-2.jpg',
+    '/images/real/mandiri-detail-3.jpg',
+    '/images/real/mandiri-detail-4.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
