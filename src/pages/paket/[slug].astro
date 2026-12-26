@@ -57,15 +57,34 @@ const productSchema = {
       />
 
       <div class="pkg-grid">
-        <div class="pkg-media">
-          <img
-            src={pkg.image}
-            alt={pkg.imageAlt}
-            width="1152"
-            height="864"
-            loading="eager"
-          />
-          <span class="pkg-tag">Paket {pkg.id} · {pkg.sublevel}</span>
+        <div class="pkg-media-col">
+          <div class="pkg-media">
+            <img
+              id="pkg-main-img"
+              src={pkg.image}
+              alt={pkg.imageAlt}
+              width="1152"
+              height="864"
+              loading="eager"
+            />
+            <span class="pkg-tag">Paket {pkg.id} · {pkg.sublevel}</span>
+          </div>
+
+          {pkg.gallery && pkg.gallery.length > 1 && (
+            <div class="pkg-thumbs" role="group" aria-label="Galeri foto detail produk">
+              {pkg.gallery.map((gImg, gIdx) => (
+                <button
+                  type="button"
+                  class="pkg-thumb"
+                  data-thumb-src={gImg}
+                  aria-pressed={gIdx === 0 ? 'true' : 'false'}
+                  aria-label={`Lihat foto ${gIdx + 1} ${pkg.title}`}
+                >
+                  <img src={gImg} alt={`${pkg.title} — detail ${gIdx + 1}`} width="160" height="160" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div class="pkg-info">
@@ -467,6 +486,39 @@ const productSchema = {
     }
   }
 
+  .pkg-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .pkg-thumb {
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .pkg-thumb:hover {
+    border-color: var(--gold);
+  }
+
+  .pkg-thumb[aria-pressed='true'] {
+    border-color: var(--navy);
+  }
+
+  .pkg-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .pkg-specs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -499,7 +551,40 @@ const productSchema = {
   }
 
   @media (max-width: 520px) {
-    .pkg-specs {
+    .pkg-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .pkg-thumb {
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .pkg-thumb:hover {
+    border-color: var(--gold);
+  }
+
+  .pkg-thumb[aria-pressed='true'] {
+    border-color: var(--navy);
+  }
+
+  .pkg-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pkg-specs {
       grid-template-columns: 1fr;
     }
   }
@@ -577,6 +662,19 @@ const productSchema = {
 </style>
 
 <script>
+  const mainImg = document.getElementById('pkg-main-img');
+  const thumbBtns = document.querySelectorAll('.pkg-thumb');
+  if (mainImg instanceof HTMLImageElement && thumbBtns.length) {
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-thumb-src');
+        if (!src) return;
+        mainImg.src = src;
+        thumbBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  }
+
   const shareBtn = document.getElementById('share-pkg-btn');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {

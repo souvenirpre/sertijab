@@ -555,12 +555,22 @@ const ACTIVE_IMAGE_MAP = {
   'souvenir-sertijab-kampus': '/images/real/real-12.png',
   'kado-perpisahan-rekan-kerja-wanita': '/images/real/real-14.png',
 };
+const ACTIVE_GALLERY_MAP = {
+  'souvenir-sertijab-perusahaan-swasta': [
+    '/images/real/real-08.png',
+    '/images/real/inaca-detail-1.jpg',
+    '/images/real/inaca-detail-2.jpg',
+    '/images/real/inaca-detail-3.jpg',
+    '/images/real/inaca-detail-4.jpg',
+  ],
+};
 export const activePackages = packages38
   .map((p) => ({
     ...p,
     status: ACTIVE_IMAGE_MAP[p.slug] ? 'aktif' : 'draf',
     gallery: p.slug === 'souvenir-sertijab-perusahaan-swasta' ? ['/images/real/real-08.png', '/images/real/swasta-detail-1.jpg', '/images/real/swasta-detail-2.jpg', '/images/real/swasta-detail-3.jpg', '/images/real/swasta-detail-4.jpg'] : [],
     image: ACTIVE_IMAGE_MAP[p.slug] || p.image,
+    gallery: ACTIVE_GALLERY_MAP[p.slug] || null,
   }))
   .filter((p) => p.status === 'aktif');
 
