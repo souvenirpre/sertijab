@@ -25,8 +25,14 @@ const rawPackages = [
     primaryKeyword: 'souvenir sertijab',
     keywords: ['souvenir sertijab', 'souvenir serah terima jabatan', 'souvenir untuk sertijab', 'cinderamata sertijab', 'pesan souvenir sertijab', 'jual souvenir sertijab', 'paket souvenir sertijab', 'souvenir sertijab custom', 'hadiah serah terima jabatan berkesan'],
     image: '/images/real/real-02.png',
+    priceStart: 'Mulai Rp220.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp220.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp235.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp250.000' },
+    ],
     desc: 'Set souvenir berpasangan untuk pejabat lama dan pejabat baru di dinas, badan, atau sekretariat daerah dengan rincian siap dilampirkan ke administrasi pengadaan.',
-    contents: ['Tas tangan kulit kombinasi batik', 'Kemasan hardbox merah eksklusif', 'Plat atau emboss logo instansi', 'Kartu ucapan kenang-kenangan custom'],
+    contents: ['2 Pcs Handuk Custom', 'Hardbox Top Bottom + Pita', 'Paperbag tali pita'],
   },
   {
     id: '02',
@@ -149,8 +155,14 @@ const rawPackages = [
     primaryKeyword: 'merchandise sertijab custom',
     keywords: ['merchandise sertijab custom', 'vendor merchandise sertijab', 'souvenir tamu undangan sertijab'],
     image: '/images/real/real-09.png',
+    priceStart: 'Mulai Rp285.000',
+    priceTiers: [
+      { qty: 'Qty 200 pcs', price: 'Rp285.000', badge: 'Harga terbaik' },
+      { qty: 'Qty 100 pcs', price: 'Rp290.000' },
+      { qty: 'Qty 50 pcs', price: 'Rp300.000' },
+    ],
     desc: 'Buah tangan seragam dan layak pakai bagi tamu undangan acara sertijab tanpa nama pribadi penerima sehingga produksi cepat dan biaya terkendali.',
-    contents: ['Paket souvenir custom pilihan', 'Grafir atau cetak logo instansi', 'Kemasan hardbox eksklusif', 'Kartu ucapan resmi sertijab'],
+    contents: ['Mug Custom', 'Tumbler Kuroi', 'Hardbox Top Bottom + Skat spons'],
   },
 
   // Kategori C: Pendidikan dan Organisasi
