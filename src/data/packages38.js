@@ -583,6 +583,13 @@ const ACTIVE_GALLERY_MAP = {
     '/images/real/dinas-detail-3.jpg',
     '/images/real/dinas-detail-4.jpg',
   ],
+  'kado-perpisahan-rekan-kerja-wanita': [
+    '/images/real/real-14.png',
+    '/images/real/wanita-detail-1.jpg',
+    '/images/real/wanita-detail-2.jpg',
+    '/images/real/wanita-detail-3.jpg',
+    '/images/real/wanita-detail-4.jpg',
+  ],
 };
 export const activePackages = packages38
   .map((p) => ({
