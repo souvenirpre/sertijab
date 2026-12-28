@@ -32,54 +32,63 @@ const articleSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   </Fragment>
 
-  <article class="section section--white">
+  <article class="section section--white news-article">
     <div class="container">
-      <div class="article-wrap">
-        <Breadcrumb
-          items={[
-            { label: 'Beranda', href: '/' },
-            { label: 'Artikel', href: '/artikel/' },
-            { label: title },
-          ]}
-        />
+      <Breadcrumb
+        items={[
+          { label: 'Beranda', href: '/' },
+          { label: 'Artikel', href: '/artikel/' },
+          { label: title },
+        ]}
+      />
 
-        <header class="article-header">
-          <span class="kicker">{tag}</span>
-          <h1>{title}</h1>
-          <div class="article-header__meta">
-            <span>{site.brand}</span>
-            <span>{date}</span>
-            <span>{readTime}</span>
+      <div class="news-layout">
+        <div class="news-main">
+          <header class="news-header">
+            <span class="news-badge">{tag}</span>
+            <h1 class="news-title">{title}</h1>
+            <p class="news-lead">{description}</p>
+            <div class="news-byline">
+              <span>Oleh <a href="/penulis/">Mochammad Evan Pratama</a></span>
+              <span aria-hidden="true">•</span>
+              <time>{date}</time>
+              {readTime && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>{readTime}</span>
+                </>
+              )}
+            </div>
+          </header>
+
+          {image && (
+            <figure class="news-figure">
+              <img src={image} alt={imageAlt} width="960" height="552" />
+              {imageAlt && <figcaption>{imageAlt}</figcaption>}
+            </figure>
+          )}
+
+          <div class="prose news-prose">
+            <slot />
           </div>
-        </header>
-
-        {image && (
-          <div class="article-hero-img">
-            <img src={image} alt={imageAlt} width="960" height="552" />
-          </div>
-        )}
-
-        <div class="prose">
-          <slot />
         </div>
 
-        <aside class="article-related">
-          <span class="kicker" style="margin-bottom: 14px;">Bacaan lainnya</span>
-          <div class="journal-stack">
-            {related.map((post) => (
-              <div class="journal-entry">
-                <div class="journal-meta">
-                  <span>{post.tag}</span>
-                  <span>{post.date}</span>
-                </div>
-                <h3>
-                  <a href={post.href}>{post.title}</a>
-                </h3>
-                <a class="text-cta" href={post.href}>
-                  Baca artikel <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            ))}
+        <aside class="news-sidebar" aria-label="Artikel terkait">
+          <div class="news-sidebar__box">
+            <h2 class="news-sidebar__heading">Bacaan Lainnya</h2>
+            <div class="news-sidebar__list">
+              {related.map((post) => (
+                <article class="news-sidebar__item">
+                  <div class="news-sidebar__meta">
+                    <span>{post.tag}</span>
+                    <span>{post.date}</span>
+                  </div>
+                  <h3>
+                    <a href={post.href}>{post.title}</a>
+                  </h3>
+                </article>
+              ))}
+            </div>
           </div>
         </aside>
       </div>
@@ -88,3 +97,165 @@ const articleSchema = {
 
   <CtaSection />
 </BaseLayout>
+
+<style>
+  .news-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .news-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    margin-bottom: 24px;
+  }
+
+  .news-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy, #172b3a);
+    background: var(--ivory, #f5f2eb);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .news-title {
+    font-family: var(--font-serif, 'Playfair Display', serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+    margin: 0 0 12px;
+    color: var(--ink, #111827);
+  }
+
+  .news-lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--muted, #4b5563);
+    margin: 0 0 16px;
+  }
+
+  .news-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--muted, #6b7280);
+  }
+
+  .news-byline a {
+    color: var(--navy, #172b3a);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .news-byline a:hover {
+    text-decoration: underline;
+  }
+
+  .news-figure {
+    margin: 0 0 28px;
+  }
+
+  .news-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    object-fit: cover;
+  }
+
+  .news-figure figcaption {
+    margin-top: 8px;
+    font-size: 0.825rem;
+    color: var(--muted, #6b7280);
+    line-height: 1.45;
+  }
+
+  .news-prose {
+    max-width: none;
+    font-size: 1.03rem;
+    line-height: 1.8;
+  }
+
+  .news-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+
+  .news-sidebar__box {
+    background: var(--ivory, #f8f6f1);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .news-sidebar__heading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy, #172b3a);
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--navy, #172b3a);
+  }
+
+  .news-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .news-sidebar__item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+  }
+
+  .news-sidebar__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .news-sidebar__meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--muted, #6b7280);
+    margin-bottom: 4px;
+  }
+
+  .news-sidebar__item h3 {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .news-sidebar__item a {
+    color: var(--ink, #111827);
+    text-decoration: none;
+  }
+
+  .news-sidebar__item a:hover {
+    color: var(--navy, #172b3a);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .news-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .news-sidebar {
+      position: static;
+    }
+  }
+</style>
