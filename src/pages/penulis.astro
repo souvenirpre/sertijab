@@ -7,7 +7,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Mochammad Evan Pratama',
-  jobTitle: 'Penulis Artikel & Pembuat Web',
+  jobTitle: 'Editorial & Web Contributor',
   url: `${site.domain}/penulis/`,
   worksFor: {
     '@type': 'Organization',
@@ -17,8 +17,8 @@ const personSchema = {
 };
 ---
 <BaseLayout
-  title="Penulis & Pembuat Web — Mochammad Evan Pratama"
-  description="Profil Mochammad Evan Pratama, penulis artikel panduan dan pembuat website resmi SertijabKu."
+  title="Penulis — Mochammad Evan Pratama"
+  description="Profil Mochammad Evan Pratama, kontributor editorial dan pengembang platform digital SertijabKu."
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 
@@ -27,9 +27,9 @@ const personSchema = {
       { label: 'Beranda', href: '/' },
       { label: 'Penulis' },
     ]}
-    kicker="Profil Penulis & Pengembang"
+    kicker="Editorial"
     title="Mochammad Evan Pratama"
-    description="Penulis artikel panduan dan pembuat website resmi SertijabKu."
+    description="Kontributor editorial dan pengembang platform digital SertijabKu."
     image="/images/header-tentang.jpg"
     imageAlt="Ruang kerja editorial dan penyusunan konten SertijabKu"
   />
@@ -37,13 +37,13 @@ const personSchema = {
   <section class="section section--white">
     <div class="container">
       <div class="editorial-prose">
-        <span class="kicker" style="margin-bottom: 12px;">Tentang Penulis</span>
-        <h2 class="h2-editorial">Penulis Artikel &amp; Pembuat Web</h2>
+        <span class="kicker" style="margin-bottom: 12px;">Profil Penulis</span>
+        <h2 class="h2-editorial">Mochammad Evan Pratama</h2>
         <p>
-          <strong>Mochammad Evan Pratama</strong> adalah penulis artikel dan pembuat website <strong>{site.brand}</strong>. Seluruh panduan pemilihan souvenir, artikel edukasi pengadaan, serta struktur teknis website ini disusun agar mudah dipahami oleh panitia, sekretariat instansi, maupun pihak perusahaan.
+          <strong>Mochammad Evan Pratama</strong> bertanggung jawab atas penyusunan artikel panduan serta pengelolaan platform digital <strong>{site.brand}</strong>. Setiap tulisan disusun secara ringkas dan terstruktur agar membantu panitia, sekretariat instansi, maupun perusahaan dalam merencanakan kebutuhan cendera mata serah terima jabatan.
         </p>
         <p>
-          Fokus utama penulisan dan pengembangan web ini adalah menghadirkan informasi yang jelas, transparan, dan relevan terkait kebutuhan cendera mata serah terima jabatan (sertijab), mulai dari plakat eksklusif, miniatur, hingga paket hampers pimpinan.
+          Topik yang dibahas mencakup kurasi produk sesuai protokol lembaga, pemilihan material, standar personalisasi identitas visual, hingga alur persiapan pengadaan yang efisien.
         </p>
       </div>
     </div>
