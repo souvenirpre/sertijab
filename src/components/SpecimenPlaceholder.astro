@@ -1,0 +1,12 @@
+---
+const {
+  code = '—',
+  title = 'Foto Produk Segera Hadir',
+  note = 'Slot foto produk asli · mudah diganti di src/data/catalog.js',
+} = Astro.props;
+---
+<div class="placeholder-plate" role="img" aria-label={`Placeholder foto produk: ${title}`}>
+  <span class="placeholder-plate__code">{code}</span>
+  <span class="placeholder-plate__title">{title}</span>
+  <span class="placeholder-plate__note">{note}</span>
+</div>
