@@ -107,12 +107,12 @@ const articleSchema = {
 
 <style>
   .news-article {
-    padding-top: 32px;
+    padding-top: 140px;
   }
 
   .news-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 340px;
     gap: 48px;
     align-items: start;
     margin-top: 20px;
@@ -260,10 +260,11 @@ const articleSchema = {
 
   .news-sidebar__meta {
     display: flex;
-    gap: 10px;
-    font-size: 0.75rem;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 0.72rem;
     color: var(--muted, #6b7280);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .news-sidebar__item h3 {
