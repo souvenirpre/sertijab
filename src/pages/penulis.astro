@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Mochammad Evan Pratama',
+  jobTitle: 'Penulis Artikel & Pembuat Web',
+  url: `${site.domain}/penulis/`,
+  worksFor: {
+    '@type': 'Organization',
+    name: site.brand,
+    url: site.domain,
+  },
+};
+---
+<BaseLayout
+  title="Penulis & Pembuat Web — Mochammad Evan Pratama"
+  description="Profil Mochammad Evan Pratama, penulis artikel panduan dan pembuat website resmi SertijabKu."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
+
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Penulis' },
+    ]}
+    kicker="Profil Penulis & Pengembang"
+    title="Mochammad Evan Pratama"
+    description="Penulis artikel panduan dan pembuat website resmi SertijabKu."
+    image="/images/header-tentang.jpg"
+    imageAlt="Ruang kerja editorial dan penyusunan konten SertijabKu"
+  />
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="editorial-prose">
+        <span class="kicker" style="margin-bottom: 12px;">Tentang Penulis</span>
+        <h2 class="h2-editorial">Penulis Artikel &amp; Pembuat Web</h2>
+        <p>
+          <strong>Mochammad Evan Pratama</strong> adalah penulis artikel dan pembuat website <strong>{site.brand}</strong>. Seluruh panduan pemilihan souvenir, artikel edukasi pengadaan, serta struktur teknis website ini disusun agar mudah dipahami oleh panitia, sekretariat instansi, maupun pihak perusahaan.
+        </p>
+        <p>
+          Fokus utama penulisan dan pengembangan web ini adalah menghadirkan informasi yang jelas, transparan, dan relevan terkait kebutuhan cendera mata serah terima jabatan (sertijab), mulai dari plakat eksklusif, miniatur, hingga paket hampers pimpinan.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -16,8 +16,9 @@ const articleSchema = {
   description,
   image: `${site.domain}${image}`,
   author: {
-    '@type': 'Organization',
-    name: site.brand,
+    '@type': 'Person',
+    name: 'Mochammad Evan Pratama',
+    url: `${site.domain}/penulis/`,
   },
   publisher: {
     '@type': 'Organization',

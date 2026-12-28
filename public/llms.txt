@@ -18,6 +18,7 @@
 - `/portofolio/` — Galeri inspirasi desain dan komposisi material (berlabel Inspirasi Desain).
 - `/tentang/` — Filosofi brand, segmen penerima (pemerintahan, TNI/Polri, BUMN/BUMD, perusahaan swasta, organisasi & pendidikan), dan komitmen informasi.
 - `/artikel/` — Jurnal panduan pemilihan, persiapan pengadaan, rekomendasi souvenir pejabat, dan inspirasi plakat/memorabilia custom.
+- `/penulis/` — Profil penulis artikel dan pembuat web (Mochammad Evan Pratama).
 - `/kontak/` — Informasi kontak resmi dan formulir brief yang menyusun pesan WhatsApp.
 
 ## Catatan Akurasi

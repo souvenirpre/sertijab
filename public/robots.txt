@@ -2,7 +2,7 @@
 # robots.txt — SertijabKu
 # Souvenir, Merchandise & Memorabilia Serah Terima Jabatan
 # Tujuan: memaksimalkan indeksasi Google Search, AI Overviews, SEO, AEO & GEO
-# Ganti https://www.domain-anda.com dengan domain produksi resmi sebelum tayang.
+# Domain produksi resmi: https://www.souvenirsertijab.web.id/
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -124,5 +124,5 @@ Allow: /
 # ------------------------------------------------------------------------------
 # 6. Peta Situs & Ringkasan LLM (ganti domain saat publikasi)
 # ------------------------------------------------------------------------------
-Sitemap: https://www.domain-anda.com/sitemap-index.xml
-# Panduan ringkas untuk AI/LLM tersedia di: https://www.domain-anda.com/llms.txt
+Sitemap: https://www.souvenirsertijab.web.id/sitemap-index.xml
+# Panduan ringkas untuk AI/LLM tersedia di: https://www.souvenirsertijab.web.id/llms.txt

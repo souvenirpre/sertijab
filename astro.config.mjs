@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.domain-anda.com',
+  site: 'https://www.souvenirsertijab.web.id',
   trailingSlash: 'always',
   integrations: [sitemap()],
   build: { format: 'directory' }

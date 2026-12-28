@@ -6,7 +6,7 @@ export const site = {
   category: 'Souvenir dan Merchandise Serah Terima Jabatan',
   positioning: 'Premium Souvenir & Memorabilia for Special Moments',
   tagline: 'Mengabadikan Momen, Menghargai Pengabdian.',
-  domain: 'https://sertijab-gamma.vercel.app',
+  domain: 'https://www.souvenirsertijab.web.id',
   whatsapp: '6282131087971',
   phoneDisplay: '0821-3108-7971',
   phoneE164: '+6282131087971',

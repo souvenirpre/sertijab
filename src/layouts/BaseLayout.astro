@@ -58,6 +58,19 @@ const orgSchema = {
   },
   sameAs: [site.mapsUrl, ...(site.instagram ? [site.instagram] : [])],
 };
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.brand,
+  url: site.domain,
+  inLanguage: 'id-ID',
+  publisher: {
+    '@type': 'Organization',
+    name: site.brand,
+    url: site.domain,
+  },
+};
 ---
 <!doctype html>
 <html lang="id">
@@ -67,6 +80,7 @@ const orgSchema = {
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Mochammad Evan Pratama" />
     <link rel="canonical" href={pageUrl} />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#172B3A" />
@@ -96,6 +110,7 @@ const orgSchema = {
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <slot name="head" />
   </head>
   <body>
