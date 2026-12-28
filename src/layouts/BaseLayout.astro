@@ -20,12 +20,6 @@ const orgSchema = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'LocalBusiness'],
   name: site.brand,
-  legalName: site.legalName,
-  parentOrganization: {
-    '@type': 'Organization',
-    name: site.parentBrand,
-    legalName: site.legalName,
-  },
   alternateName: 'SertijabKu — Premium Souvenir & Memorabilia',
   url: site.domain,
   logo: {
@@ -36,7 +30,7 @@ const orgSchema = {
   },
   image: `${site.domain}${image}`,
   description:
-    'SertijabKu adalah bagian dari Saka Souvenir (CV. Saudagar Kaya Abadi), menyediakan souvenir dan merchandise serah terima jabatan eksklusif untuk instansi pemerintah, TNI/Polri, BUMN/BUMD, perusahaan swasta, organisasi profesional, dan institusi pendidikan.',
+    'SertijabKu menyediakan souvenir dan merchandise serah terima jabatan eksklusif untuk instansi pemerintah, TNI/Polri, BUMN/BUMD, perusahaan swasta, organisasi profesional, dan institusi pendidikan.',
   slogan: site.tagline,
   telephone: site.phoneE164,
   hasMap: site.mapsUrl,

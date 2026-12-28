@@ -1,10 +1,8 @@
-// Data identitas resmi SertijabKu (bagian dari Saka Souvenir — CV. Saudagar Kaya Abadi).
+// Data identitas resmi SertijabKu.
 // Nomor telepon/WhatsApp, alamat Google Maps, legal name, dan jam operasional sudah dikonfirmasi pemilik bisnis.
 // Masih perlu dikonfirmasi sebelum tayang: `domain`, `email`, hari buka spesifik, dan akun Instagram resmi.
 export const site = {
   brand: 'SertijabKu',
-  parentBrand: 'Saka Souvenir',
-  legalName: 'CV. Saudagar Kaya Abadi',
   category: 'Souvenir dan Merchandise Serah Terima Jabatan',
   positioning: 'Premium Souvenir & Memorabilia for Special Moments',
   tagline: 'Mengabadikan Momen, Menghargai Pengabdian.',
