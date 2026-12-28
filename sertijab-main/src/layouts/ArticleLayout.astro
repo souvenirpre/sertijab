@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.js';
+import { articles } from '../data/articles.js';
+
+const { slug, title, description, tag, date = '20 Des 2026', readTime, image, imageAlt } = Astro.props;
+const related = articles.filter((a) => a.slug !== slug).slice(0, 3);
+const articleUrl = `${site.domain}${Astro.url.pathname}`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: `${site.domain}${image}`,
+  author: {
+    '@type': 'Organization',
+    name: site.brand,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.brand,
+  },
+  mainEntityOfPage: articleUrl,
+};
+---
+<BaseLayout title={title} description={description} type="article" image={image}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  </Fragment>
+
+  <article class="section section--white">
+    <div class="container">
+      <div class="article-wrap">
+        <Breadcrumb
+          items={[
+            { label: 'Beranda', href: '/' },
+            { label: 'Artikel', href: '/artikel/' },
+            { label: title },
+          ]}
+        />
+
+        <header class="article-header">
+          <span class="kicker">{tag}</span>
+          <h1>{title}</h1>
+          <div class="article-header__meta">
+            <span>{site.brand}</span>
+            <span>{date}</span>
+            <span>{readTime}</span>
+          </div>
+        </header>
+
+        {image && (
+          <div class="article-hero-img">
+            <img src={image} alt={imageAlt} width="960" height="552" />
+          </div>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        <aside class="article-related">
+          <span class="kicker" style="margin-bottom: 14px;">Bacaan lainnya</span>
+          <div class="journal-stack">
+            {related.map((post) => (
+              <div class="journal-entry">
+                <div class="journal-meta">
+                  <span>{post.tag}</span>
+                  <span>{post.date}</span>
+                </div>
+                <h3>
+                  <a href={post.href}>{post.title}</a>
+                </h3>
+                <a class="text-cta" href={post.href}>
+                  Baca artikel <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <CtaSection />
+</BaseLayout>

@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, waLink } from '../data/site.js';
+---
+<BaseLayout
+  title="Kontak & Konsultasi"
+  description={`Hubungi ${site.brand} untuk konsultasi kebutuhan souvenir dan memorabilia serah terima jabatan melalui WhatsApp atau formulir singkat.`}
+  overlayHeader={true}
+>
+  <PageHero
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Kontak' },
+    ]}
+    kicker="Konsultasi"
+    title="Diskusikan Kebutuhan Acara Anda"
+    description="Sampaikan detail awal mengenai acara sertijab, produk yang diminati, jumlah, dan tanggal kebutuhan. Formulir ini menyusun pesan terstruktur untuk dikirim melalui WhatsApp."
+    image="/images/header-kontak.jpg"
+    imageAlt="Meja resepsionis dan konsultasi SertijabKu dengan rak display plakat di belakang"
+    imagePosition="center 22%"
+  />
+
+  <section class="section section--white">
+    <div class="container contact-layout">
+      <aside class="contact-info">
+        <span class="kicker" style="margin-bottom: 12px;">Kanal resmi</span>
+        <h2>Hubungi {site.brand}</h2>
+        <p>
+          Lengkapi formulir di samping atau mulai percakapan langsung melalui WhatsApp untuk mendiskusikan kebutuhan acara Anda.
+        </p>
+
+        <div class="contact-meta">
+          <div class="contact-meta__row">
+            <small>Telepon / WhatsApp</small>
+            <a
+              href={waLink('Halo SertijabKu, saya ingin berkonsultasi mengenai souvenir sertijab.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.phoneDisplay}
+            </a>
+          </div>
+          <div class="contact-meta__row">
+            <small>Alamat</small>
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+              {site.location} ↗
+            </a>
+          </div>
+          <div class="contact-meta__row">
+            <small>Jam Operasional</small>
+            <span>{site.hoursDisplay}</span>
+          </div>
+          <div class="contact-meta__row">
+            <small>Wilayah Layanan</small>
+            <span>{site.serviceArea}</span>
+          </div>
+        </div>
+
+        <a
+          class="btn btn-primary"
+          style="width: 100%;"
+          href={waLink('Halo SertijabKu, saya ingin konsultasi souvenir serah terima jabatan.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chat WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+
+      <form class="contact-form" id="inquiry-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Nama</label>
+            <input id="name" name="name" required placeholder="Nama lengkap Anda" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="institution">Instansi atau Perusahaan</label>
+            <input
+              id="institution"
+              name="institution"
+              placeholder="Nama instansi, satuan, atau organisasi"
+              autocomplete="organization"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="event">Jenis Acara</label>
+            <select id="event" name="event">
+              <option>Serah terima jabatan (Sertijab)</option>
+              <option>Rotasi atau pergantian pimpinan</option>
+              <option>Pisah sambut / purna tugas</option>
+              <option>Apresiasi pejabat / tamu kehormatan</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="product">Produk yang Dibutuhkan</label>
+            <input
+              id="product"
+              name="product"
+              placeholder="Contoh: Plakat Eksklusif, Gift Set Premium"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="quantity">Jumlah Kebutuhan (pcs)</label>
+            <input id="quantity" name="quantity" placeholder="Contoh: 5, 20, atau 50 pcs" />
+          </div>
+          <div class="field">
+            <label for="budget">Anggaran per Paket</label>
+            <select id="budget" name="budget">
+              <option value="Belum menentukan">Belum menentukan</option>
+              <option value="Rp100.000–200.000/paket">Rp100.000–200.000/paket</option>
+              <option value="Rp200.000–500.000/paket">Rp200.000–500.000/paket</option>
+              <option value="Di atas Rp500.000/paket">Di atas Rp500.000/paket</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="date">Tanggal Barang Harus Diterima</label>
+            <input id="date" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="city">Kota Pengiriman</label>
+            <input id="city" name="city" placeholder="Contoh: Malang, Surabaya, Jakarta" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Catatan Tambahan (Opsional)</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Jelaskan profil penerima atau konsep personalisasi bila sudah ada."
+          ></textarea>
+        </div>
+
+        <div class="field" style="background: var(--ivory); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);">
+          <span style="display:block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px;">Preview Pesan untuk Sales</span>
+          <pre id="wa-preview" style="margin:0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.55; color: var(--charcoal);"></pre>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <button class="btn btn-primary" type="submit">
+            Kirim melalui WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <button class="btn btn-outline" type="button" id="copy-wa-btn">
+            Salin Pesan
+          </button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite">
+          Tombol akan membuka WhatsApp dengan ringkasan pesan yang Anda isi. Data tidak disimpan pada server website ini.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import { site } from '../data/site.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get('produk') || params.get('kategori');
+    const productInput = document.querySelector('#product');
+    if (preset && productInput instanceof HTMLInputElement) {
+      productInput.value = preset;
+    }
+
+    const form = document.querySelector('#inquiry-form');
+    const statusEl = document.querySelector('#form-status');
+    const previewEl = document.querySelector('#wa-preview');
+    const copyBtn = document.querySelector('#copy-wa-btn');
+
+    function buildMessage() {
+      if (!(form instanceof HTMLFormElement)) return '';
+      const data = new FormData(form);
+      const lines = [
+        `Halo ${site.brand}, saya ingin meminta rekomendasi dan penawaran harga souvenir.`,
+        '',
+        `Nama: ${data.get('name') || '-'}`,
+        `Instansi/Perusahaan: ${data.get('institution') || '-'}`,
+        `Acara: ${data.get('event') || '-'}`,
+        `Produk: ${data.get('product') || 'Belum menentukan (mohon rekomendasi)'}`,
+        `Jumlah: ${data.get('quantity') || '-'}`,
+        `Anggaran: ${data.get('budget') || 'Belum menentukan'}`,
+        `Tanggal kebutuhan: ${data.get('date') || 'Belum ditentukan'}`,
+        `Kota: ${data.get('city') || 'Belum ditentukan'}`,
+      ];
+      const msg = data.get('message');
+      if (msg) lines.push(`Catatan: ${msg}`);
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      if (previewEl) previewEl.textContent = buildMessage();
+    }
+
+    form?.addEventListener('input', updatePreview);
+    form?.addEventListener('change', updatePreview);
+    updatePreview();
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Pesan Tersalin ✓';
+        setTimeout(() => { copyBtn.textContent = orig; }, 2200);
+      } catch {}
+    });
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement)) return;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        if (statusEl) statusEl.textContent = 'Mohon lengkapi kolom wajib (Nama) sebelum melanjutkan ke WhatsApp.';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Membuka WhatsApp dengan ringkasan kebutuhan Anda...';
+      window.open(
+        `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  </script>
+</BaseLayout>
