@@ -51,7 +51,7 @@ export const articles = [
     slug: 'souvenir-pergantian-direksi-perusahaan',
     href: '/artikel/souvenir-pergantian-direksi-perusahaan/',
     tag: 'Corporate Gift',
-    date: '30 Des 2026',
+    date: '29 Des 2026',
     title: 'Hadiah Kenang-Kenangan Berkesan untuk Pergantian Direksi',
     excerpt:
       'Pilih hadiah kenang-kenangan yang berkesan untuk pergantian direksi. Simak ide gift set, personalisasi kemasan, harga, dan cara konsultasi.',
@@ -63,7 +63,7 @@ export const articles = [
     slug: 'gift-set-sertijab-pimpinan-bumn',
     href: '/artikel/gift-set-sertijab-pimpinan-bumn/',
     tag: 'Gift Set BUMN',
-    date: '30 Des 2026',
+    date: '29 Des 2026',
     title: 'Gift Set Sertijab Eksklusif untuk Pimpinan BUMN dan Korporat',
     excerpt:
       'Gift set sertijab eksklusif untuk pimpinan BUMN. Cek komposisi, harga, opsi branding, dan konsultasikan kebutuhan pengadaan melalui SertijabKu.',
@@ -75,7 +75,7 @@ export const articles = [
     slug: 'pengadaan-souvenir-sertijab-perusahaan',
     href: '/artikel/pengadaan-souvenir-sertijab-perusahaan/',
     tag: 'Pengadaan B2B',
-    date: '30 Des 2026',
+    date: '29 Des 2026',
     title: 'Pengadaan Souvenir Sertijab untuk Kebutuhan Perusahaan B2B',
     excerpt:
       'Vendor souvenir sertijab perusahaan membantu pengadaan B2B. Atur spesifikasi, anggaran, jumlah pesanan, dan jadwal. Konsultasikan kebutuhan Anda.',
@@ -87,7 +87,7 @@ export const articles = [
     slug: 'souvenir-pergantian-kepala-cabang-bank',
     href: '/artikel/souvenir-pergantian-kepala-cabang-bank/',
     tag: 'Perbankan',
-    date: '30 Des 2026',
+    date: '29 Des 2026',
     title: 'Souvenir Serah Terima Jabatan Kepala Cabang Bank Profesional',
     excerpt:
       'Serah terima jabatan kepala cabang bank lebih berkesan dengan gift set fungsional. Cek harga katalog dan konsultasikan desain di SertijabKu.',
