@@ -2206,24 +2206,36 @@ body.menu-open .announce-bar {
   }
 
   .mobile-nav {
-    display: none;
+    display: flex;
     position: fixed;
     top: var(--header-h);
     right: 0;
-    bottom: 0;
-    left: 0;
+    left: auto;
+    bottom: auto;
+    width: min(68vw, 320px);
+    max-height: calc(100vh - var(--header-h) - 16px);
     background: var(--ivory);
     z-index: 58;
-    padding: 24px var(--gutter) 40px;
+    padding: 18px 20px 24px;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     overflow-y: auto;
     border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 0 12px;
+    box-shadow: -8px 12px 32px rgba(17, 24, 39, 0.16);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.26s ease, visibility 0.26s ease;
   }
 
   .mobile-nav.is-open {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .mobile-nav a:not(.nav-cta) {
