@@ -139,9 +139,9 @@ const articleSchema = {
 
   .news-title {
     font-family: var(--font-serif, 'Playfair Display', serif);
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-    line-height: 1.2;
-    margin: 0 0 12px;
+    font-size: 18pt;
+    line-height: 1.5;
+    margin: 0 0 6pt;
     color: var(--ink, #111827);
   }
 
@@ -185,15 +185,87 @@ const articleSchema = {
 
   .news-figure figcaption {
     margin-top: 8px;
-    font-size: 0.825rem;
+    font-size: 0.85rem;
     color: var(--muted, #6b7280);
-    line-height: 1.45;
+    line-height: 1.5;
+    text-align: center;
   }
 
   .news-prose {
     max-width: none;
-    font-size: 1.03rem;
-    line-height: 1.8;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .news-prose :global(p),
+  .news-prose :global(li) {
+    font-size: 12pt;
+    line-height: 1.5;
+    margin-bottom: 6pt;
+  }
+
+  .news-prose :global(h2) {
+    font-size: 16pt;
+    line-height: 1.5;
+    margin-top: 20pt;
+    margin-bottom: 6pt;
+  }
+
+  .news-prose :global(h3) {
+    font-size: 14pt;
+    line-height: 1.5;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+  }
+
+  .news-prose :global(blockquote) {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory, #f8f6f1);
+    border-left: 4px solid var(--navy, #172b3a);
+    border-radius: 6px;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .news-prose :global(figure) {
+    margin: 16pt 0;
+  }
+
+  .news-prose :global(figure img) {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .news-prose :global(figcaption) {
+    margin-top: 6pt;
+    font-size: 0.85rem;
+    color: var(--muted, #6b7280);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .news-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12pt 0;
+    font-size: 11pt;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .news-prose :global(th),
+  .news-prose :global(td) {
+    border: 1px solid var(--border, #e5e7eb);
+    padding: 8pt 10pt;
+    text-align: left;
+  }
+
+  .news-prose :global(th) {
+    background: var(--ivory, #f8f6f1);
+    font-weight: 600;
   }
 
   .news-sidebar {

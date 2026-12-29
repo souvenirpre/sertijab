@@ -47,4 +47,52 @@ export const articles = [
     image: '/images/real/real-12.png',
     imageAlt: 'Inspirasi plakat kristal ukiran emas di atas alas kayu gelap lengkap dengan kotak beludru biru dan desk set',
   },
+  {
+    slug: 'souvenir-pergantian-direksi-perusahaan',
+    href: '/artikel/souvenir-pergantian-direksi-perusahaan/',
+    tag: 'Corporate Gift',
+    date: '30 Des 2026',
+    title: 'Hadiah Kenang-Kenangan Berkesan untuk Pergantian Direksi',
+    excerpt:
+      'Pilih hadiah kenang-kenangan yang berkesan untuk pergantian direksi. Simak ide gift set, personalisasi kemasan, harga, dan cara konsultasi.',
+    readTime: '6 menit baca',
+    image: '/images/real/real-11.png',
+    imageAlt: 'Gift set hadiah kenang-kenangan yang berkesan untuk pergantian direksi perusahaan',
+  },
+  {
+    slug: 'gift-set-sertijab-pimpinan-bumn',
+    href: '/artikel/gift-set-sertijab-pimpinan-bumn/',
+    tag: 'Gift Set BUMN',
+    date: '30 Des 2026',
+    title: 'Gift Set Sertijab Eksklusif untuk Pimpinan BUMN dan Korporat',
+    excerpt:
+      'Gift set sertijab eksklusif untuk pimpinan BUMN. Cek komposisi, harga, opsi branding, dan konsultasikan kebutuhan pengadaan melalui SertijabKu.',
+    readTime: '7 menit baca',
+    image: '/images/real/real-06.png',
+    imageAlt: 'Gift set sertijab eksklusif BUMN dalam hardbox navy dengan dua tumbler dan aksesori',
+  },
+  {
+    slug: 'pengadaan-souvenir-sertijab-perusahaan',
+    href: '/artikel/pengadaan-souvenir-sertijab-perusahaan/',
+    tag: 'Pengadaan B2B',
+    date: '30 Des 2026',
+    title: 'Pengadaan Souvenir Sertijab untuk Kebutuhan Perusahaan B2B',
+    excerpt:
+      'Vendor souvenir sertijab perusahaan membantu pengadaan B2B. Atur spesifikasi, anggaran, jumlah pesanan, dan jadwal. Konsultasikan kebutuhan Anda.',
+    readTime: '7 menit baca',
+    image: '/images/real/real-09.png',
+    imageAlt: 'Paket souvenir sertijab perusahaan dengan notebook A5 dan ballpoint',
+  },
+  {
+    slug: 'souvenir-pergantian-kepala-cabang-bank',
+    href: '/artikel/souvenir-pergantian-kepala-cabang-bank/',
+    tag: 'Perbankan',
+    date: '30 Des 2026',
+    title: 'Souvenir Serah Terima Jabatan Kepala Cabang Bank Profesional',
+    excerpt:
+      'Serah terima jabatan kepala cabang bank lebih berkesan dengan gift set fungsional. Cek harga katalog dan konsultasikan desain di SertijabKu.',
+    readTime: '6 menit baca',
+    image: '/images/real/bumn-detail-2.jpg',
+    imageAlt: 'Gift set serah terima jabatan perbankan dalam hardbox biru dengan tumbler dan humidifuser',
+  },
 ];
